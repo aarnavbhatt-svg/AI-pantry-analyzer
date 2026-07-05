@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriCraft AI - Personalized Diet Planner</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FBFDFB;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #CBD5E1;
+        }
+        @keyframes fillProgress {
+            from { width: 0%; }
+        }
+        .animate-progress {
+            animation: fillProgress 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen antialiased flex flex-col relative overflow-x-hidden">
+
+    <div id="onboarding-screen" class="fixed inset-0 bg-[#0B3C2A] z-[100] flex flex-col justify-between p-6 sm:p-12 transition-all duration-700 ease-in-out">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-lime-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="flex items-center gap-2 max-w-7xl mx-auto w-full z-10">
+            <span class="text-3xl">🌱</span>
+            <span class="text-2xl font-black tracking-tight text-white">NutriCraft<span class="text-emerald-400 font-light">AI</span></span>
+        </div>
+
+        <div class="max-w-xl mx-auto w-full text-center space-y-8 z-10 my-auto">
+            <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 bg-white/10 text-emerald-300 text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase backdrop-blur-md">
+                    ✨ Smart Culinary Assistant v2.5
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight sm:leading-none">
+                    Elegance Meets Zero Waste Cooking.
+                </h1>
+                <p class="text-emerald-100/70 text-sm sm:text-base leading-relaxed max-w-md mx-auto">
+                    A hyper-personalized diet engine designed to calculate precise macro blueprints and rescue forgotten pantry ingredients beautifully.
+                </p>
+            </div>
+
+            <button onclick="dismissOnboarding()" class="w-full bg-white hover:bg-emerald-50 text-[#0B3C2A] font-extrabold py-4 px-6 rounded-2xl shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group text-sm tracking-wide">
+                Get Started
+                <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </button>
+        </div>
+
+        <div class="text-center text-emerald-200/30 text-xs font-medium z-10">
+            © 2026 NutriCraft AI. Engineered for sustainability and personalized nutrition performance.
+        </div>
+    </div>
+
+    <div id="main-dashboard" class="opacity-0 transition-opacity duration-500 flex flex-col min-h-screen hidden">
+        
+        <header class="border-b border-slate-100 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🌱</span>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-[#0B3C2A]">
+                        NutriCraft<span class="font-light text-emerald-500">AI</span>
+                    </h1>
+                </div>
+                
+                <div class="flex items-center gap-3 bg-[#F4F7F5] border border-slate-200 px-4 py-2 rounded-full shadow-2xs">
+                    <span class="text-xl">🔥</span>
+                    <div class="text-left">
+                        <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider leading-none">Goal Streak</p>
+                        <p class="text-xs font-extrabold text-[#0B3C2A]"><span id="streak-count">0</span> Days</p>
+                    </div>
+                    <div id="badge-container" class="ml-2 border-l border-slate-200 pl-3 hidden transition-all">
+                        <span id="reward-badge" class="text-[9px] bg-[#0B3C2A] text-[#E8F5E9] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col lg:flex-row gap-8 w-full flex-1">
+            
+            <aside class="w-full lg:w-[400px] xl:w-[430px] shrink-0 flex flex-col gap-6">
+                <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+                    <form id="unified-planner-form" onsubmit="generatePlan(event)" class="space-y-5">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <div class="p-2 bg-emerald-50 rounded-xl text-lg text-[#0B3C2A]">🎯</div>
+                            <h2 class="text-base font-extrabold text-[#0B3C2A] tracking-tight">
+                                Design Nutrition Profile
+                            </h2>
+                        </div>
+                        <p class="text-slate-400 text-xs leading-relaxed">Configure your lifestyle targets, then optionally register available ingredients to personalize recommendations.</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Lifestyle Persona</label>
+                                <select id="persona" name="persona" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-[#0B3C2A] focus:bg-white transition-all appearance-none cursor-pointer font-medium">
+                                    <option value="Gym/Hypertrophy">Gym / Hypertrophy</option>
+                                    <option value="Powerlifting">Powerlifting Build Profile</option>
+                                    <option value="Sports/Cardio">Sports & Endurance Cardio</option>
+                                    <option value="Dormant/Sedentary">Dormant / Sedentary</option>
+                                    <option value="Type 2 Diabetes Control">Medical Condition (Type 2 Diabetes)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Cuisine Preferences</label>
+                                <select id="cuisine" name="cuisine" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-[#0B3C2A] focus:bg-white transition-all appearance-none cursor-pointer font-medium">
+                                    <option value="Standard American">Standard American</option>
+                                    <option value="Tex-Mex">Tex-Mex Traditions</option>
+                                    <option value="Mediterranean">Mediterranean Gold Balance</option>
+                                    <option value="Italian">Classic Italian Dining</option>
+                                    <option value="Asian-American">Asian-American Inspired</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Effort Tolerance</label>
+                                <select id="effort" name="effort" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-[#0B3C2A] focus:bg-white transition-all appearance-none cursor-pointer font-medium">
+                                    <option value="Low (under 15 mins/no-cook)">Low (Under 15 mins Express)</option>
+                                    <option value="Medium (30 mins)">Medium (30 mins Regular)</option>
+                                    <option value="High (Meal prep/Complex)">High (Full Kitchen Prep Blueprint)</option>
+                                </select>
+                            </div>
+
+                            <hr class="border-slate-100 my-4" />
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Explicit Pantry Ingredients (Optional)</label>
+                                <div class="border border-slate-200 rounded-2xl p-2.5 bg-slate-50 focus-within:border-[#0B3C2A] focus-within:bg-white transition-all duration-200 shadow-2xs">
+                                    <div id="pills-flex-container" class="flex flex-wrap gap-1.5 items-center">
+                                        <div class="inline-flex items-center gap-1 bg-[#0B3C2A]/10 text-[#0B3C2A] text-xs font-bold px-2.5 py-1 rounded-xl border border-[#0B3C2A]/10">
+                                            <span>Cheese</span>
+                                            <button type="button" onclick="removeIngredientTag(this, 'Cheese')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
+                                        </div>
+                                        <div class="inline-flex items-center gap-1 bg-[#0B3C2A]/10 text-[#0B3C2A] text-xs font-bold px-2.5 py-1 rounded-xl border border-[#0B3C2A]/10">
+                                            <span>Potatoes</span>
+                                            <button type="button" onclick="removeIngredientTag(this, 'Potatoes')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</...
