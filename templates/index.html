@@ -152,4 +152,296 @@
                                         </div>
                                         <div class="inline-flex items-center gap-1 bg-[#0B3C2A]/10 text-[#0B3C2A] text-xs font-bold px-2.5 py-1 rounded-xl border border-[#0B3C2A]/10">
                                             <span>Potatoes</span>
-                                            <button type="button" onclick="removeIngredientTag(this, 'Potatoes')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</...
+                                            <button type="button" onclick="removeIngredientTag(this, 'Potatoes')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="tag-input" placeholder="Type ingredient & press Enter..." class="w-full bg-transparent border-none outline-none text-xs text-slate-700 mt-2 pt-2 border-t border-slate-100" onkeydown="handleTagSubmit(event)">
+                                    <input type="hidden" name="ingredients" id="hidden-ingredients-field" value="Cheese, Potatoes">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Pantry Environment Snapshot (Vision)</label>
+                                <div class="border-2 border-dashed border-slate-200 rounded-2xl p-4 bg-slate-50 hover:bg-slate-100/50 transition-all text-center relative cursor-pointer group">
+                                    <input type="file" id="pantry_image" name="pantry_image" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="previewUploadedFile(this)">
+                                    <div class="space-y-1 pointer-events-none">
+                                        <p class="text-xl">📸</p>
+                                        <p id="upload-status" class="text-xs font-semibold text-slate-600 group-hover:text-[#0B3C2A]">Upload or drop image</p>
+                                        <p class="text-[10px] text-slate-400">Supports JPEG, PNG up to 5MB</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full bg-[#0B3C2A] hover:bg-[#07261a] text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition-all duration-200 text-sm tracking-wide mt-2 flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Synthesize AI Plan</span>
+                            <span class="text-xs">⚡</span>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="flex-1 flex flex-col gap-6 min-w-0">
+                
+                <div id="empty-state" class="bg-white border border-slate-100 rounded-3xl p-12 text-center my-auto shadow-2xs flex flex-col items-center justify-center space-y-4">
+                    <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-2xl">🧪</div>
+                    <div class="space-y-1 max-w-sm">
+                        <h3 class="text-base font-bold text-slate-800">Engine Awaiting Parameters</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Adjust your metrics on the configuration layout panel and click synthesize to compile targets via local Groq server instances.</p>
+                    </div>
+                </div>
+
+                <div id="loader" class="hidden bg-white border border-slate-100 rounded-3xl p-12 text-center my-auto flex flex-col items-center justify-center space-y-4">
+                    <div class="w-12 h-12 border-4 border-slate-200 border-t-[#0B3C2A] rounded-full animate-spin"></div>
+                    <p class="text-xs font-bold text-slate-500 animate-pulse">Running Multi-Modal Inference Pipelines...</p>
+                </div>
+
+                <div id="results-workspace" class="hidden space-y-6">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white border border-slate-200/60 rounded-2xl p-5 shadow-2xs">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Protein Blueprint</p>
+                            <p id="macro-protein" class="text-2xl font-black text-[#0B3C2A]">-</p>
+                        </div>
+                        <div class="bg-white border border-slate-200/60 rounded-2xl p-5 shadow-2xs">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Carbohydrates</p>
+                            <p id="macro-carbs" class="text-2xl font-black text-amber-600">-</p>
+                        </div>
+                        <div class="bg-white border border-slate-200/60 rounded-2xl p-5 shadow-2xs">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Dietary Fats</p>
+                            <p id="macro-fats" class="text-2xl font-black text-emerald-600">-</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-2xs space-y-4">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span>📅</span> Integrated Menu Strategy
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="p-3.5 bg-slate-50/60 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-extrabold bg-emerald-700 text-white px-2 py-0.5 rounded-md uppercase tracking-wider mr-2">Breakfast</span>
+                                <span id="menu-breakfast" class="text-xs text-slate-600 leading-relaxed font-medium"></span>
+                            </div>
+                            <div class="p-3.5 bg-slate-50/60 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-extrabold bg-amber-700 text-white px-2 py-0.5 rounded-md uppercase tracking-wider mr-2">Lunch</span>
+                                <span id="menu-lunch" class="text-xs text-slate-600 leading-relaxed font-medium"></span>
+                            </div>
+                            <div class="p-3.5 bg-slate-50/60 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-extrabold bg-blue-700 text-white px-2 py-0.5 rounded-md uppercase tracking-wider mr-2">Dinner</span>
+                                <span id="menu-dinner" class="text-xs text-slate-600 leading-relaxed font-medium"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-2xs space-y-3">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span>🍳</span> Culinary Preparations & Guidelines
+                        </h3>
+                        <div id="recipes-markdown-target" class="text-xs text-slate-600 leading-relaxed space-y-2 whitespace-pre-line bg-slate-50/40 p-4 rounded-2xl border border-slate-100">
+                            </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-2xs space-y-3">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span>🔬</span> Material Inventory Assessment
+                        </h3>
+                        <div id="analysis-table-container" class="overflow-x-auto custom-scrollbar">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-100 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                                        <th class="pb-2">Ingredient</th>
+                                        <th class="pb-2">Status</th>
+                                        <th class="pb-2">Clinical Clinical Assessment/Reasoning</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analysis-table-body" class="divide-y divide-slate-50">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-2xs space-y-3">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span>🛒</span> Required Shopping Provisions
+                        </h3>
+                        <ul id="shopping-list-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 font-medium">
+                            </ul>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Track unique active ingredients inside client memory
+        let ingredientItems = ["Cheese", "Potatoes"];
+
+        function dismissOnboarding() {
+            const onboarding = document.getElementById('onboarding-screen');
+            const dashboard = document.getElementById('main-dashboard');
+
+            if (onboarding && dashboard) {
+                onboarding.classList.add('opacity-0', 'pointer-events-none');
+                dashboard.classList.remove('hidden');
+
+                setTimeout(() => {
+                    dashboard.classList.remove('opacity-0');
+                }, 50);
+
+                setTimeout(() => {
+                    onboarding.classList.add('hidden');
+                }, 700);
+            }
+        }
+
+        function handleTagSubmit(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const input = document.getElementById('tag-input');
+                const val = input.value.trim();
+                
+                if (val && !ingredientItems.includes(val)) {
+                    ingredientItems.push(val);
+                    renderIngredientPills();
+                    input.value = '';
+                }
+            }
+        }
+
+        function removeIngredientTag(button, ingredientName) {
+            ingredientItems = ingredientItems.filter(item => item !== ingredientName);
+            renderIngredientPills();
+        }
+
+        function renderIngredientPills() {
+            const container = document.getElementById('pills-flex-container');
+            const hiddenField = document.getElementById('hidden-ingredients-field');
+            
+            container.innerHTML = '';
+            ingredientItems.forEach(item => {
+                container.innerHTML += `
+                    <div class="inline-flex items-center gap-1 bg-[#0B3C2A]/10 text-[#0B3C2A] text-xs font-bold px-2.5 py-1 rounded-xl border border-[#0B3C2A]/10">
+                        <span>${item}</span>
+                        <button type="button" onclick="removeIngredientTag(this, '${item}')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
+                    </div>
+                `;
+            });
+            hiddenField.value = ingredientItems.join(', ');
+        }
+
+        function previewUploadedFile(input) {
+            const statusText = document.getElementById('upload-status');
+            if (input.files && input.files[0]) {
+                statusText.innerText = `📎 Selected: ${input.files[0].name}`;
+                statusText.classList.add('text-emerald-700');
+            }
+        }
+
+        async function generatePlan(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('unified-planner-form');
+            const emptyState = document.getElementById('empty-state');
+            const loader = document.getElementById('loader');
+            const resultsWorkspace = document.getElementById('results-workspace');
+            
+            // Toggle Display Panels to loading state
+            emptyState.classList.add('hidden');
+            resultsWorkspace.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            const formData = new FormData();
+            formData.append('persona', document.getElementById('persona').value);
+            formData.append('cuisine', document.getElementById('cuisine').value);
+            formData.append('effort', document.getElementById('effort').value);
+            formData.append('ingredients', document.getElementById('hidden-ingredients-field').value);
+            
+            const fileInput = document.getElementById('pantry_image');
+            if (fileInput.files.length > 0) {
+                formData.append('pantry_image', fileInput.files[0]);
+            }
+
+            try {
+                const response = await fetch('/api/pantry', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP network anomaly detected: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                // Population Logic - Structural Blueprint Mapping
+                document.getElementById('macro-protein').innerText = data.macros?.protein || 'N/A';
+                document.getElementById('macro-carbs').innerText = data.macros?.carbs || 'N/A';
+                document.getElementById('macro-fats').innerText = data.macros?.fats || 'N/A';
+
+                document.getElementById('menu-breakfast').innerText = data.menu?.breakfast || '';
+                document.getElementById('menu-lunch').innerText = data.menu?.lunch || '';
+                document.getElementById('menu-dinner').innerText = data.menu?.dinner || '';
+
+                document.getElementById('recipes-markdown-target').innerText = data.recipes || 'No specific recipe steps outlined.';
+
+                // Build Table Matrix Dynamic Rows
+                const tableBody = document.getElementById('analysis-table-body');
+                tableBody.innerHTML = '';
+                if (data.ingredient_analysis && data.ingredient_analysis.length > 0) {
+                    data.ingredient_analysis.forEach(item => {
+                        const badgeColor = item.status === 'Good' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
+                        tableBody.innerHTML += `
+                            <tr class="hover:bg-slate-50/50 transition-colors">
+                                <td class="py-3 font-bold text-slate-700">${item.name}</td>
+                                <td class="py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide uppercase ${badgeColor}">${item.status}</span></td>
+                                <td class="py-3 text-slate-500 leading-relaxed">${item.reasoning}</td>
+                            </tr>
+                        `;
+                    });
+                } else {
+                    tableBody.innerHTML = `<tr><td colspan="3" class="py-4 text-slate-400 text-center italic">No localized physical item tags parsed. Standard lifestyle fallback applied.</td></tr>`;
+                }
+
+                // Append Shopping Items Elements
+                const shoppingListContainer = document.getElementById('shopping-list-items');
+                shoppingListContainer.innerHTML = '';
+                if (data.shopping_list && data.shopping_list.length > 0) {
+                    data.shopping_list.forEach(item => {
+                        shoppingListContainer.innerHTML += `
+                            <li class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                                <input type="checkbox" class="rounded border-slate-300 accent-[#0B3C2A] cursor-pointer">
+                                <span>${item}</span>
+                            </li>
+                        `;
+                    });
+                } else {
+                    shoppingListContainer.innerHTML = `<li class="text-slate-400 italic">No additional provisions required.</li>`;
+                }
+
+                // Increment Gamification Streak UI State Counter
+                let currentStreak = parseInt(document.getElementById('streak-count').innerText) || 0;
+                currentStreak += 1;
+                document.getElementById('streak-count').innerText = currentStreak;
+                
+                if (currentStreak >= 1) {
+                    const badgeContainer = document.getElementById('badge-container');
+                    const badge = document.getElementById('reward-badge');
+                    badge.innerText = "Eco-Chef";
+                    badgeContainer.classList.remove('hidden');
+                }
+
+                // Display Results Surface Panel
+                loader.classList.add('hidden');
+                resultsWorkspace.classList.remove('hidden');
+
+            } catch (err) {
+                console.error("System processing error:", err);
+                alert(`Error syncing with NutriCraft AI engine: ${err.message}`);
+                loader.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
