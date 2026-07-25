@@ -369,7 +369,16 @@
                 });
 
                 if (!response.ok) {
-                    throw new Error(`HTTP network anomaly detected: ${response.status}`);
+                    let errorMessage = `HTTP network anomaly detected: ${response.status}`;
+                    try {
+                        const errorData = await response.json();
+                        if (errorData.error) {
+                            errorMessage = errorData.error;
+                        }
+                    } catch (parseError) {
+                        // Fallback if error is not valid JSON
+                    }
+                    throw new Error(errorMessage);
                 }
 
                 const data = await response.json();
