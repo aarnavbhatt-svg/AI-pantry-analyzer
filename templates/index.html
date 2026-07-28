@@ -6,6 +6,7 @@
     <title>NutriCraft AI - Personalized Diet Planner</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,6 +35,19 @@
         .animate-progress {
             animation: fillProgress 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+        /* Custom styling for parsed recipes markdown content */
+        #recipes-markdown-target p {
+            margin-bottom: 0.5rem;
+        }
+        #recipes-markdown-target strong {
+            color: #0B3C2A;
+            font-weight: 700;
+        }
+        #recipes-markdown-target ul, #recipes-markdown-target ol {
+            margin-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            list-style-type: disc;
+        }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen antialiased flex flex-col relative overflow-x-hidden">
@@ -50,13 +64,13 @@
         <div class="max-w-xl mx-auto w-full text-center space-y-8 z-10 my-auto">
             <div class="space-y-4">
                 <div class="inline-flex items-center gap-2 bg-white/10 text-emerald-300 text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase backdrop-blur-md">
-                    ✨ Smart Culinary Assistant v2.5
+                    🌿 AI-Powered Meal Planning
                 </div>
                 <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight sm:leading-none">
-                    Elegance Meets Zero Waste Cooking.
+                    Cook From What You Already Have.
                 </h1>
                 <p class="text-emerald-100/70 text-sm sm:text-base leading-relaxed max-w-md mx-auto">
-                    A hyper-personalized diet engine designed to calculate precise macro blueprints and rescue forgotten pantry ingredients beautifully.
+                    Tell us your goals and diet, add what's in your kitchen, and get a full plan back — macros, a daily menu, recipes, and a shopping list.
                 </p>
             </div>
 
@@ -67,7 +81,7 @@
         </div>
 
         <div class="text-center text-emerald-200/30 text-xs font-medium z-10">
-            © 2026 NutriCraft AI. Engineered for sustainability and personalized nutrition performance.
+            © 2026 NutriCraft AI. Less food waste, better meals.
         </div>
     </div>
 
@@ -95,6 +109,17 @@
             </div>
         </header>
 
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 w-full">
+            <div class="bg-[#0B3C2A]/[0.04] border border-[#0B3C2A]/10 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
+                <p class="font-extrabold text-[#0B3C2A] uppercase tracking-wider shrink-0 flex items-center gap-1.5">💡 How to use</p>
+                <p class="text-slate-500 leading-relaxed">
+                    <span class="font-semibold text-slate-700">1. Set your profile</span> — pick your goal, diet, cuisine, and cooking time.
+                    <span class="font-semibold text-slate-700">2. Add your ingredients</span> — type them in or upload a photo of your pantry.
+                    <span class="font-semibold text-slate-700">3. Hit Generate My Plan</span> — get your macros, menu, recipes, and shopping list.
+                </p>
+            </div>
+        </div>
+
         <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col lg:flex-row gap-8 w-full flex-1">
             
             <aside class="w-full lg:w-[400px] xl:w-[430px] shrink-0 flex flex-col gap-6">
@@ -103,20 +128,29 @@
                         <div class="flex items-center gap-2.5 mb-2">
                             <div class="p-2 bg-emerald-50 rounded-xl text-lg text-[#0B3C2A]">🎯</div>
                             <h2 class="text-base font-extrabold text-[#0B3C2A] tracking-tight">
-                                Design Nutrition Profile
+                                Your Nutrition Profile
                             </h2>
                         </div>
-                        <p class="text-slate-400 text-xs leading-relaxed">Configure your lifestyle targets, then optionally register available ingredients to personalize recommendations.</p>
+                        <p class="text-slate-400 text-xs leading-relaxed">Set your goals and diet, then optionally add what's already in your kitchen.</p>
                         
                         <div class="space-y-4">
                             <div>
-                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Lifestyle Persona</label>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Goal / Activity Level</label>
                                 <select id="persona" name="persona" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-[#0B3C2A] focus:bg-white transition-all appearance-none cursor-pointer font-medium">
-                                    <option value="Gym/Hypertrophy">Gym / Hypertrophy</option>
-                                    <option value="Powerlifting">Powerlifting Build Profile</option>
-                                    <option value="Sports/Cardio">Sports & Endurance Cardio</option>
-                                    <option value="Dormant/Sedentary">Dormant / Sedentary</option>
-                                    <option value="Type 2 Diabetes Control">Medical Condition (Type 2 Diabetes)</option>
+                                    <option value="Gym/Hypertrophy">Gym / Muscle Building</option>
+                                    <option value="Powerlifting">Powerlifting / Strength</option>
+                                    <option value="Sports/Cardio">Sports & Endurance</option>
+                                    <option value="Dormant/Sedentary">Sedentary / Everyday</option>
+                                    <option value="Type 2 Diabetes Control">Type 2 Diabetes Friendly</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Dietary Preference</label>
+                                <select id="diet_type" name="diet_type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-[#0B3C2A] focus:bg-white transition-all appearance-none cursor-pointer font-medium">
+                                    <option value="Meat Eater">Meat Eater (No Restrictions)</option>
+                                    <option value="Vegetarian">Vegetarian</option>
+                                    <option value="Vegan">Vegan</option>
                                 </select>
                             </div>
 
@@ -124,44 +158,53 @@
                                 <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Cuisine Preferences</label>
                                 <select id="cuisine" name="cuisine" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-[#0B3C2A] focus:bg-white transition-all appearance-none cursor-pointer font-medium">
                                     <option value="Standard American">Standard American</option>
-                                    <option value="Tex-Mex">Tex-Mex Traditions</option>
-                                    <option value="Mediterranean">Mediterranean Gold Balance</option>
-                                    <option value="Italian">Classic Italian Dining</option>
-                                    <option value="Asian-American">Asian-American Inspired</option>
+                                    <option value="Tex-Mex">Tex-Mex</option>
+                                    <option value="Mediterranean">Mediterranean</option>
+                                    <option value="Italian">Italian</option>
+                                    <option value="Asian-American">Asian-American</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Effort Tolerance</label>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Cooking Time</label>
                                 <select id="effort" name="effort" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-[#0B3C2A] focus:bg-white transition-all appearance-none cursor-pointer font-medium">
-                                    <option value="Low (under 15 mins/no-cook)">Low (Under 15 mins Express)</option>
-                                    <option value="Medium (30 mins)">Medium (30 mins Regular)</option>
-                                    <option value="High (Meal prep/Complex)">High (Full Kitchen Prep Blueprint)</option>
+                                    <option value="Low (under 15 mins/no-cook)">Low (Under 15 min, no-cook OK)</option>
+                                    <option value="Medium (30 mins)">Medium (About 30 min)</option>
+                                    <option value="High (Meal prep/Complex)">High (45+ min, full prep)</option>
                                 </select>
                             </div>
 
                             <hr class="border-slate-100 my-4" />
 
                             <div>
-                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Explicit Pantry Ingredients (Optional)</label>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Ingredients You Have (Optional)</label>
                                 <div class="border border-slate-200 rounded-2xl p-2.5 bg-slate-50 focus-within:border-[#0B3C2A] focus-within:bg-white transition-all duration-200 shadow-2xs">
                                     <div id="pills-flex-container" class="flex flex-wrap gap-1.5 items-center">
                                         <div class="inline-flex items-center gap-1 bg-[#0B3C2A]/10 text-[#0B3C2A] text-xs font-bold px-2.5 py-1 rounded-xl border border-[#0B3C2A]/10">
                                             <span>Cheese</span>
-                                            <button type="button" onclick="removeIngredientTag(this, 'Cheese')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
+                                            <button type="button" onclick="removeIngredientTag('include', 'Cheese')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
                                         </div>
                                         <div class="inline-flex items-center gap-1 bg-[#0B3C2A]/10 text-[#0B3C2A] text-xs font-bold px-2.5 py-1 rounded-xl border border-[#0B3C2A]/10">
                                             <span>Potatoes</span>
-                                            <button type="button" onclick="removeIngredientTag(this, 'Potatoes')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
+                                            <button type="button" onclick="removeIngredientTag('include', 'Potatoes')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
                                         </div>
                                     </div>
-                                    <input type="text" id="tag-input" placeholder="Type ingredient & press Enter..." class="w-full bg-transparent border-none outline-none text-xs text-slate-700 mt-2 pt-2 border-t border-slate-100" onkeydown="handleTagSubmit(event)">
+                                    <input type="text" id="tag-input" placeholder="Type ingredient & press Enter..." class="w-full bg-transparent border-none outline-none text-xs text-slate-700 mt-2 pt-2 border-t border-slate-100" onkeydown="handleTagSubmit(event, 'include')">
                                     <input type="hidden" name="ingredients" id="hidden-ingredients-field" value="Cheese, Potatoes">
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Pantry Environment Snapshot (Vision)</label>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Ingredients To Avoid (Optional)</label>
+                                <div class="border border-slate-200 rounded-2xl p-2.5 bg-slate-50 focus-within:border-rose-300 focus-within:bg-white transition-all duration-200 shadow-2xs">
+                                    <div id="exclude-pills-flex-container" class="flex flex-wrap gap-1.5 items-center"></div>
+                                    <input type="text" id="exclude-tag-input" placeholder="Type ingredient & press Enter..." class="w-full bg-transparent border-none outline-none text-xs text-slate-700 mt-2 pt-2 border-t border-slate-100" onkeydown="handleTagSubmit(event, 'exclude')">
+                                    <input type="hidden" name="excluded_ingredients" id="hidden-excluded-field" value="">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Pantry Photo (Optional)</label>
                                 <div class="border-2 border-dashed border-slate-200 rounded-2xl p-4 bg-slate-50 hover:bg-slate-100/50 transition-all text-center relative cursor-pointer group">
                                     <input type="file" id="pantry_image" name="pantry_image" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="previewUploadedFile(this)">
                                     <div class="space-y-1 pointer-events-none">
@@ -174,8 +217,8 @@
                         </div>
 
                         <button type="submit" id="submit-btn" class="w-full bg-[#0B3C2A] hover:bg-[#07261a] text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition-all duration-200 text-sm tracking-wide mt-2 flex items-center justify-center gap-2 cursor-pointer">
-                            <span>Synthesize AI Plan</span>
-                            <span class="text-xs">⚡</span>
+                            <span>Generate My Plan</span>
+                            <span class="text-xs">✨</span>
                         </button>
                     </form>
                 </div>
@@ -184,16 +227,16 @@
             <section class="flex-1 flex flex-col gap-6 min-w-0">
                 
                 <div id="empty-state" class="bg-white border border-slate-100 rounded-3xl p-12 text-center my-auto shadow-2xs flex flex-col items-center justify-center space-y-4">
-                    <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-2xl">🧪</div>
+                    <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-2xl">🍽️</div>
                     <div class="space-y-1 max-w-sm">
-                        <h3 class="text-base font-bold text-slate-800">Engine Awaiting Parameters</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Adjust your metrics on the configuration layout panel and click synthesize to compile targets via local Groq server instances.</p>
+                        <h3 class="text-base font-bold text-slate-800">Your plan will show up here</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Fill out your profile on the left, add any ingredients or a pantry photo, then hit Generate My Plan.</p>
                     </div>
                 </div>
 
                 <div id="loader" class="hidden bg-white border border-slate-100 rounded-3xl p-12 text-center my-auto flex flex-col items-center justify-center space-y-4">
                     <div class="w-12 h-12 border-4 border-slate-200 border-t-[#0B3C2A] rounded-full animate-spin"></div>
-                    <p class="text-xs font-bold text-slate-500 animate-pulse">Running Multi-Modal Inference Pipelines...</p>
+                    <p class="text-xs font-bold text-slate-500 animate-pulse">Building your personalized plan...</p>
                 </div>
 
                 <div id="results-workspace" class="hidden space-y-6">
@@ -215,7 +258,7 @@
 
                     <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-2xs space-y-4">
                         <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                            <span>📅</span> Integrated Menu Strategy
+                            <span>📅</span> Your Daily Menu
                         </h3>
                         <div class="space-y-3">
                             <div class="p-3.5 bg-slate-50/60 rounded-xl border border-slate-100">
@@ -235,15 +278,15 @@
 
                     <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-2xs space-y-3">
                         <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                            <span>🍳</span> Culinary Preparations & Guidelines
+                            <span>🍳</span> Recipes & Instructions
                         </h3>
-                        <div id="recipes-markdown-target" class="text-xs text-slate-600 leading-relaxed space-y-2 whitespace-pre-line bg-slate-50/40 p-4 rounded-2xl border border-slate-100">
-                            </div>
+                        <div id="recipes-markdown-target" class="text-xs text-slate-600 leading-relaxed space-y-2 bg-slate-50/40 p-4 rounded-2xl border border-slate-100">
+                        </div>
                     </div>
 
                     <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-2xs space-y-3">
                         <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                            <span>🔬</span> Material Inventory Assessment
+                            <span>🔬</span> Ingredient Breakdown
                         </h3>
                         <div id="analysis-table-container" class="overflow-x-auto custom-scrollbar">
                             <table class="w-full text-left border-collapse text-xs">
@@ -251,21 +294,21 @@
                                     <tr class="border-b border-slate-100 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
                                         <th class="pb-2">Ingredient</th>
                                         <th class="pb-2">Status</th>
-                                        <th class="pb-2">Clinical Clinical Assessment/Reasoning</th>
+                                        <th class="pb-2">Why</th>
                                     </tr>
                                 </thead>
                                 <tbody id="analysis-table-body" class="divide-y divide-slate-50">
-                                    </tbody>
+                                </tbody>
                             </table>
                         </div>
                     </div>
 
                     <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-2xs space-y-3">
                         <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                            <span>🛒</span> Required Shopping Provisions
+                            <span>🛒</span> Shopping List
                         </h3>
                         <ul id="shopping-list-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 font-medium">
-                            </ul>
+                        </ul>
                     </div>
 
                 </div>
@@ -274,8 +317,23 @@
     </div>
 
     <script>
-        // Track unique active ingredients inside client memory
-        let ingredientItems = ["Cheese", "Potatoes"];
+        // Track the two ingredient tag lists (ones the user has, ones to avoid) in client memory
+        const tagFields = {
+            include: {
+                items: ["Cheese", "Potatoes"],
+                containerId: 'pills-flex-container',
+                hiddenId: 'hidden-ingredients-field',
+                inputId: 'tag-input',
+                pillClass: 'bg-[#0B3C2A]/10 text-[#0B3C2A] border-[#0B3C2A]/10'
+            },
+            exclude: {
+                items: [],
+                containerId: 'exclude-pills-flex-container',
+                hiddenId: 'hidden-excluded-field',
+                inputId: 'exclude-tag-input',
+                pillClass: 'bg-rose-50 text-rose-700 border-rose-200'
+            }
+        };
 
         function dismissOnboarding() {
             const onboarding = document.getElementById('onboarding-screen');
@@ -295,39 +353,42 @@
             }
         }
 
-        function handleTagSubmit(event) {
+        function handleTagSubmit(event, fieldKey) {
             if (event.key === 'Enter') {
                 event.preventDefault();
-                const input = document.getElementById('tag-input');
+                const field = tagFields[fieldKey];
+                const input = document.getElementById(field.inputId);
                 const val = input.value.trim();
-                
-                if (val && !ingredientItems.includes(val)) {
-                    ingredientItems.push(val);
-                    renderIngredientPills();
+
+                if (val && !field.items.includes(val)) {
+                    field.items.push(val);
+                    renderIngredientPills(fieldKey);
                     input.value = '';
                 }
             }
         }
 
-        function removeIngredientTag(button, ingredientName) {
-            ingredientItems = ingredientItems.filter(item => item !== ingredientName);
-            renderIngredientPills();
+        function removeIngredientTag(fieldKey, ingredientName) {
+            const field = tagFields[fieldKey];
+            field.items = field.items.filter(item => item !== ingredientName);
+            renderIngredientPills(fieldKey);
         }
 
-        function renderIngredientPills() {
-            const container = document.getElementById('pills-flex-container');
-            const hiddenField = document.getElementById('hidden-ingredients-field');
-            
+        function renderIngredientPills(fieldKey) {
+            const field = tagFields[fieldKey];
+            const container = document.getElementById(field.containerId);
+            const hiddenField = document.getElementById(field.hiddenId);
+
             container.innerHTML = '';
-            ingredientItems.forEach(item => {
+            field.items.forEach(item => {
                 container.innerHTML += `
-                    <div class="inline-flex items-center gap-1 bg-[#0B3C2A]/10 text-[#0B3C2A] text-xs font-bold px-2.5 py-1 rounded-xl border border-[#0B3C2A]/10">
+                    <div class="inline-flex items-center gap-1 ${field.pillClass} text-xs font-bold px-2.5 py-1 rounded-xl border">
                         <span>${item}</span>
-                        <button type="button" onclick="removeIngredientTag(this, '${item}')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
+                        <button type="button" onclick="removeIngredientTag('${fieldKey}', '${item}')" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">×</button>
                     </div>
                 `;
             });
-            hiddenField.value = ingredientItems.join(', ');
+            hiddenField.value = field.items.join(', ');
         }
 
         function previewUploadedFile(input) {
@@ -353,9 +414,11 @@
 
             const formData = new FormData();
             formData.append('persona', document.getElementById('persona').value);
+            formData.append('diet_type', document.getElementById('diet_type').value);
             formData.append('cuisine', document.getElementById('cuisine').value);
             formData.append('effort', document.getElementById('effort').value);
             formData.append('ingredients', document.getElementById('hidden-ingredients-field').value);
+            formData.append('excluded_ingredients', document.getElementById('hidden-excluded-field').value);
             
             const fileInput = document.getElementById('pantry_image');
             if (fileInput.files.length > 0) {
@@ -369,7 +432,7 @@
                 });
 
                 if (!response.ok) {
-                    let errorMessage = `HTTP network anomaly detected: ${response.status}`;
+                    let errorMessage = `Something went wrong on our end (status ${response.status}).`;
                     try {
                         const errorData = await response.json();
                         if (errorData.error) {
@@ -392,7 +455,13 @@
                 document.getElementById('menu-lunch').innerText = data.menu?.lunch || '';
                 document.getElementById('menu-dinner').innerText = data.menu?.dinner || '';
 
-                document.getElementById('recipes-markdown-target').innerText = data.recipes || 'No specific recipe steps outlined.';
+                // Safely render markdown content into formatted HTML
+                const recipesTarget = document.getElementById('recipes-markdown-target');
+                if (window.marked && data.recipes) {
+                    recipesTarget.innerHTML = marked.parse(data.recipes);
+                } else {
+                    recipesTarget.innerText = data.recipes || 'No specific recipe steps outlined.';
+                }
 
                 // Build Table Matrix Dynamic Rows
                 const tableBody = document.getElementById('analysis-table-body');
@@ -409,7 +478,7 @@
                         `;
                     });
                 } else {
-                    tableBody.innerHTML = `<tr><td colspan="3" class="py-4 text-slate-400 text-center italic">No localized physical item tags parsed. Standard lifestyle fallback applied.</td></tr>`;
+                    tableBody.innerHTML = `<tr><td colspan="3" class="py-4 text-slate-400 text-center italic">No specific ingredients identified — recommendations are based on your profile instead.</td></tr>`;
                 }
 
                 // Append Shopping Items Elements
@@ -425,7 +494,7 @@
                         `;
                     });
                 } else {
-                    shoppingListContainer.innerHTML = `<li class="text-slate-400 italic">No additional provisions required.</li>`;
+                    shoppingListContainer.innerHTML = `<li class="text-slate-400 italic">Nothing else needed — you already have what you need!</li>`;
                 }
 
                 // Increment Gamification Streak UI State Counter
@@ -445,8 +514,8 @@
                 resultsWorkspace.classList.remove('hidden');
 
             } catch (err) {
-                console.error("System processing error:", err);
-                alert(`Error syncing with NutriCraft AI engine: ${err.message}`);
+                console.error("Plan generation error:", err);
+                alert(`We couldn't generate your plan: ${err.message}. Please try again.`);
                 loader.classList.add('hidden');
                 emptyState.classList.remove('hidden');
             }
