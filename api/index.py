@@ -41,17 +41,18 @@ def unified_diet_planner():
     
     json_instructions = """
     You must respond ONLY with a raw, valid JSON object matching this exact structure.
-    Do not use markdown hashtag headers (#, ##, ###, etc.) anywhere in your response - use bold text (**like this**) for any titles or emphasis instead.
+    Do not use markdown hashtag headers (#, ##, ###, etc.) anywhere in any text field - use bold text (**like this**) for emphasis instead.
+    IMPORTANT: every example value below (numbers, sample text) is a FORMAT EXAMPLE ONLY. Calculate real, plan-specific numbers every time based on THIS user's persona, goal, and generated menu - never copy an example number like "140g" verbatim. Two different requests should almost never produce identical macro numbers unless the request is genuinely identical.
     {
       "macros": {
-         "protein": "140g",
-         "carbs": "210g",
-         "fats": "65g"
+         "protein": "<calculated grams for this exact plan, formatted like '132g'>",
+         "carbs": "<calculated grams for this exact plan, formatted like '198g'>",
+         "fats": "<calculated grams for this exact plan, formatted like '58g'>"
       },
       "menu": {
-         "breakfast": "A single plain text sentence.",
-         "lunch": "A single plain text sentence.",
-         "dinner": "A single plain text sentence."
+         "breakfast": "A single plain text sentence describing the breakfast meal.",
+         "lunch": "A single plain text sentence describing the lunch meal.",
+         "dinner": "A single plain text sentence describing the dinner meal."
       },
       "ingredient_analysis": [
         {
@@ -60,9 +61,35 @@ def unified_diet_planner():
           "reasoning": "Nutritional reasoning."
         }
       ],
-      "recipes": "Provide 2-3 meal ideas. For each recipe, include prep time, cooking time, an ingredient list, and step-by-step instructions. Use bold text for recipe titles instead of hashtag headers.",
+      "recipes": [
+        {
+          "meal": "Breakfast",
+          "title": "Recipe title - must match the breakfast dish described in menu.breakfast above",
+          "prep_time": "5 mins",
+          "cook_time": "0 mins",
+          "ingredients": ["ingredient with amount", "ingredient with amount"],
+          "steps": ["First step.", "Second step."]
+        },
+        {
+          "meal": "Lunch",
+          "title": "Recipe title - must match the lunch dish described in menu.lunch above",
+          "prep_time": "10 mins",
+          "cook_time": "15 mins",
+          "ingredients": ["ingredient with amount"],
+          "steps": ["First step.", "Second step."]
+        },
+        {
+          "meal": "Dinner",
+          "title": "Recipe title - must match the dinner dish described in menu.dinner above",
+          "prep_time": "10 mins",
+          "cook_time": "20 mins",
+          "ingredients": ["ingredient with amount"],
+          "steps": ["First step.", "Second step."]
+        }
+      ],
       "shopping_list": ["ingredient 1", "ingredient 2"]
     }
+    The "recipes" array must always contain EXACTLY 3 entries - one each for Breakfast, Lunch, and Dinner, in that order - never fewer. Each recipe must be the SAME dish already named in the matching "menu" field for that meal, just with full prep/cook time, ingredients, and steps added - never invent a different dish for the recipe than what's already in the menu.
     """
 
     # Explicit, unambiguous dietary rules so the model reliably respects the user's selection
@@ -155,18 +182,46 @@ def unified_diet_planner():
         # closest equivalent - minimal reasoning, kept out of the JSON via reasoning_format.
         reasoning_kwargs = {"reasoning_effort": "low", "reasoning_format": "hidden"}
 
+    def fix_escaped_whitespace(value):
+        # Groq's JSON mode occasionally double-escapes whitespace - it writes the two
+        # literal characters backslash+n instead of an actual line break, which survives
+        # json.loads() as a real, valid (but wrong) string and shows up as visible "\n"
+        # text in the UI instead of a line break. Clean that up recursively so markdown
+        # bullet/numbered lists actually render as lists.
+        if isinstance(value, str):
+            return value.replace('\\n', '\n').replace('\\t', '\t')
+        if isinstance(value, list):
+            return [fix_escaped_whitespace(v) for v in value]
+        if isinstance(value, dict):
+            return {k: fix_escaped_whitespace(v) for k, v in value.items()}
+        return value
+
     def call_groq():
-        completion = client.chat.completions.create(
-            model=active_model,
-            messages=messages,
-            response_format={"type": "json_object"},
-            # The recipes field now asks for 2-3 full recipes with prep/cook time,
-            # ingredients, and steps, which needs more headroom than the default limit.
-            max_completion_tokens=3072,
-            **reasoning_kwargs
-        )
+        try:
+            completion = client.chat.completions.create(
+                model=active_model,
+                messages=messages,
+                response_format={"type": "json_object"},
+                # 3 full recipes (title, prep/cook time, ingredients, steps) are now
+                # always required, so this needs comfortable headroom above the default.
+                max_completion_tokens=4096,
+                **reasoning_kwargs
+            )
+        except TypeError as sdk_error:
+            # The installed `groq` package predates support for max_completion_tokens /
+            # reasoning_effort / reasoning_format (added around SDK v0.30+). Rather than
+            # hard-failing every request until the environment is fixed, fall back to a
+            # plain call so the app keeps working - but this loses the fix for the
+            # intermittent JSON-validation error, so this is a safety net, not a real
+            # substitute for upgrading. Run: pip install --upgrade groq
+            print(f"[groq SDK outdated, falling back to basic call - please upgrade groq] {sdk_error}")
+            completion = client.chat.completions.create(
+                model=active_model,
+                messages=messages,
+                response_format={"type": "json_object"}
+            )
         content = completion.choices[0].message.content.strip()
-        return json.loads(content)
+        return fix_escaped_whitespace(json.loads(content))
 
     try:
         try:
@@ -190,7 +245,16 @@ def unified_diet_planner():
                 "dinner": "System error."
             },
             "ingredient_analysis": [],
-            "recipes": f"⚠️ **AI System Error:** The AI encountered an unexpected error: \n\n`{str(e)}`",
+            "recipes": [
+                {
+                    "meal": "Error",
+                    "title": "AI System Error",
+                    "prep_time": "-",
+                    "cook_time": "-",
+                    "ingredients": [],
+                    "steps": [f"The AI encountered an unexpected error: {str(e)}"]
+                }
+            ],
             "shopping_list": []
         }
         return jsonify(fallback_data)

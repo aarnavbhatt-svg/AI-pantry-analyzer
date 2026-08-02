@@ -35,18 +35,27 @@
         .animate-progress {
             animation: fillProgress 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        /* Custom styling for parsed recipes markdown content */
-        #recipes-markdown-target p {
+        /* Fallback styling, only used if a recipe ever has to render as raw markdown text */
+        #recipes-container p {
             margin-bottom: 0.5rem;
         }
-        #recipes-markdown-target strong {
+        #recipes-container strong {
             color: #0B3C2A;
             font-weight: 700;
         }
-        #recipes-markdown-target ul, #recipes-markdown-target ol {
+        #recipes-container ul, #recipes-container ol {
             margin-left: 1.25rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        #recipes-container ul {
             list-style-type: disc;
+        }
+        #recipes-container ol {
+            list-style-type: decimal;
+        }
+        #recipes-container li {
+            margin-bottom: 0.25rem;
+            padding-left: 0.15rem;
         }
     </style>
 </head>
@@ -280,7 +289,7 @@
                         <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
                             <span>🍳</span> Recipes & Instructions
                         </h3>
-                        <div id="recipes-markdown-target" class="text-xs text-slate-600 leading-relaxed space-y-2 bg-slate-50/40 p-4 rounded-2xl border border-slate-100">
+                        <div id="recipes-container" class="text-xs text-slate-600 leading-relaxed space-y-4 bg-slate-50/40 p-4 rounded-2xl border border-slate-100">
                         </div>
                     </div>
 
@@ -455,12 +464,36 @@
                 document.getElementById('menu-lunch').innerText = data.menu?.lunch || '';
                 document.getElementById('menu-dinner').innerText = data.menu?.dinner || '';
 
-                // Safely render markdown content into formatted HTML
-                const recipesTarget = document.getElementById('recipes-markdown-target');
-                if (window.marked && data.recipes) {
-                    recipesTarget.innerHTML = marked.parse(data.recipes);
+                // Render each recipe as its own card - "recipes" is now a structured
+                // array (one entry per meal) rather than a single markdown blob, so
+                // formatting/line-break issues from free-text generation can't happen.
+                const recipesContainer = document.getElementById('recipes-container');
+                recipesContainer.innerHTML = '';
+                if (Array.isArray(data.recipes) && data.recipes.length > 0) {
+                    data.recipes.forEach(recipe => {
+                        const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+                        const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+                        const ingredientsHtml = ingredients.map(i => `<li>${i}</li>`).join('');
+                        const stepsHtml = steps.map(s => `<li>${s}</li>`).join('');
+
+                        recipesContainer.innerHTML += `
+                            <div class="pb-4 border-b border-slate-100 last:border-0 last:pb-0">
+                                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-1">
+                                    ${recipe.meal ? `<span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">${recipe.meal}</span>` : ''}
+                                    <h4 class="font-bold text-[#0B3C2A] text-sm">${recipe.title || 'Recipe'}</h4>
+                                </div>
+                                <p class="text-[11px] text-slate-400 font-semibold mb-2">Prep: ${recipe.prep_time || '-'} &nbsp;·&nbsp; Cook: ${recipe.cook_time || '-'}</p>
+                                ${ingredientsHtml ? `<p class="font-bold text-[11px] uppercase tracking-wide text-slate-500 mb-1">Ingredients</p><ul class="list-disc ml-4 mb-2 space-y-0.5">${ingredientsHtml}</ul>` : ''}
+                                ${stepsHtml ? `<p class="font-bold text-[11px] uppercase tracking-wide text-slate-500 mb-1">Steps</p><ol class="list-decimal ml-4 space-y-0.5">${stepsHtml}</ol>` : ''}
+                            </div>
+                        `;
+                    });
+                } else if (typeof data.recipes === 'string' && data.recipes) {
+                    // Defensive fallback in case the model ever ignores the array
+                    // format and returns freeform markdown text instead.
+                    recipesContainer.innerHTML = window.marked ? marked.parse(data.recipes) : data.recipes;
                 } else {
-                    recipesTarget.innerText = data.recipes || 'No specific recipe steps outlined.';
+                    recipesContainer.innerHTML = `<p class="text-slate-400 italic">No recipes were generated for this plan.</p>`;
                 }
 
                 // Build Table Matrix Dynamic Rows
