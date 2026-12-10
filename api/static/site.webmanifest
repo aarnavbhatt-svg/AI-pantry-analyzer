@@ -1,0 +1,17 @@
+{
+  "name": "NutriCraft",
+  "short_name": "NutriCraft",
+  "description": "A personalized meal planner for the food you already have.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f5ef",
+  "theme_color": "#305942",
+  "icons": [
+    {
+      "src": "/static/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
