@@ -9,8 +9,8 @@
 .preference-step>summary:after{content:'';display:none!important}.preference-step[open]>summary:after{content:'';display:none!important}.step-chevron{width:9px;height:9px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);margin:0 5px 5px 4px;flex:none}.preference-step[open] .step-chevron{transform:rotate(225deg);margin-bottom:-2px}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 @media print{.sidebar,.topbar,.intro,.banner,#builder,.footer,.result-actions,.tabs,.result-note,.toast,.button,.loading,.empty-results,.error,#saved-view,#about-view{display:none!important}.app{margin:0}.main{padding:0;max-width:none}.results-header{margin:0 0 20px}.panel{display:block!important;margin-bottom:25px}.recipe-body{display:block}.recipe,.meal-card,.stat{break-inside:avoid}body{background:white;font-size:11px}.meal-art{height:60px}.meal-grid{display:grid;grid-template-columns:repeat(3,1fr)}.meal-card{display:block}.recipe summary{list-style:none}.shopping{grid-template-columns:1fr 1fr}.copy-fallback{display:none!important}}
-</style></head>
-<body><a class="skip" href="#main">Skip to content</a>
+</style><link rel="stylesheet" href="/static/auth.css"></head>
+<body><span id="auth-config" hidden data-url="{{ supabase_url|e }}" data-key="{{ supabase_anon_key|e }}"></span><a class="skip" href="#main">Skip to content</a>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <symbol id="leaf" viewBox="0 0 32 32"><path d="M7 26C1 12 12 3 27 5c1 14-6 24-18 19M6 28 22 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
@@ -24,7 +24,7 @@
 <g fill="#e6d3a2"><ellipse cx="142" cy="100" rx="6" ry="4"/><ellipse cx="135" cy="121" rx="6" ry="4"/><ellipse cx="160" cy="91" rx="6" ry="4"/><ellipse cx="155" cy="135" rx="6" ry="4"/><ellipse cx="105" cy="90" rx="6" ry="4"/><ellipse cx="195" cy="109" rx="6" ry="4"/></g><path d="M29 58v35q0 10 8 10v70M37 58v35m8-35v35q0 10-8 10M263 58v115m0-115q-15 20-12 44h12" fill="none" stroke="#627256" stroke-width="3" stroke-linecap="round"/></symbol>
 </defs></svg>
 <aside class="sidebar"><a class="brand" href="/" aria-label="NutriCraft home"><svg class="brand-icon" aria-hidden="true"><use href="#leaf"/></svg>NutriCraft</a><p class="sidebar-label">YOUR KITCHEN</p><nav class="nav" aria-label="Main navigation"><button type="button" data-view="planner" aria-current="page"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#grid"/></svg>Meal planner</button><button type="button" data-view="saved"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#book"/></svg>Recipe box <small id="saved-count">0</small></button><button type="button" data-view="about"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#info"/></svg>How it works</button></nav><div class="sidebar-bottom"><b>A little planning goes a long way.</b>Start with your pantry.<br>Make something good.</div></aside>
-<div class="app"><header class="topbar"><div class="breadcrumb">Your kitchen <span aria-hidden="true">/</span> <b id="page-label">Meal planner</b></div><span class="local-label"><i aria-hidden="true"></i>No account needed</span></header>
+<div class="app"><header class="topbar"><div class="breadcrumb">Your kitchen <span aria-hidden="true">/</span> <b id="page-label">Meal planner</b></div><div class="account-nav"><span class="account-status" id="account-status">No account needed</span><button type="button" class="account-button" id="account-button">Sign in</button><button type="button" class="account-signout hidden" id="account-signout">Sign out</button></div></header>
 <main class="main" id="main">
 <section id="planner-view"><div class="intro"><div><p class="eyebrow">Small ingredients. Plenty of possibilities.</p><h1>What sounds good today?</h1><p>A meal plan built around your food, your tastes, and your kind of day.</p></div><div class="intro-actions"><button type="button" class="button primary" id="start-planning">Start with my pantry <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#arrow"/></svg></button><button type="button" class="button" id="show-example">See an example</button></div></div>
 <div class="banner" id="welcome-banner"><div class="banner-copy"><p class="eyebrow">From pantry to plate</p><h2>You might already have<br>the makings of a good meal.</h2><p>Tell us what's on hand. We'll help you put it together, with a short list for anything missing.</p></div><div class="banner-art" aria-hidden="true"><svg viewBox="0 0 300 210"><use href="#bowl"/></svg></div></div>
@@ -55,7 +55,8 @@
 </section>
 <section id="saved-view" class="hidden"><div class="section-intro"><p class="eyebrow">Keep the good ones</p><h1>Your recipe box</h1><p>Plans you chose to save, kept in this browser on this device. Photos aren't saved. Clearing browser data removes saved plans.</p></div><div id="saved-list" class="saved-grid"></div><div id="saved-empty" class="card"><h2 style="font:25px Georgia,serif">A home for meals worth making again.</h2><p class="card-description" style="margin-top:10px">Create a plan, then choose Save plan to keep it here.</p><button type="button" class="button primary" data-view="planner">Plan something good</button></div></section>
 <section id="about-view" class="hidden"><div class="section-intro"><p class="eyebrow">A calmer kind of meal planning</p><h1>Good food. Less guesswork.</h1><p>NutriCraft starts with what you have and helps turn it into a day of meals that fits your routine.</p></div><div class="prose"><div class="process-grid"><div class="card process-card"><span class="number">01</span><h2>Add what you have</h2><p>Type pantry ingredients or add one photo. Star anything you want to use first.</p></div><div class="card process-card"><span class="number">02</span><h2>Make it yours</h2><p>Choose your diet, cooking time, equipment, household size, and favorite flavors—or keep the ready-made defaults.</p></div><div class="card process-card"><span class="number">03</span><h2>Cook with a plan</h2><p>Get breakfast, lunch, dinner, full recipes, and one combined shopping list.</p></div></div><div class="card"><h2>What the plan means.</h2><p>Portions apply to each recipe; nutrition estimates are for one person. Budget-friendly prioritizes common ingredients and ingredient reuse—it isn't a price guarantee.</p></div><div class="card"><h2>Your kitchen stays yours.</h2><p>Generation sends your preferences, ingredients, and any photo to Groq. Photos are resized and stripped of metadata before being sent. The app doesn't save uploads or require an account.</p><p>Only pressing Save plan stores a plan, its preferences, and checked shopping items in this browser. Anyone using this browser profile may see saved plans. You can remove them from the recipe box.</p></div><div class="card"><h2>A starting point, with room for judgment.</h2><p>Meal ideas are generated with AI. Photos can be misread and nutrition estimates can be inaccurate. Check allergens, dietary requirements, ingredient quantities, and cooking instructions yourself. This app provides general meal ideas, not medical advice.</p><p>The star means “try to use this first.” It doesn't assess food freshness or food safety. Always check the food itself.</p></div></div></section>
-<footer class="footer"><span>NutriCraft · Made for everyday kitchens.</span><span>Plan thoughtfully. Cook simply.</span></footer></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<footer class="footer"><span>NutriCraft · Made for everyday kitchens.</span><span class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span><span>Plan thoughtfully. Cook simply.</span></footer></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title"><div class="auth-shell"><div class="auth-head"><div><h2 id="auth-title">Your NutriCraft account</h2><p>Save good plans and find them on another device.</p></div><button class="auth-close" id="auth-close" type="button" aria-label="Close account dialog">×</button></div><div id="auth-form-view"><div class="auth-tabs" role="tablist" aria-label="Account action"><button type="button" role="tab" aria-selected="true" data-auth-mode="signin">Sign in</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-auth-mode="signup">Create account</button></div><button class="auth-google" id="auth-google" type="button">Continue with Google</button><div class="auth-divider">or use email</div><div class="auth-message hidden" id="auth-message" role="status" aria-live="polite"></div><form id="auth-form"><div class="auth-field hidden" id="auth-username-field"><label for="auth-username">Username</label><input id="auth-username" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="kitchen_friend"></div><div class="auth-field"><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="auth-field"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></div><button class="auth-submit" id="auth-submit" type="submit">Sign in</button></form><button class="auth-secondary" id="auth-forgot" type="button">Forgot your password?</button><p class="auth-note">You can keep using NutriCraft without an account. Guest plans stay in this browser.</p><p class="auth-legal">By continuing, you agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Policy</a>.</p></div><div class="auth-import hidden" id="auth-import-view"><span class="eyebrow">One quick choice</span><h3>Bring your plans with you?</h3><p id="auth-import-text"></p><div class="auth-import-actions"><button class="button primary" id="auth-import-plans" type="button">Move plans to my account</button><button class="button" id="auth-skip-import" type="button">Keep them on this device</button></div></div><div class="hidden" id="auth-reset-view"><div class="auth-message" id="auth-reset-message">Choose a new password with at least 8 characters.</div><div class="auth-field"><label for="auth-new-password">New password</label><input id="auth-new-password" type="password" autocomplete="new-password" minlength="8"></div><button class="auth-submit" id="auth-reset-submit" type="button">Update password</button></div></div></dialog>
 <script>'use strict';
 const $ = id => document.getElementById(id);
 const state = {ingredients: [], avoid: [], priority: [], current: null, previous: null, saved: [], busy: false, photoURL: null};
@@ -277,20 +278,31 @@ $('planner-form').addEventListener('submit', async event => {
   }
 });
 function newId() { return typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2); }
-function loadSaved() {
-  try { const raw = JSON.parse(localStorage.getItem(STORAGE) || '[]'); state.saved = Array.isArray(raw) ? raw.filter(item => item && typeof item.id === 'string' && !item.demo && validPlan(item.plan) && validPrefs(item.prefs) && Array.isArray(item.checked) && item.checked.every(i => Number.isInteger(i) && i >= 0 && i < item.plan.shopping_list.length)).slice(0, 8) : []; }
-  catch { state.saved = []; }
-  $('saved-count').textContent = state.saved.length;
+function validStoredPlan(item) {
+  return item && typeof item.id === 'string' && !item.demo && validPlan(item.plan) && validPrefs(item.prefs) &&
+    Array.isArray(item.checked) && item.checked.every(i => Number.isInteger(i) && i >= 0 && i < item.plan.shopping_list.length);
 }
-function persist(next) {
+function getGuestPlans() {
+  try { const raw = JSON.parse(localStorage.getItem(STORAGE) || '[]'); return Array.isArray(raw) ? raw.filter(validStoredPlan).slice(0, 8) : []; }
+  catch { return []; }
+}
+function setSavedPlans(plans) {
+  state.saved = Array.isArray(plans) ? plans.filter(validStoredPlan).slice(0, 8) : [];
+  $('saved-count').textContent = state.saved.length;
+  if (!$('saved-view').classList.contains('hidden')) renderSaved();
+}
+function loadSaved() { setSavedPlans(getGuestPlans()); }
+function persistGuest(next) {
   try { localStorage.setItem(STORAGE, JSON.stringify(next)); state.saved = next; $('saved-count').textContent = next.length; return true; }
   catch { notify("This browser couldn't save the plan. You can still print it."); return false; }
 }
-$('save-plan').onclick = () => {
+$('save-plan').onclick = async () => {
   if (!state.current || state.current.demo) return;
   const copy = JSON.parse(JSON.stringify(state.current)); const next = [copy, ...state.saved.filter(item => item.id !== copy.id)];
   if (next.length > 8) { notify('Your recipe box holds 8 plans. Remove one before saving another.'); return; }
-  if (persist(next)) notify('Saved on this device, including your shopping checkmarks.');
+  if (window.NutriCraftAccount?.isSignedIn()) {
+    if (await window.NutriCraftAccount.savePlan(copy)) { setSavedPlans(next); notify('Saved to your account, including your shopping checkmarks.'); }
+  } else if (persistGuest(next)) notify('Saved on this device, including your shopping checkmarks.');
 };
 function renderSaved() {
   $('saved-list').replaceChildren(); $('saved-empty').classList.toggle('hidden', state.saved.length > 0);
@@ -300,7 +312,12 @@ function renderSaved() {
     card.append(el('h2', item.plan.recipes[2].title), el('p', `Three meals · ${item.prefs.servings} ${Number(item.prefs.servings) === 1 ? 'person' : 'people'} · ${item.prefs.diet_type === 'Meat Eater' ? 'All foods' : item.prefs.diet_type}`));
     const actions = el('div', undefined, 'actions'), open = el('button', 'Open plan', 'button'), remove = el('button', 'Remove', 'button quiet'); open.type = remove.type = 'button';
     open.onclick = () => { state.previous = null; $('show-example').textContent = 'See an example'; state.current = JSON.parse(JSON.stringify(item)); navigate('planner'); $('error').classList.add('hidden'); renderPlan(); $('builder').open = false; $('builder-summary').textContent = 'Build a new plan'; focusResults(); };
-    remove.onclick = () => { if (persist(state.saved.filter(saved => saved.id !== item.id))) { renderSaved(); notify('Plan removed from this device.'); } };
+    remove.onclick = async () => {
+      const next = state.saved.filter(saved => saved.id !== item.id);
+      if (window.NutriCraftAccount?.isSignedIn()) {
+        if (await window.NutriCraftAccount.removePlan(item.id)) { setSavedPlans(next); notify('Plan removed from your account.'); }
+      } else if (persistGuest(next)) { renderSaved(); notify('Plan removed from this device.'); }
+    };
     actions.append(open, remove); card.append(actions); $('saved-list').append(card);
   });
 }
@@ -338,5 +355,12 @@ $('show-example').onclick = () => {
   state.current = {id: 'example', created: new Date().toISOString(), plan: JSON.parse(JSON.stringify(EXAMPLE)), prefs: {persona: 'Dormant/Sedentary', diet_type: 'Vegetarian', cuisine: 'Mediterranean', effort: 'High (Meal prep/Complex)', equipment: 'Full kitchen', servings: 1, spending: 'Budget-friendly', ingredients: ['Eggs', 'Spinach', 'Rice', 'Chickpeas', 'Potatoes'], excluded_ingredients: [], use_first: ['Spinach']}, checked: [], demo: true};
   $('error').classList.add('hidden'); renderPlan(); $('builder').open = false; $('builder-summary').textContent = 'Make a plan with your own ingredients'; focusResults();
 };
+window.NutriCraft = {
+  getGuestPlans,
+  clearGuestPlans: () => localStorage.removeItem(STORAGE),
+  setSavedPlans,
+  showGuestPlans: loadSaved,
+  notify
+};
 loadSaved(); renderIngredients();
-</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script><script src="/static/auth.js"></script></body></html>

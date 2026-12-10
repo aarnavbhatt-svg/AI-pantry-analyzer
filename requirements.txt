@@ -1,4 +1,5 @@
 Flask==3.0.2
+Flask-Limiter>=3.8.0,<5
 groq>=0.31.0
 Pillow==10.3.0
 python-dotenv==1.0.1

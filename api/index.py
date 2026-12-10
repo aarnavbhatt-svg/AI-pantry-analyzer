@@ -11,12 +11,22 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from groq import Groq, APIError
 from PIL import Image, ImageOps, UnidentifiedImageError
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 load_dotenv()
 app = Flask(__name__, template_folder=str(Path(__file__).resolve().parent.parent / 'templates'))
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 app.config['MAX_CONTENT_LENGTH'] = 4 * 1024 * 1024
+limiter = Limiter(
+    key_func=get_remote_address,
+    app=app,
+    default_limits=[],
+    storage_uri=os.getenv('RATELIMIT_STORAGE_URI', 'memory://'),
+)
 MAX_PHOTO = 3 * 1024 * 1024
 Image.MAX_IMAGE_PIXELS = 20_000_000
 client = Groq(api_key=os.environ['GROQ_API_KEY'], timeout=35, max_retries=0) if os.getenv('GROQ_API_KEY') else None
@@ -257,6 +267,13 @@ def completion_options(create, model, messages, attempt):
 def response_headers(response):
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Referrer-Policy'] = 'same-origin'
+    response.headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
+    response.headers['Content-Security-Policy'] = (
+        "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+        "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+        "connect-src 'self' https://*.supabase.co wss://*.supabase.co; "
+        "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    )
     if request.path.startswith('/api/'):
         response.headers['Cache-Control'] = 'no-store'
     return response
@@ -267,12 +284,32 @@ def too_large(_error):
     return jsonify(error='The upload is too large. Use one pantry photo smaller than 3 MB.'), 413
 
 
+@app.errorhandler(429)
+def rate_limited(_error):
+    return jsonify(error='Too many meal-plan requests from this connection. Please wait and try again.'), 429
+
+
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template(
+        'index.html',
+        supabase_url=os.getenv('SUPABASE_URL', ''),
+        supabase_anon_key=os.getenv('SUPABASE_ANON_KEY', ''),
+    )
+
+
+@app.route('/privacy')
+def privacy():
+    return render_template('privacy.html')
+
+
+@app.route('/terms')
+def terms():
+    return render_template('terms.html')
 
 
 @app.route('/api/pantry', methods=['POST'])
+@limiter.limit(lambda: os.getenv('PANTRY_RATE_LIMIT', '20 per hour'))
 def unified_diet_planner():
     try:
         prefs = read_preferences()
