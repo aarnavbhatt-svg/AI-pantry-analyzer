@@ -4,7 +4,8 @@
   "private": true,
   "description": "NutriCraft iOS application",
   "scripts": {
-    "sync": "cap sync ios",
+    "build:web": "node scripts/build-web.mjs",
+    "sync": "npm run build:web && cap sync ios",
     "open": "cap open ios",
     "run": "cap run ios",
     "doctor": "cap doctor"
@@ -17,7 +18,8 @@
     "@capacitor/preferences": "^9.0.0",
     "@capacitor/share": "^9.0.0",
     "@capacitor/splash-screen": "^9.0.0",
-    "@capacitor/status-bar": "^9.0.0"
+    "@capacitor/status-bar": "^9.0.0",
+    "@supabase/supabase-js": "^2.57.4"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.0",

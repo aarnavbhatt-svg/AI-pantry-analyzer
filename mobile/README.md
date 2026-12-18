@@ -1,6 +1,7 @@
 # NutriCraft for iOS
 
-The native application is built with Capacitor and keeps the Flask API on Render.
+The native application is built with Capacitor. Its interface is packaged inside
+the app while the Flask meal-planning API remains on Render.
 
 ## Local setup
 
@@ -17,7 +18,9 @@ updates the native packages.
 The provisional bundle identifier is `com.aarnavbhatt.nutricraft`. Confirm it before creating the App Store Connect record because the identifier cannot be changed after submission.
 
 The generated app currently targets iOS 16 or newer and uses Swift Package
-Manager for Capacitor dependencies.
+Manager for Capacitor dependencies. `npm run build:web` creates the packaged
+interface from the shared website template and points meal requests at the
+production API.
 
 ## Planned native work
 

@@ -1,0 +1,30 @@
+html.mobile-app {
+  background: #f4f5ef;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.mobile-app body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  overscroll-behavior-y: none;
+}
+
+html.mobile-app #auth-google {
+  display: none !important;
+}
+
+html.mobile-app input,
+html.mobile-app select,
+html.mobile-app textarea {
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  html.mobile-app .main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  html.mobile-app .toast {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+}
