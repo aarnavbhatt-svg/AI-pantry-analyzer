@@ -28,6 +28,7 @@ limiter = Limiter(
     storage_uri=os.getenv('RATELIMIT_STORAGE_URI', 'memory://'),
 )
 MAX_PHOTO = 3 * 1024 * 1024
+MOBILE_ORIGINS = {'capacitor://localhost'}
 Image.MAX_IMAGE_PIXELS = 20_000_000
 client = Groq(api_key=os.environ['GROQ_API_KEY'], timeout=35, max_retries=0) if os.getenv('GROQ_API_KEY') else None
 
@@ -276,6 +277,12 @@ def response_headers(response):
     )
     if request.path.startswith('/api/'):
         response.headers['Cache-Control'] = 'no-store'
+        origin = request.headers.get('Origin')
+        if origin in MOBILE_ORIGINS:
+            response.headers['Access-Control-Allow-Origin'] = origin
+            response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
+            response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
+            response.vary.add('Origin')
     return response
 
 
@@ -306,6 +313,15 @@ def privacy():
 @app.route('/terms')
 def terms():
     return render_template('terms.html')
+
+
+@app.route('/api/mobile-config')
+def mobile_config():
+    """Return only public client configuration used by the packaged iOS app."""
+    return jsonify(
+        supabase_url=os.getenv('SUPABASE_URL', ''),
+        supabase_anon_key=os.getenv('SUPABASE_ANON_KEY', ''),
+    )
 
 
 @app.route('/api/pantry', methods=['POST'])
