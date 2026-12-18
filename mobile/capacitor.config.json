@@ -1,0 +1,21 @@
+{
+  "appId": "com.aarnavbhatt.nutricraft",
+  "appName": "NutriCraft",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic",
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 1200,
+      "backgroundColor": "#F8F7F2",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#315B45"
+    }
+  }
+}
