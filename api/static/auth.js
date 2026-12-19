@@ -15,7 +15,9 @@
     usernameField: $('auth-username-field'), forgot: $('auth-forgot'), tabs: [...document.querySelectorAll('[data-auth-mode]')],
     formView: $('auth-form-view'), importView: $('auth-import-view'), importText: $('auth-import-text'),
     importPlans: $('auth-import-plans'), skipImport: $('auth-skip-import'), resetView: $('auth-reset-view'),
-    resetPassword: $('auth-new-password'), resetSubmit: $('auth-reset-submit')
+    resetPassword: $('auth-new-password'), resetSubmit: $('auth-reset-submit'), accountView: $('auth-account-view'),
+    accountIdentity: $('auth-account-identity'), deleteStart: $('auth-delete-start'), deleteConfirm: $('auth-delete-confirm'),
+    deleteConfirmButton: $('auth-delete-confirm-button'), deleteCancel: $('auth-delete-cancel'), deleteMessage: $('auth-delete-message')
   };
   let client = null, session = null, profile = null, mode = 'signin', busy = false, pendingImport = [];
 
@@ -29,7 +31,7 @@
 
   function setBusy(next) {
     busy = next;
-    for (const control of [ui.submit, ui.google, ui.resetSubmit]) if (control) control.disabled = next;
+    for (const control of [ui.submit, ui.google, ui.resetSubmit, ui.deleteStart, ui.deleteConfirmButton, ui.deleteCancel]) if (control) control.disabled = next;
   }
 
   function setMode(next) {
@@ -50,9 +52,28 @@
     ui.formView.classList.remove('hidden');
     ui.importView.classList.add('hidden');
     ui.resetView.classList.add('hidden');
+    ui.accountView.classList.add('hidden');
+  }
+
+  function showAccount() {
+    ui.formView.classList.add('hidden');
+    ui.importView.classList.add('hidden');
+    ui.resetView.classList.add('hidden');
+    ui.accountView.classList.remove('hidden');
+    ui.accountIdentity.textContent = profile?.username ? `@${profile.username} · ${session.user.email || 'Signed in'}` : session.user.email || 'Signed in';
+    ui.deleteStart.classList.remove('hidden');
+    ui.deleteConfirm.classList.add('hidden');
+    ui.deleteMessage.textContent = '';
+    ui.deleteMessage.classList.add('hidden');
+    ui.deleteMessage.classList.remove('error');
   }
 
   function openDialog(nextMode = 'signin') {
+    if (session?.user) {
+      showAccount();
+      ui.dialog.showModal();
+      return;
+    }
     showForm();
     setMode(nextMode);
     if (!configured) setMessage('Account sign-in is ready in the code but still needs the Supabase environment variables on Render.', true);
@@ -127,6 +148,7 @@
     sessionStorage.setItem(promptKey, 'shown');
     ui.formView.classList.add('hidden');
     ui.resetView.classList.add('hidden');
+    ui.accountView.classList.add('hidden');
     ui.importView.classList.remove('hidden');
     ui.importText.textContent = `We found ${pendingImport.length} ${pendingImport.length === 1 ? 'plan' : 'plans'} saved on this device. Move ${pendingImport.length === 1 ? 'it' : 'them'} into your account?`;
     if (!ui.dialog.open) ui.dialog.showModal();
@@ -258,6 +280,37 @@
   });
 
   ui.skipImport.addEventListener('click', closeDialog);
+  ui.deleteStart.addEventListener('click', () => {
+    ui.deleteConfirm.classList.remove('hidden');
+    ui.deleteStart.classList.add('hidden');
+    ui.deleteConfirmButton.focus();
+  });
+  ui.deleteCancel.addEventListener('click', () => {
+    ui.deleteConfirm.classList.add('hidden');
+    ui.deleteStart.classList.remove('hidden');
+    ui.deleteStart.focus();
+  });
+  ui.deleteConfirmButton.addEventListener('click', async () => {
+    if (!client || !session?.user || busy) return;
+    setBusy(true);
+    ui.deleteMessage.textContent = '';
+    ui.deleteMessage.classList.add('hidden');
+    const {error} = await client.rpc('delete_own_account');
+    if (error) {
+      ui.deleteMessage.textContent = 'Your account could not be deleted. Please try again.';
+      ui.deleteMessage.classList.remove('hidden');
+      ui.deleteMessage.classList.add('error');
+      setBusy(false);
+      return;
+    }
+    await client.auth.signOut({scope: 'local'});
+    session = null;
+    profile = null;
+    setBusy(false);
+    updateAccountUI();
+    closeDialog(true);
+    window.NutriCraft?.notify('Your account and saved plans were permanently deleted.');
+  });
   ui.signout.addEventListener('click', async () => {
     if (!client || busy) return;
     setBusy(true);
@@ -281,7 +334,7 @@
       setTimeout(async () => {
         if (event === 'PASSWORD_RECOVERY') {
           session = nextSession;
-          ui.formView.classList.add('hidden'); ui.importView.classList.add('hidden'); ui.resetView.classList.remove('hidden');
+          ui.formView.classList.add('hidden'); ui.importView.classList.add('hidden'); ui.accountView.classList.add('hidden'); ui.resetView.classList.remove('hidden');
           if (!ui.dialog.open) ui.dialog.showModal();
           ui.resetPassword.focus();
           return;

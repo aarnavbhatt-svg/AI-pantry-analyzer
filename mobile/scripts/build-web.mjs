@@ -20,6 +20,10 @@ html = html
     'data-url="{{ supabase_url|e }}" data-key="{{ supabase_anon_key|e }}"',
     'data-url="" data-key=""'
   )
+  .replace(
+    '<label for="pantry_image">Choose a photo</label><input type="file" id="pantry_image" accept="image/jpeg,image/png,image/webp">',
+    '<span class="field-label">Add a photo</span><div class="mobile-photo-actions"><button class="button" id="mobile-take-photo" type="button">Take photo</button><button class="button" id="mobile-choose-photo" type="button">Choose from library</button></div><input class="mobile-photo-input" type="file" id="pantry_image" accept="image/jpeg,image/png,image/webp">'
+  )
   .replaceAll("fetch('/api/pantry'", `fetch('${apiBase}/api/pantry'`)
   .replaceAll('href="/privacy"', `href="${apiBase}/privacy" target="_blank" rel="noopener"`)
   .replaceAll('href="/terms"', `href="${apiBase}/terms" target="_blank" rel="noopener"`)

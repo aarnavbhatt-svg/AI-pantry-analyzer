@@ -22,10 +22,24 @@ Manager for Capacitor dependencies. `npm run build:web` creates the packaged
 interface from the shared website template and points meal requests at the
 production API.
 
-## Planned native work
+## Current native features
 
-- Package the complete planner instead of loading the hosted website.
-- Use the native camera/photo picker for pantry photos.
-- Add native Sign in with Apple and Google callback handling.
-- Add share, haptics, offline saved plans, and in-app account deletion.
-- Add production icons, launch assets, privacy declarations, and review metadata.
+- The complete planner is packaged inside the application.
+- Pantry photos can be taken with the camera or selected from the photo library.
+- Email/password accounts and guest mode are available in the application.
+- Signed-in users can permanently delete their account and cloud-saved plans.
+- Camera and photo-library privacy descriptions are included in the iOS project.
+
+Before testing account deletion, run both SQL files in `supabase/migrations` in
+filename order. The second migration creates a protected
+`delete_own_account()` function that can only delete the currently authenticated
+user.
+
+## Remaining submission work
+
+- Configure the production Render deployment and verify the mobile config route.
+- Test camera, photo-library, account creation, and account deletion on a real iPhone.
+- Replace provisional icon and launch artwork with final production assets.
+- Configure Apple signing, create the App Store Connect record, and upload to TestFlight.
+- Complete App Privacy, age rating, support URL, screenshots, and review notes.
+- Add Sign in with Apple before exposing any third-party login provider in the iOS app.

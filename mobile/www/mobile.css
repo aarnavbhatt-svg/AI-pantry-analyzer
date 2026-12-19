@@ -19,6 +19,26 @@ html.mobile-app textarea {
   font-size: 16px;
 }
 
+html.mobile-app .mobile-photo-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+html.mobile-app .mobile-photo-actions .button {
+  width: 100%;
+  white-space: normal;
+}
+
+html.mobile-app .mobile-photo-input {
+  display: none;
+}
+
+html.mobile-app .mobile-photo-input-fallback {
+  display: block;
+  margin-top: 8px;
+}
+
 @media (max-width: 720px) {
   html.mobile-app .main {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
@@ -26,5 +46,9 @@ html.mobile-app textarea {
 
   html.mobile-app .toast {
     bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  html.mobile-app .mobile-photo-actions {
+    grid-template-columns: 1fr;
   }
 }
