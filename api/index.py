@@ -315,6 +315,11 @@ def terms():
     return render_template('terms.html')
 
 
+@app.route('/support')
+def support():
+    return render_template('support.html')
+
+
 @app.route('/api/mobile-config')
 def mobile_config():
     """Return only public client configuration used by the packaged iOS app."""
