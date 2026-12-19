@@ -27,6 +27,7 @@ html = html
   .replaceAll("fetch('/api/pantry'", `fetch('${apiBase}/api/pantry'`)
   .replaceAll('href="/privacy"', `href="${apiBase}/privacy" target="_blank" rel="noopener"`)
   .replaceAll('href="/terms"', `href="${apiBase}/terms" target="_blank" rel="noopener"`)
+  .replaceAll('href="/support"', `href="${apiBase}/support" target="_blank" rel="noopener"`)
   .replace(
     '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>',
     '<script src="./supabase.js"></script>'

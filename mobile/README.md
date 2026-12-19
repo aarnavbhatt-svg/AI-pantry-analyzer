@@ -29,6 +29,7 @@ production API.
 - Email/password accounts and guest mode are available in the application.
 - Signed-in users can permanently delete their account and cloud-saved plans.
 - Camera and photo-library privacy descriptions are included in the iOS project.
+- The app privacy manifest and export-compliance declaration are included.
 
 Before testing account deletion, run both SQL files in `supabase/migrations` in
 filename order. The second migration creates a protected
@@ -43,3 +44,6 @@ user.
 - Configure Apple signing, create the App Store Connect record, and upload to TestFlight.
 - Complete App Privacy, age rating, support URL, screenshots, and review notes.
 - Add Sign in with Apple before exposing any third-party login provider in the iOS app.
+
+See `APP_STORE_SUBMISSION.md` for the prepared metadata, privacy answers,
+review notes, screenshot sizes, and release checklist.
