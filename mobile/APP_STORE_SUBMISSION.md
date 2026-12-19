@@ -104,7 +104,7 @@ Apple) before exposing it.
 - [x] In-app account deletion is implemented in code.
 - [x] Privacy manifest and export-compliance setting are in the Xcode project.
 - [ ] Run both Supabase migrations in filename order and test deletion against production.
-- [ ] Confirm `https://ai-pantry-analyzer.onrender.com/api/mobile-config` returns the production public Supabase URL and anon key.
+- [x] Confirmed on December 19, 2026 that `https://ai-pantry-analyzer.onrender.com/api/mobile-config` returns the production public Supabase URL and anon key.
 - [ ] Replace the placeholder icon with the developer's final 1024 × 1024 PNG.
 - [ ] Select the Apple Developer team in Xcode and confirm the final bundle ID.
 - [ ] Test sign-up, sign-in, password reset, plan save/sync, deletion, camera, and photo library on a physical iPhone.
