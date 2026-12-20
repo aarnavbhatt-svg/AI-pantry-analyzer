@@ -103,7 +103,8 @@ Apple) before exposing it.
 - [x] Privacy policy, terms, and public support page are available in code.
 - [x] In-app account deletion is implemented in code.
 - [x] Privacy manifest and export-compliance setting are in the Xcode project.
-- [ ] Run both Supabase migrations in filename order and test deletion against production.
+- [x] Both Supabase migrations are applied in production; on December 19, 2026 the deletion RPC was confirmed to exist and reject anonymous callers with HTTP 401.
+- [ ] Test production deletion using a dedicated disposable account, then confirm its profile and saved plans are removed.
 - [x] Confirmed on December 19, 2026 that `https://ai-pantry-analyzer.onrender.com/api/mobile-config` returns the production public Supabase URL and anon key.
 - [ ] Replace the placeholder icon with the developer's final 1024 × 1024 PNG.
 - [ ] Select the Apple Developer team in Xcode and confirm the final bundle ID.
