@@ -1,0 +1,28 @@
+{
+  "name": "nutricraft-ios",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Alpaka iOS application",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "sync": "npm run build:web && cap sync ios",
+    "open": "cap open ios",
+    "run": "cap run ios",
+    "doctor": "cap doctor",
+    "preflight": "npm run build:web && node scripts/testflight-preflight.mjs"
+  },
+  "dependencies": {
+    "@capacitor/camera": "^9.0.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.0",
+    "@supabase/supabase-js": "^2.57.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,4 +1,4 @@
-# NutriCraft account setup
+# Alpaka account setup
 
 The application supports guest use without configuration. To enable email/password accounts, Google sign-in, usernames, password recovery, and cloud-saved plans, connect a Supabase project.
 

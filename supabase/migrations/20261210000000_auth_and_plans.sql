@@ -1,4 +1,4 @@
--- NutriCraft account profiles and per-user saved plans.
+-- Alpaka account profiles and per-user saved plans.
 -- Run this migration in a Supabase project before enabling account UI.
 
 create table if not exists public.profiles (

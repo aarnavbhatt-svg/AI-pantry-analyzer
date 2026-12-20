@@ -1,6 +1,6 @@
 {
-  "name": "NutriCraft",
-  "short_name": "NutriCraft",
+  "name": "Alpaka",
+  "short_name": "Alpaka",
   "description": "A personalized meal planner for the food you already have.",
   "start_url": "/",
   "display": "standalone",

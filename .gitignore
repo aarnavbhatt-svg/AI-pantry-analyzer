@@ -19,3 +19,13 @@ Thumbs.db
 
 # Vercel: Ignore local development build logs and project state
 .vercel/
+
+# iOS / Capacitor development
+/.npm-cache/
+mobile/node_modules/
+mobile/.npm-cache/
+mobile/build/
+mobile/.env
+mobile/ios/App/DerivedData/
+*.xcuserstate
+xcuserdata/
