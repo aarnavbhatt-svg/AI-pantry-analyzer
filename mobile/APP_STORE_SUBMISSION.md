@@ -1,11 +1,11 @@
-# NutriCraft App Store submission
+# Alpaka App Store submission
 
 This file is the working source of truth for version 1.0. Copy the approved text
 into App Store Connect when the signed build is ready.
 
 ## Product information
 
-- **Name:** NutriCraft
+- **Name:** Alpaka
 - **Subtitle:** AI meals from your pantry
 - **Primary category:** Food & Drink
 - **Secondary category:** Lifestyle
@@ -23,11 +23,11 @@ and one useful shopping list—personalized for your kitchen.
 
 ### Description
 
-NutriCraft turns what is already in your kitchen into a practical day of
+Alpaka turns what is already in your kitchen into a practical day of
 meals.
 
 Enter your pantry ingredients or add a pantry photo, then choose your diet,
-cuisine, servings, schedule, and available equipment. NutriCraft creates a
+cuisine, servings, schedule, and available equipment. Alpaka creates a
 breakfast, lunch, and dinner with step-by-step recipes and one combined
 shopping list.
 
@@ -40,9 +40,9 @@ Features:
 - Save plans on your device, or create an optional account to sync them.
 - Use the core planner without creating an account.
 
-NutriCraft uses AI, which can make mistakes. Always check allergens, dietary
+Alpaka uses AI, which can make mistakes. Always check allergens, dietary
 requirements, food safety, quantities, cooking instructions, and nutritional
-estimates yourself. NutriCraft does not provide medical advice.
+estimates yourself. Alpaka does not provide medical advice.
 
 ### Keywords
 
@@ -50,7 +50,7 @@ estimates yourself. NutriCraft does not provide medical advice.
 
 ## App Privacy answers
 
-NutriCraft does not track users and does not use data for advertising.
+Alpaka does not track users and does not use data for advertising.
 
 | Data type | Linked to user | Tracking | Purpose |
 | --- | --- | --- | --- |
@@ -65,14 +65,14 @@ Connect before release.
 
 ## App Review notes
 
-NutriCraft can be fully evaluated in guest mode; an account is optional. Tap
+Alpaka can be fully evaluated in guest mode; an account is optional. Tap
 **See an example** to inspect a sample plan without making an AI request. To
 create a new plan, add pantry ingredients, adjust the preferences, and tap
 **Create my meal plan**. Generation normally takes 15–45 seconds.
 
 Camera and photo-library access are optional and requested only after the user
 chooses the matching photo action. The image is used for that meal-planning
-request and is not saved by NutriCraft.
+request and is not saved by Alpaka.
 
 To test accounts, use the reviewer credentials entered in App Store Connect.
 To permanently delete an account, open the signed-in account screen, tap
@@ -97,8 +97,12 @@ Apple) before exposing it.
 
 ## Release gates
 
+- [x] The public-facing product name is consistently updated to Alpaka across the app, permission prompts, support pages, privacy policy, terms, and submission metadata.
+- [x] `npm run preflight` validates the packaged app, metadata, privacy declarations, native bridge, version/build number, supported device families, and required URLs.
 - [x] Generic iOS Simulator build compiles without code signing.
 - [x] Release device build compiles and passes Xcode's store-bundle validation without code signing.
+- [x] On December 20, 2026, the renamed `Alpaka` scheme compiled in Release for both generic iOS Simulator and generic physical iOS device destinations.
+- [x] On December 20, 2026, the Release build launched successfully in an iPhone 18 Pro simulator and the primary mobile layout was visually verified.
 - [x] Native camera and photo-library controls are implemented.
 - [x] Privacy policy, terms, and public support page are available in code.
 - [x] In-app account deletion is implemented in code.
@@ -109,7 +113,7 @@ Apple) before exposing it.
 - [ ] Replace the placeholder icon with the developer's final 1024 × 1024 PNG.
 - [ ] Select the Apple Developer team in Xcode and confirm the final bundle ID.
 - [ ] Test sign-up, sign-in, password reset, plan save/sync, deletion, camera, and photo library on a physical iPhone.
-- [ ] Test the supported layouts on a 13-inch iPad simulator or remove iPad support intentionally.
+- [ ] Visually test the supported layout on a 13-inch iPad simulator or remove iPad support intentionally. The iPad-targeted binary compiles, but the local iPad simulator was blocked in Apple's first-boot data migration on December 20, 2026.
 - [ ] Create a dedicated App Review test account and put its credentials in the secure App Review field.
 - [ ] Capture and upload iPhone and iPad screenshots.
 - [ ] Archive with a Release configuration and upload to TestFlight.
@@ -118,3 +122,21 @@ Apple) before exposing it.
 
 Do not commit passwords, Apple certificates, provisioning profiles, Supabase
 service-role keys, App Store Connect API keys, or reviewer credentials.
+
+## TestFlight signing handoff
+
+The Apple Account Holder should enter their own credentials directly in Xcode;
+credentials and verification codes must not be shared or committed.
+
+1. In Xcode, open **Xcode → Settings → Accounts**.
+2. Click **+**, choose **Apple Account**, and have the Account Holder sign in.
+3. Open the Alpaka target and choose **Signing & Capabilities**.
+4. Leave **Automatically manage signing** enabled and select the paid team.
+5. Confirm that Xcode reports no signing errors for
+   `com.aarnavbhatt.nutricraft`.
+6. Create the matching app record in App Store Connect, archive the Release
+   build, and upload it through Xcode Organizer.
+
+If the membership is enrolled as an organization, the Account Holder should
+prefer inviting the developer's separate Apple ID through **Users and Access**
+instead of sharing an Apple ID.

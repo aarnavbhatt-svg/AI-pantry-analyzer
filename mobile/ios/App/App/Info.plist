@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>NutriCraft</string>
+        <string>Alpaka</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -25,9 +25,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>NutriCraft uses the camera to scan pantry ingredients for your meal plan.</string>
+	<string>Alpaka uses the camera to scan pantry ingredients for your meal plan.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>NutriCraft uses selected pantry photos to identify ingredients for your meal plan.</string>
+	<string>Alpaka uses selected pantry photos to identify ingredients for your meal plan.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

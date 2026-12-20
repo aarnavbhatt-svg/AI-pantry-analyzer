@@ -1,4 +1,4 @@
--- Let an authenticated NutriCraft user permanently delete their own account.
+-- Let an authenticated Alpaka user permanently delete their own account.
 -- Deleting auth.users cascades to public.profiles and public.plans.
 
 create or replace function public.delete_own_account()

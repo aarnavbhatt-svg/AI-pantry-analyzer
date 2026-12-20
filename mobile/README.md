@@ -1,4 +1,4 @@
-# NutriCraft for iOS
+# Alpaka for iOS
 
 The native application is built with Capacitor. Its interface is packaged inside
 the app while the Flask meal-planning API remains on Render.

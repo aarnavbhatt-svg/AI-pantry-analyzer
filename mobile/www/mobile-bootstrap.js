@@ -68,7 +68,7 @@
         const result = await camera.takePhoto({...photoOptions, encodingType: 0, saveToGallery: false});
         await useNativePhoto(result);
       } catch (error) {
-        if (!isCancellation(error)) showPhotoError('Camera access failed. Check NutriCraft camera permission in Settings.');
+        if (!isCancellation(error)) showPhotoError('Camera access failed. Check Alpaka camera permission in Settings.');
       } finally {
         takeButton.disabled = false;
       }
@@ -85,7 +85,7 @@
         });
         await useNativePhoto(results[0]);
       } catch (error) {
-        if (!isCancellation(error)) showPhotoError('Photo access failed. Check NutriCraft photo permission in Settings.');
+        if (!isCancellation(error)) showPhotoError('Photo access failed. Check Alpaka photo permission in Settings.');
       } finally {
         chooseButton.disabled = false;
       }

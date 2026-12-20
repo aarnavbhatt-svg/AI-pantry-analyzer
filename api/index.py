@@ -1,4 +1,4 @@
-"""NutriCraft meal planner: validate inputs, normalize photos, validate model output."""
+"""Alpaka meal planner: validate inputs, normalize photos, validate model output."""
 import base64
 import io
 import inspect

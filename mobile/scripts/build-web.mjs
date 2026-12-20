@@ -54,4 +54,4 @@ await Promise.all([
     .then(contents => writeFile(path.join(outputDirectory, 'supabase.js'), contents)),
 ]);
 
-console.log('Built the packaged NutriCraft interface.');
+console.log('Built the packaged Alpaka interface.');
