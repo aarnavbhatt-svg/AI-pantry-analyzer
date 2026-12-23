@@ -65,6 +65,7 @@
 <script>'use strict';
 const $ = id => document.getElementById(id);
 const PANTRY_STORAGE = 'alpaka.pantry.v1';
+const HISTORY_STORAGE = 'alpaka.meal-history.v1';
 function savedPantry() {
   try {
     const items = JSON.parse(localStorage.getItem(PANTRY_STORAGE) || '[]');
@@ -72,7 +73,22 @@ function savedPantry() {
   } catch { return []; }
 }
 function persistPantry(items) { try { localStorage.setItem(PANTRY_STORAGE, JSON.stringify(items)); } catch {} }
-const state = {ingredients: savedPantry(), avoid: [], priority: [], current: null, previous: null, saved: [], busy: false, photoURL: null, swapMeal: null};
+function savedMealHistory() {
+  try {
+    const items = JSON.parse(localStorage.getItem(HISTORY_STORAGE) || '[]');
+    return Array.isArray(items) ? items.filter(item => item && ['Breakfast', 'Lunch', 'Dinner'].includes(item.meal) && typeof item.title === 'string' && Array.isArray(item.ingredients)).slice(0, 18) : [];
+  } catch { return []; }
+}
+function persistMealHistory(items) { try { localStorage.setItem(HISTORY_STORAGE, JSON.stringify(items.slice(0, 18))); } catch {} }
+function rememberPlan(plan) {
+  if (!plan || !Array.isArray(plan.recipes)) return;
+  for (const recipe of [...plan.recipes].reverse()) {
+    const entry = {meal: recipe.meal, title: recipe.title, ingredients: recipe.ingredients.slice(0, 12)};
+    state.history = [entry, ...state.history.filter(item => !(item.meal === entry.meal && item.title.toLowerCase() === entry.title.toLowerCase()))].slice(0, 18);
+  }
+  persistMealHistory(state.history);
+}
+const state = {ingredients: savedPantry(), avoid: [], priority: [], history: savedMealHistory(), current: null, previous: null, saved: [], busy: false, photoURL: null, swapMeal: null};
 const preferenceIds = ['persona', 'cuisine', 'effort', 'equipment', 'servings', 'spending'];
 const STORAGE = 'nutricraft.recipebox.v2';
 let toastTimer;
@@ -261,8 +277,9 @@ function renderPlan() {
   $('save-note').classList.toggle('hidden', !demo);
   $('result-eyebrow').textContent = demo ? 'A look inside Alpaka' : 'Made for your kitchen';
   const checked = plan.validation && plan.validation.status === 'requirements_checked' ? ' · Requirements checked' : '';
+  const variety = plan.validation?.recent_meals_avoided ? ` · Rotated from ${plan.validation.recent_meals_avoided} recent meals` : '';
   const timeLabel = [...$('effort').options].find(option => option.value === prefs.effort)?.textContent || prefs.effort;
-  $('plan-context').textContent = `${prefs.diet_type === 'Meat Eater' ? 'All foods' : prefs.diet_type} · ${prefs.cuisine === 'Standard American' ? 'American' : prefs.cuisine} · ${prefs.servings} ${Number(prefs.servings) === 1 ? 'person' : 'people'} · ${prefs.equipment} · ${timeLabel}${checked}`;
+  $('plan-context').textContent = `${prefs.diet_type === 'Meat Eater' ? 'All foods' : prefs.diet_type} · ${prefs.cuisine === 'Standard American' ? 'American' : prefs.cuisine} · ${prefs.servings} ${Number(prefs.servings) === 1 ? 'person' : 'people'} · ${prefs.equipment} · ${timeLabel}${checked}${variety}`;
   $('meal-grid').replaceChildren(); $('recipes').replaceChildren();
   for (const [index, recipe] of plan.recipes.entries()) {
     const card = el('article', undefined, 'meal-card'); const art = el('div', undefined, 'meal-art'); const drawing = icon('bowl'); drawing.setAttribute('viewBox', '0 0 300 210');
@@ -322,12 +339,12 @@ $('swap-form').addEventListener('submit', async event => {
   try {
     const response = await fetch('/api/swap-meal', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: controller.signal, body: JSON.stringify({
       meal, reason: $('swap-reason').value, cuisine: $('swap-cuisine').value, details: $('swap-details').value,
-      preferences: state.current.prefs, plan: state.current.plan
+      preferences: state.current.prefs, plan: state.current.plan, meal_history: state.history
     })});
     let data; try { data = await response.json(); } catch { throw new Error('The service returned an unreadable response.'); }
     if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Unable to swap this meal.');
     if (!validPlan(data)) throw new Error('The replacement was incomplete. Please try again.');
-    state.current.plan = data; state.current.checked = []; state.current.created = new Date().toISOString();
+    state.current.plan = data; state.current.checked = []; state.current.created = new Date().toISOString(); rememberPlan(data);
     state.busy = false; $('swap-dialog').close(); state.swapMeal = null; renderPlan(); focusResults(); notify(`${meal} swapped. Shopping and nutrition totals updated.`);
   } catch (error) {
     status.textContent = error.name === 'AbortError' ? 'This is taking longer than expected. Try again.' : (error.message || 'Unable to swap this meal.');
@@ -352,6 +369,7 @@ $('planner-form').addEventListener('submit', async event => {
   if (prefs.ingredients.some(item => prefs.excluded_ingredients.some(avoid => avoid.toLowerCase() === item.toLowerCase()))) { showError('An ingredient appears in both your pantry and your avoid list. Remove it from one list.'); return; }
   const form = new FormData(); for (const key of [...preferenceIds, 'diet_type']) form.append(key, prefs[key]);
   form.append('ingredients', prefs.ingredients.join(', ')); form.append('excluded_ingredients', prefs.excluded_ingredients.join(', ')); form.append('use_first', prefs.use_first.join(', '));
+  form.append('meal_history', JSON.stringify(state.history));
   const file = $('pantry_image').files[0]; if (file) form.append('pantry_image', file);
   state.busy = true; $('planner-fields').disabled = true; $('show-example').disabled = true; $('start-planning').disabled = true; $('error').classList.add('hidden'); $('loader').classList.remove('hidden'); $('results').classList.add('hidden'); $('empty-results').classList.add('hidden');
   $('planner-view').setAttribute('aria-busy', 'true'); $('loading-copy').textContent = file ? 'Reading your photo, then planning three meals. This usually takes 15–45 seconds.' : 'Planning three meals around your preferences. This usually takes 15–45 seconds.';
@@ -367,7 +385,7 @@ $('planner-form').addEventListener('submit', async event => {
     if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'The service is unavailable. Please try again.');
     if (!validPlan(data)) throw new Error('The plan was incomplete. Please try again.');
     state.previous = null; $('show-example').textContent = 'See an example';
-    state.current = {id: newId(), created: new Date().toISOString(), plan: data, prefs, checked: [], demo: false};
+    state.current = {id: newId(), created: new Date().toISOString(), plan: data, prefs, checked: [], demo: false}; rememberPlan(data);
     renderPlan(); $('builder').open = false; $('builder-summary').textContent = 'Your pantry & preferences'; focusResults();
   } catch (error) {
     showError(error.name === 'AbortError' ? 'This is taking longer than expected. Your ingredients are still here—please try again.' : error.message || 'Unable to create your plan. Please try again.');
@@ -387,6 +405,7 @@ function getGuestPlans() {
 }
 function setSavedPlans(plans) {
   state.saved = Array.isArray(plans) ? plans.filter(validStoredPlan).slice(0, 8) : [];
+  state.saved.slice().reverse().forEach(item => rememberPlan(item.plan));
   $('saved-count').textContent = state.saved.length;
   if (!$('saved-view').classList.contains('hidden')) renderSaved();
 }

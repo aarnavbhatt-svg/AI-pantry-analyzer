@@ -4,7 +4,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from api.index import PlanValidationError, app, time_minutes, unavailable_nutrition, validate_plan
+from api.index import PlanValidationError, app, recent_meals, time_minutes, unavailable_nutrition, validate_plan
 
 
 def preferences(**changes):
@@ -132,6 +132,25 @@ class ConstraintValidationTests(unittest.TestCase):
             'excluded_ingredient', plan,
             preferences(excluded_ingredients=['cilantro']),
         )
+
+    def test_recent_basic_dish_is_rejected_even_when_renamed(self):
+        self.assert_code(
+            'recipe_repetition', valid_plan(),
+            preferences(_recent_meals=[
+                {'meal': 'Breakfast', 'title': 'Easy berry oat bowl', 'ingredients': ['oats']},
+            ]),
+        )
+
+    def test_different_recent_meals_are_allowed(self):
+        validate_plan(valid_plan(), preferences(_recent_meals=[
+            {'meal': 'Breakfast', 'title': 'Savory tofu scramble', 'ingredients': ['tofu']},
+        ]))
+
+    def test_recent_meal_input_is_bounded_and_normalized(self):
+        result = recent_meals(json.dumps([
+            {'meal': 'Dinner', 'title': '  Lentil soup  ', 'ingredients': ['1 cup lentils']},
+        ]))
+        self.assertEqual(result[0]['title'], 'Lentil soup')
 
 
 class FakeCompletions:
