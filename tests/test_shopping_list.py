@@ -28,6 +28,12 @@ class IngredientParsingTests(unittest.TestCase):
 
 
 class SmartShoppingListTests(unittest.TestCase):
+    def test_water_is_always_assumed_available(self):
+        shopping, alternatives, checks = smart_shopping_list(
+            recipes(['2 cups water']), prefs([])
+        )
+        self.assertEqual((shopping, alternatives, checks), ([], [], []))
+
     def test_duplicates_are_combined_and_pantry_quantity_is_subtracted(self):
         plan = recipes(
             ['1 tbsp olive oil'],

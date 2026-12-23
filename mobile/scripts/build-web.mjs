@@ -25,6 +25,7 @@ html = html
     '<span class="field-label">Add a photo</span><div class="mobile-photo-actions"><button class="button" id="mobile-take-photo" type="button">Take photo</button><button class="button" id="mobile-choose-photo" type="button">Choose from library</button></div><input class="mobile-photo-input" type="file" id="pantry_image" accept="image/jpeg,image/png,image/webp">'
   )
   .replaceAll("fetch('/api/pantry'", `fetch('${apiBase}/api/pantry'`)
+  .replaceAll("fetch('/api/swap-meal'", `fetch('${apiBase}/api/swap-meal'`)
   .replaceAll('href="/privacy"', `href="${apiBase}/privacy" target="_blank" rel="noopener"`)
   .replaceAll('href="/terms"', `href="${apiBase}/terms" target="_blank" rel="noopener"`)
   .replaceAll('href="/support"', `href="${apiBase}/support" target="_blank" rel="noopener"`)

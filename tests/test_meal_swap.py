@@ -1,0 +1,97 @@
+import copy
+import json
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from api.index import app
+
+
+def preferences():
+    return {
+        'persona': 'Dormant/Sedentary', 'diet_type': 'Vegan',
+        'cuisine': 'Mediterranean', 'effort': 'Low (under 15 mins/no-cook)',
+        'equipment': 'Full kitchen', 'spending': 'Budget-friendly',
+        'servings': 1, 'ingredients': ['oats', 'chickpeas', 'rice'],
+        'excluded_ingredients': [], 'use_first': ['oats'],
+    }
+
+
+def current_plan():
+    return {
+        'recipes': [
+            {'meal': 'Breakfast', 'title': 'Oat bowl', 'prep_time': '5 min', 'cook_time': '5 min',
+             'ingredients': ['1 cup oats', '1 cup oat milk'], 'steps': ['Combine and warm in a pot.']},
+            {'meal': 'Lunch', 'title': 'Chickpea salad', 'prep_time': '10 min', 'cook_time': '0 min',
+             'ingredients': ['1 cup chickpeas', '2 cups greens'], 'steps': ['Combine and serve.']},
+            {'meal': 'Dinner', 'title': 'Rice bowl', 'prep_time': '5 min', 'cook_time': '10 min',
+             'ingredients': ['1 cup rice', '1 cup black beans'], 'steps': ['Warm in a pot and serve.']},
+        ],
+        'macros': {'protein': '60g', 'carbs': '180g', 'fats': '40g'},
+        'ingredient_analysis': [],
+    }
+
+
+def replacement(title='Apple cinnamon oats'):
+    return {
+        'recipe': {
+            'meal': 'Breakfast', 'title': title, 'prep_time': '5 min', 'cook_time': '5 min',
+            'ingredients': ['1 cup oats', '1 apple', '1 cup oat milk'],
+            'steps': ['Combine the oats, apple, and oat milk in a pot and warm.'],
+        },
+        'macros': {'protein': '58g', 'carbs': '195g', 'fats': '38g'},
+        'ingredient_analysis': [],
+    }
+
+
+class FakeCompletions:
+    def __init__(self, responses):
+        self.responses = iter(responses)
+        self.calls = []
+
+    def create(self, **kwargs):
+        self.calls.append(copy.deepcopy(kwargs))
+        choice = SimpleNamespace(
+            finish_reason='stop',
+            message=SimpleNamespace(content=json.dumps(next(self.responses))),
+        )
+        return SimpleNamespace(choices=[choice])
+
+
+class MealSwapTests(unittest.TestCase):
+    def test_only_target_meal_changes_and_totals_refresh(self):
+        before = current_plan()
+        completions = FakeCompletions([replacement()])
+        fake_client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+        payload = {
+            'meal': 'Breakfast', 'reason': 'Unfamiliar ingredients',
+            'details': 'Use common fruit', 'cuisine': '',
+            'preferences': preferences(), 'plan': before,
+        }
+        with patch('api.index.client', fake_client):
+            response = app.test_client().post('/api/swap-meal', json=payload)
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()
+        self.assertEqual(result['recipes'][0]['title'], 'Apple cinnamon oats')
+        self.assertEqual(result['recipes'][1], before['recipes'][1])
+        self.assertEqual(result['recipes'][2], before['recipes'][2])
+        self.assertEqual(result['macros']['carbs'], '195g')
+        self.assertTrue(any('apple' in item.lower() for item in result['shopping_list']))
+
+    def test_invalid_first_replacement_is_regenerated(self):
+        invalid = replacement('Cheesy oats')
+        invalid['recipe']['ingredients'].append('1 cup cow milk')
+        completions = FakeCompletions([invalid, replacement()])
+        fake_client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+        payload = {
+            'meal': 'Breakfast', 'reason': 'Too complicated', 'details': '',
+            'cuisine': '', 'preferences': preferences(), 'plan': current_plan(),
+        }
+        with patch('api.index.client', fake_client):
+            response = app.test_client().post('/api/swap-meal', json=payload)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(completions.calls), 2)
+
+
+if __name__ == '__main__':
+    unittest.main()
