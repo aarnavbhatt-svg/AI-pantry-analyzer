@@ -98,6 +98,137 @@ VEGAN_FORBIDDEN = VEGETARIAN_FORBIDDEN + (
     r'\bhoney\b', r'\bghee\b', r'\bmayonnaise\b', r'\bmayo\b',
 )
 
+UNICODE_FRACTIONS = {
+    '¼': ' 1/4', '½': ' 1/2', '¾': ' 3/4', '⅓': ' 1/3', '⅔': ' 2/3',
+    '⅛': ' 1/8', '⅜': ' 3/8', '⅝': ' 5/8', '⅞': ' 7/8',
+}
+UNIT_ALIASES = {
+    'teaspoon': ('volume', 4.92892, 'tsp'), 'teaspoons': ('volume', 4.92892, 'tsp'),
+    'tsp': ('volume', 4.92892, 'tsp'),
+    'tablespoon': ('volume', 14.7868, 'tbsp'), 'tablespoons': ('volume', 14.7868, 'tbsp'),
+    'tbsp': ('volume', 14.7868, 'tbsp'),
+    'cup': ('volume', 236.588, 'cup'), 'cups': ('volume', 236.588, 'cup'),
+    'milliliter': ('volume', 1, 'ml'), 'milliliters': ('volume', 1, 'ml'),
+    'millilitre': ('volume', 1, 'ml'), 'millilitres': ('volume', 1, 'ml'), 'ml': ('volume', 1, 'ml'),
+    'liter': ('volume', 1000, 'l'), 'liters': ('volume', 1000, 'l'),
+    'litre': ('volume', 1000, 'l'), 'litres': ('volume', 1000, 'l'), 'l': ('volume', 1000, 'l'),
+    'gram': ('weight', 1, 'g'), 'grams': ('weight', 1, 'g'), 'g': ('weight', 1, 'g'),
+    'kilogram': ('weight', 1000, 'kg'), 'kilograms': ('weight', 1000, 'kg'), 'kg': ('weight', 1000, 'kg'),
+    'ounce': ('weight', 28.3495, 'oz'), 'ounces': ('weight', 28.3495, 'oz'), 'oz': ('weight', 28.3495, 'oz'),
+    'pound': ('weight', 453.592, 'lb'), 'pounds': ('weight', 453.592, 'lb'),
+    'lb': ('weight', 453.592, 'lb'), 'lbs': ('weight', 453.592, 'lb'),
+    'can': ('unit', 1, 'can'), 'cans': ('unit', 1, 'can'),
+    'package': ('unit', 1, 'package'), 'packages': ('unit', 1, 'package'),
+    'pack': ('unit', 1, 'package'), 'packs': ('unit', 1, 'package'),
+    'slice': ('unit', 1, 'slice'), 'slices': ('unit', 1, 'slice'),
+    'clove': ('unit', 1, 'clove'), 'cloves': ('unit', 1, 'clove'),
+    'piece': ('unit', 1, 'piece'), 'pieces': ('unit', 1, 'piece'),
+}
+PREPARATION_WORDS = {
+    'cooked', 'uncooked', 'dry', 'dried', 'drained', 'rinsed', 'chopped',
+    'diced', 'minced', 'sliced', 'crushed', 'grated', 'shredded', 'peeled',
+    'optional', 'divided', 'fresh', 'frozen', 'thawed',
+}
+SIZE_WORDS = {'small', 'medium', 'large', 'extra-large'}
+INGREDIENT_ALIASES = {
+    'garbanzo bean': 'chickpea', 'garbanzo': 'chickpea',
+    'scallion': 'green onion', 'spring onion': 'green onion',
+    'extra virgin olive oil': 'olive oil', 'evoo': 'olive oil',
+    'plain greek yogurt': 'greek yogurt', 'nonfat greek yogurt': 'greek yogurt',
+}
+SUBSTITUTION_GROUPS = (
+    {'olive oil', 'vegetable oil', 'canola oil', 'avocado oil', 'butter', 'vegan butter'},
+    {'milk', 'whole milk', 'skim milk', 'oat milk', 'soy milk', 'almond milk', 'coconut milk'},
+    {'plain yogurt', 'greek yogurt', 'sour cream', 'coconut yogurt'},
+    {'chickpea', 'black bean', 'kidney bean', 'white bean', 'pinto bean', 'lentil'},
+    {'spinach', 'kale', 'arugula', 'mixed green'},
+    {'rice', 'brown rice', 'white rice', 'quinoa', 'couscous'},
+    {'bread', 'whole grain bread', 'tortilla', 'pita'},
+    {'cilantro', 'parsley', 'basil'},
+    {'lemon', 'lime', 'apple cider vinegar', 'white wine vinegar'},
+    {'sugar', 'brown sugar', 'maple syrup', 'honey'},
+    {'almond', 'walnut', 'pecan', 'cashew', 'peanut'},
+)
+
+
+def parse_number(value):
+    """Parse a whole, decimal, fraction, mixed number, or range."""
+    def one(number):
+        total = 0.0
+        for part in number.strip().split():
+            if '/' in part:
+                numerator, denominator = part.split('/', 1)
+                total += float(numerator) / float(denominator)
+            else:
+                total += float(part)
+        return total
+
+    choices = re.split(r'\s*(?:-|–|—|\bto\b)\s*', value.strip())
+    return max(one(choice) for choice in choices if choice)
+
+
+def singularize(word):
+    if word in {'couscous', 'molasses', 'hummus'}:
+        return word
+    if len(word) > 4 and word.endswith('ies'):
+        return word[:-3] + 'y'
+    if len(word) > 4 and word.endswith('oes'):
+        return word[:-2]
+    if len(word) > 3 and word.endswith('s') and not word.endswith(('ss', 'us')):
+        return word[:-1]
+    return word
+
+
+def canonical_ingredient_name(value):
+    """Remove quantities/preparation details while preserving ingredient type."""
+    text = value.casefold().replace('&', ' and ').replace('-', ' ')
+    text = re.sub(r'\([^)]*\)', ' ', text)
+    text = text.split(',', 1)[0]
+    text = re.sub(r'\b(?:to taste|as needed|for cooking|for serving|for garnish)\b.*$', ' ', text)
+    text = re.sub(r'[^a-z0-9 ]+', ' ', text)
+    words = [word for word in text.split() if word not in PREPARATION_WORDS and word not in SIZE_WORDS]
+    while words and (words[0].isdigit() or re.fullmatch(r'\d+(?:\.\d+)?', words[0])):
+        words.pop(0)
+    if not words:
+        return ''
+    words[-1] = singularize(words[-1])
+    name = ' '.join(words)
+    return INGREDIENT_ALIASES.get(name, name)
+
+
+def parse_ingredient(value):
+    """Parse a human ingredient line into a conservative comparable measure."""
+    text = value.strip()
+    for symbol, replacement in UNICODE_FRACTIONS.items():
+        text = text.replace(symbol, replacement)
+    number = r'(?:\d+/\d+|\d+(?:\.\d+)?(?:\s+\d+/\d+)?)'
+    match = re.match(rf'^\s*({number}(?:\s*(?:-|–|—|to)\s*{number})?)\s*', text, re.I)
+    quantity = parse_number(match.group(1)) if match else None
+    remainder = text[match.end():].strip() if match else text
+    remainder = re.sub(r'^\([^)]*\)\s*', '', remainder)
+    unit_match = re.match(
+        r'^(' + '|'.join(re.escape(unit) for unit in sorted(UNIT_ALIASES, key=len, reverse=True)) + r')\b\s*',
+        remainder, re.I,
+    )
+    if unit_match:
+        kind, factor, unit = UNIT_ALIASES[unit_match.group(1).casefold()]
+        remainder = remainder[unit_match.end():]
+    elif quantity is not None:
+        kind, factor, unit = 'count', 1, 'each'
+        remainder = re.sub(r'^(?:small|medium|large|extra[- ]large)\s+', '', remainder, flags=re.I)
+    else:
+        kind, factor, unit = 'unknown', 1, 'unknown'
+    name = canonical_ingredient_name(remainder)
+    if not name:
+        name = canonical_ingredient_name(value)
+    return {
+        'name': name,
+        'quantity': quantity,
+        'kind': kind,
+        'unit': unit,
+        'base_amount': quantity * factor if quantity is not None else None,
+    }
+
 
 def normalized_tokens(value):
     """Comparable ingredient tokens with basic plural normalization."""
@@ -107,7 +238,8 @@ def normalized_tokens(value):
 
 
 def ingredient_is_used(item, text):
-    wanted = normalized_tokens(item)
+    wanted_name = parse_ingredient(item)['name']
+    wanted = normalized_tokens(wanted_name)
     return bool(wanted) and wanted.issubset(normalized_tokens(text))
 
 
@@ -126,6 +258,164 @@ def dietary_violation(text, diet_type):
     value = re.sub(r'\b(?:peanut|almond|cashew|sunflower(?: seed)?|cocoa|apple)\s+butter\b', ' substitute ', value)
     value = re.sub(r'\b(?:flax|chia)\s+egg\b', ' substitute ', value)
     return any(re.search(pattern, value, re.I) for pattern in patterns)
+
+
+def measure_key(parsed):
+    if parsed['kind'] in {'volume', 'weight', 'count'}:
+        return parsed['kind']
+    if parsed['kind'] == 'unit':
+        return 'unit:' + parsed['unit']
+    return 'unknown'
+
+
+def aggregate_ingredients(lines):
+    """Return one ingredient entry with one or more compatible measures."""
+    totals = {}
+    for line in lines:
+        parsed = parse_ingredient(line)
+        if not parsed['name']:
+            continue
+        ingredient = totals.setdefault(parsed['name'], {'measures': {}})
+        key = measure_key(parsed)
+        measure = ingredient['measures'].setdefault(key, {'amount': 0.0, 'units': set(), 'unknown': False})
+        if parsed['base_amount'] is None:
+            measure['unknown'] = True
+        else:
+            measure['amount'] += parsed['base_amount']
+            measure['units'].add(parsed['unit'])
+    return totals
+
+
+def format_number(value):
+    rounded = round(value, 2)
+    return str(int(rounded)) if rounded.is_integer() else f'{rounded:g}'
+
+
+def formatted_measure(key, measure):
+    amount = measure['amount']
+    units = measure['units']
+    if key == 'unknown':
+        return 'amount as needed'
+    if key == 'count':
+        return format_number(amount)
+    if key.startswith('unit:'):
+        unit = key.split(':', 1)[1]
+        label = unit if abs(amount - 1) < 0.001 else unit + 's'
+        return f'{format_number(amount)} {label}'
+    if key == 'volume':
+        if units and units.issubset({'tsp', 'tbsp', 'cup'}):
+            cups = amount / 236.588
+            tablespoons = amount / 14.7868
+            teaspoons = amount / 4.92892
+            if tablespoons >= 4:
+                return f'{format_number(cups)} cup' + ('' if abs(cups - 1) < 0.001 else 's')
+            if tablespoons >= 1:
+                if abs(tablespoons * 2 - round(tablespoons * 2)) > 0.01 and abs(teaspoons - round(teaspoons)) < 0.01:
+                    return f'{format_number(teaspoons)} tsp'
+                return f'{format_number(tablespoons)} tbsp'
+            return f'{format_number(teaspoons)} tsp'
+        if amount >= 1000:
+            return f'{format_number(amount / 1000)} L'
+        return f'{format_number(amount)} ml'
+    if units and units.issubset({'oz', 'lb'}):
+        ounces = amount / 28.3495
+        if ounces >= 16:
+            pounds = amount / 453.592
+            return f'{format_number(pounds)} lb'
+        return f'{format_number(ounces)} oz'
+    if amount >= 1000:
+        return f'{format_number(amount / 1000)} kg'
+    return f'{format_number(amount)} g'
+
+
+def pluralize_name(name):
+    words = name.split()
+    if not words:
+        return name
+    if words[-1].endswith(('s', 'x', 'ch', 'sh')):
+        words[-1] += 'es'
+    elif words[-1].endswith('y') and len(words[-1]) > 1 and words[-1][-2] not in 'aeiou':
+        words[-1] = words[-1][:-1] + 'ies'
+    else:
+        words[-1] += 's'
+    return ' '.join(words)
+
+
+def format_ingredient_total(name, measures):
+    parts = [formatted_measure(key, measure) for key, measure in measures.items()
+             if measure['unknown'] or measure['amount'] > 0.0001]
+    if not parts:
+        return ''
+    plural_name = name
+    count_amounts = [measure['amount'] for key, measure in measures.items()
+                     if key == 'count' or key.startswith('unit:')]
+    if any(abs(amount - 1) > 0.001 for amount in count_amounts):
+        plural_name = pluralize_name(name)
+    return (' + '.join(parts) + ' ' + plural_name).capitalize()
+
+
+def has_usable_amount(ingredient):
+    return any(measure['unknown'] or measure['amount'] > 0.0001
+               for measure in ingredient['measures'].values())
+
+
+def allowed_pantry_alternative(name, prefs):
+    if dietary_violation(name, prefs['diet_type']):
+        return False
+    return not any(ingredient_is_used(excluded, name) for excluded in prefs['excluded_ingredients'])
+
+
+def find_pantry_alternative(name, pantry, prefs):
+    group = next((group for group in SUBSTITUTION_GROUPS if name in group), None)
+    if not group:
+        return None
+    return next((candidate for candidate in sorted(group)
+                 if candidate != name and candidate in pantry and has_usable_amount(pantry[candidate])
+                 and allowed_pantry_alternative(candidate, prefs)), None)
+
+
+def smart_shopping_list(recipes, prefs):
+    """Aggregate recipe needs, subtract pantry amounts, then offer substitutions."""
+    requirements = aggregate_ingredients(
+        ingredient for recipe in recipes for ingredient in recipe['ingredients']
+    )
+    pantry = aggregate_ingredients(prefs['ingredients'])
+    shopping, alternatives, checks = [], [], []
+
+    for name, needed in requirements.items():
+        remaining = {
+            key: {'amount': measure['amount'], 'units': set(measure['units']), 'unknown': measure['unknown']}
+            for key, measure in needed['measures'].items()
+        }
+        available = pantry.get(name)
+        uncertain = {}
+        if available:
+            if any(measure['unknown'] for measure in available['measures'].values()):
+                uncertain = remaining
+                remaining = {}
+            else:
+                for key, measure in list(remaining.items()):
+                    pantry_measure = available['measures'].get(key)
+                    if measure['unknown'] or pantry_measure is None:
+                        uncertain[key] = remaining.pop(key)
+                        continue
+                    measure['amount'] = max(0.0, measure['amount'] - pantry_measure['amount'])
+
+        uncertain_text = format_ingredient_total(name, uncertain)
+        if uncertain_text:
+            checks.append(f'{uncertain_text} — in your pantry; check the amount on hand')
+        remaining_text = format_ingredient_total(name, remaining)
+        if not remaining_text:
+            continue
+        alternative = find_pantry_alternative(name, pantry, prefs)
+        if alternative:
+            alternatives.append({
+                'needed': remaining_text,
+                'use_instead': alternative.capitalize(),
+            })
+        else:
+            shopping.append(remaining_text)
+    return shopping, alternatives, checks
 
 
 def read_items(name):
@@ -272,8 +562,6 @@ def validate_plan(data, prefs):
             'ingredients': text_list(recipe.get('ingredients'), allow_empty=False, field=path + '.ingredients'),
             'steps': text_list(recipe.get('steps'), maximum=30, allow_empty=False, field=path + '.steps'),
         })
-    # Missing shopping data is not equivalent to needing no groceries.
-    shopping = list(dict.fromkeys(text_list(data.get('shopping_list'), field='shopping_list')))
     time_limit = EFFORT_LIMITS[prefs['effort']]
     compatible_pantry = [item for item in prefs['ingredients']
                          if not dietary_violation(item, prefs['diet_type'])]
@@ -319,15 +607,6 @@ def validate_plan(data, prefs):
                 [recipe['meal']],
             ))
 
-    shopping_text = '\n'.join(shopping)
-    for excluded in prefs['excluded_ingredients']:
-        if re.search(r'(?<!\w)' + re.escape(excluded) + r'(?!\w)', shopping_text, re.I):
-            constraint_errors.append(PlanValidationError(
-                'excluded_ingredient', 'shopping_list',
-                'Remove every excluded ingredient from the shopping list and use a compatible substitution.',
-            ))
-            break
-
     all_recipe_ingredients = '\n'.join(
         ingredient for recipe in recipes for ingredient in recipe['ingredients']
     )
@@ -342,6 +621,7 @@ def validate_plan(data, prefs):
         repairs = list(dict.fromkeys(error.repair for error in constraint_errors))
         failed_meals = [meal for error in constraint_errors for meal in error.failed_meals]
         raise PlanValidationError(first.code, first.field, ' '.join(repairs), failed_meals)
+    shopping, pantry_alternatives, pantry_checks = smart_shopping_list(recipes, prefs)
     raw_macros = data.get('macros')
     raw_macros = raw_macros if isinstance(raw_macros, dict) else {}
     macros = {key: macro_text(raw_macros.get(key)) for key in ['protein', 'carbs', 'fats']}
@@ -354,7 +634,9 @@ def validate_plan(data, prefs):
         if isinstance(name, str) and name.strip() and len(name) <= 100 and isinstance(reasoning, str) and reasoning.strip() and len(reasoning) <= 1200:
             notes.append({'name': clean_text(name), 'reasoning': clean_text(reasoning)})
     return {'recipes': recipes, 'menu': {r['meal'].lower(): r['title'] for r in recipes},
-            'macros': macros, 'shopping_list': shopping, 'ingredient_analysis': notes,
+            'macros': macros, 'shopping_list': shopping,
+            'pantry_alternatives': pantry_alternatives, 'pantry_checks': pantry_checks,
+            'ingredient_analysis': notes,
             'servings': prefs['servings'], 'nutrition_basis': 'Estimated daily total per person',
             'preferences': prefs,
             'validation': {
@@ -385,7 +667,6 @@ SCHEMA_EXAMPLE = {
     'macros': {'protein': 'estimated grams or Unavailable', 'carbs': 'estimated grams or Unavailable', 'fats': 'estimated grams or Unavailable'},
     'recipes': [{'meal': meal, 'title': 'Dish name', 'prep_time': 'time with units', 'cook_time': 'time with units',
                  'ingredients': ['quantity and ingredient'], 'steps': ['Specific cooking instruction']} for meal in MEALS],
-    'shopping_list': ['total missing quantity and ingredient across all three meals'],
     'ingredient_analysis': [{'name': 'pantry ingredient', 'reasoning': 'How it is used or why it was left out'}],
 }
 SYSTEM_PROMPT = '''You plan practical meals from a household pantry. Return only a JSON object in the supplied structure.
@@ -395,6 +676,7 @@ Nutrition numbers are estimates for ONE person's whole day, never medical target
 The hard_requirements object is mandatory. Every recipe must independently pass its diet, equipment and combined prep-plus-cook time rules.
 When a typed pantry is supplied, every recipe must use at least one compatible pantry ingredient. Use every use_first item at least once.
 Never assume specialty appliances such as a blender, food processor, air fryer, pressure cooker or slow cooker.
+List each recipe ingredient with a numeric quantity and unit whenever possible. The server calculates the shopping list; do not create one.
 Budget-friendly means common economical ingredients and ingredient reuse, not fabricated prices or savings.
 Vegan excludes meat, seafood, eggs, dairy and honey. Vegetarian excludes meat, seafood and meat stocks.
 Do not include excluded ingredients. Substitute instead. These checks do not establish allergy safety.
@@ -434,7 +716,6 @@ PLAN_SCHEMA = schema_object({
         'prep_time': _STRING, 'cook_time': _STRING,
         'ingredients': _STRINGS, 'steps': _STRINGS,
     })},
-    'shopping_list': _STRINGS,
     'ingredient_analysis': {'type': 'array', 'items': schema_object({'name': _STRING, 'reasoning': _STRING})},
 })
 STRICT_MODELS = {'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'}
