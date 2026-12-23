@@ -12,6 +12,7 @@
 .meal-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}.meal-info .meal-actions .button{margin-top:0;white-space:normal}.swap-dialog{width:min(520px,calc(100% - 28px));border:0;border-radius:15px;padding:0;color:var(--ink);box-shadow:0 20px 70px #1a2d2260}.swap-dialog::backdrop{background:#18291f99}.swap-shell{padding:24px}.swap-head{display:flex;align-items:start;justify-content:space-between;gap:20px;margin-bottom:19px}.swap-head h2{font:27px Georgia,serif}.swap-head p{font-size:12px;color:var(--muted);margin-top:5px}.swap-close{border:0;background:transparent;font-size:25px;min-width:44px;min-height:44px}.swap-fields{display:grid;gap:14px}.swap-fields textarea{min-height:82px;resize:vertical}.swap-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.swap-status{font-size:11px;color:var(--muted);margin-top:12px}
 @media(max-width:640px){.pantry-help{grid-template-columns:1fr}}
 @media print{.sidebar,.topbar,.intro,.banner,#builder,.footer,.result-actions,.tabs,.result-note,.toast,.button,.loading,.empty-results,.error,#saved-view,#about-view{display:none!important}.app{margin:0}.main{padding:0;max-width:none}.results-header{margin:0 0 20px}.panel{display:block!important;margin-bottom:25px}.recipe-body{display:block}.recipe,.meal-card,.stat{break-inside:avoid}body{background:white;font-size:11px}.meal-art{height:60px}.meal-grid{display:grid;grid-template-columns:repeat(3,1fr)}.meal-card{display:block}.recipe summary{list-style:none}.shopping{grid-template-columns:1fr 1fr}.copy-fallback{display:none!important}}
+.nutrition-heading{font-size:14px;margin-bottom:13px}.nutrition-heading small{font-weight:400;color:var(--muted)}.meal-nutrition{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}.meal-nutrition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.meal-nutrition-card{border:1px solid var(--line);border-radius:9px;padding:14px;background:#fcfcf9}.meal-nutrition-card h4{font-size:12px;margin-bottom:9px}.meal-nutrition-card p{font-size:11px;color:var(--muted);margin-top:5px}.nutrition-warning{margin-top:16px;padding:12px 14px;border-radius:8px;background:#fff3df;color:#78532a;font-size:11px}.nutrition-warning ul{margin:7px 0 0;padding-left:18px}.nutrition-note a{text-decoration:underline}.nutrition-note strong{color:var(--ink)}@media(max-width:700px){.meal-nutrition-grid{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="/static/auth.css"></head>
 <body><span id="auth-config" hidden data-url="{{ supabase_url|e }}" data-key="{{ supabase_anon_key|e }}"></span><a class="skip" href="#main">Skip to content</a>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -54,7 +55,7 @@
 <div class="tabs" role="tablist" aria-label="Plan details"><button type="button" id="tab-meals" role="tab" aria-selected="true" aria-controls="panel-meals" data-tab="meals">Your meals</button><button type="button" id="tab-shopping" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-shopping" data-tab="shopping">Shopping list <span id="grocery-count"></span></button><button type="button" id="tab-nutrition" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-nutrition" data-tab="nutrition">Nutrition & notes</button></div>
 <div id="panel-meals" class="panel" role="tabpanel" aria-labelledby="tab-meals"><div id="meal-grid" class="meal-grid"></div><div id="recipes" class="recipes"></div></div>
 <div id="panel-shopping" class="panel hidden" role="tabpanel" aria-labelledby="tab-shopping"><div class="card"><div class="grocery-head"><div><h3>A little shopping, all in one place.</h3><p id="shopping-progress"></p></div><button type="button" class="button small" id="copy-list">Copy list</button></div><div id="pantry-help" class="pantry-help hidden"><section id="pantry-alternatives-block" class="hidden"><h4>Use what you have instead</h4><ul id="pantry-alternatives"></ul></section><section id="pantry-checks-block" class="hidden"><h4>Check your pantry amount</h4><ul id="pantry-checks"></ul></section></div><ul id="shopping-list" class="shopping"></ul><textarea id="copy-fallback" class="copy-fallback input hidden" readonly aria-label="Shopping list to copy manually"></textarea><p class="hint">Duplicate ingredients are combined across all three meals. Pantry quantities are subtracted before this list is shown.</p></div></div>
-<div id="panel-nutrition" class="panel hidden" role="tabpanel" aria-labelledby="tab-nutrition"><div class="card"><div id="nutrition-stats" class="stats"></div><p class="nutrition-note">Estimated totals for one person across breakfast, lunch and dinner. These are AI estimates, not verified nutrition calculations or personal targets.</p><div class="analysis" id="analysis"></div></div></div><p class="result-note">Alpaka checks your selected diet, kitchen setup, time cap, avoid list, and pantry-use rules before showing a generated plan. This is not an allergy-safety guarantee; check labels, quantities, and safe cooking instructions before preparing food.</p></section>
+<div id="panel-nutrition" class="panel hidden" role="tabpanel" aria-labelledby="tab-nutrition"><div class="card"><h3 class="nutrition-heading">Daily total <small>per person</small></h3><div id="nutrition-stats" class="stats"></div><p class="nutrition-note" id="nutrition-note"></p><div id="meal-nutrition" class="meal-nutrition"></div><div id="nutrition-warning" class="nutrition-warning hidden"></div><div class="analysis" id="analysis"></div></div></div><p class="result-note">Alpaka checks your selected diet, kitchen setup, time cap, avoid list, and pantry-use rules before showing a generated plan. This is not an allergy-safety guarantee; check labels, quantities, nutrition, and safe cooking instructions before preparing food.</p></section>
 </section>
 <section id="saved-view" class="hidden"><div class="section-intro"><p class="eyebrow">Keep the good ones</p><h1>Your recipe box</h1><p>Plans you chose to save, kept in this browser on this device. Photos aren't saved. Clearing browser data removes saved plans.</p></div><div id="saved-list" class="saved-grid"></div><div id="saved-empty" class="card"><h2 style="font:25px Georgia,serif">A home for meals worth making again.</h2><p class="card-description" style="margin-top:10px">Create a plan, then choose Save plan to keep it here.</p><button type="button" class="button primary" data-view="planner">Plan something good</button></div></section>
 <section id="about-view" class="hidden"><div class="section-intro"><p class="eyebrow">A calmer kind of meal planning</p><h1>Good food. Less guesswork.</h1><p>Alpaka starts with what you have and helps turn it into a day of meals that fits your routine.</p></div><div class="prose"><div class="process-grid"><div class="card process-card"><span class="number">01</span><h2>Add what you have</h2><p>Type pantry ingredients or add one photo. Star anything you want to use first.</p></div><div class="card process-card"><span class="number">02</span><h2>Make it yours</h2><p>Choose your diet, cooking time, equipment, household size, and favorite flavors—or keep the ready-made defaults.</p></div><div class="card process-card"><span class="number">03</span><h2>Cook with a plan</h2><p>Get breakfast, lunch, dinner, full recipes, and one combined shopping list.</p></div></div><div class="card"><h2>What the plan means.</h2><p>Portions apply to each recipe; nutrition estimates are for one person. Budget-friendly prioritizes common ingredients and ingredient reuse—it isn't a price guarantee.</p></div><div class="card"><h2>Your kitchen stays yours.</h2><p>Generation sends your preferences, ingredients, and any photo to Groq. Photos are resized and stripped of metadata before being sent. The app doesn't save uploads or require an account.</p><p>Only pressing Save plan stores a plan, its preferences, and checked shopping items in this browser. Anyone using this browser profile may see saved plans. You can remove them from the recipe box.</p></div><div class="card"><h2>A starting point, with room for judgment.</h2><p>Meal ideas are generated with AI. Photos can be misread and nutrition estimates can be inaccurate. Check allergens, dietary requirements, ingredient quantities, and cooking instructions yourself. This app provides general meal ideas, not medical advice.</p><p>The star means “try to use this first.” It doesn't assess food freshness or food safety. Always check the food itself.</p></div></div></section>
@@ -208,6 +209,50 @@ function shoppingProgress() {
   const help = (state.current.plan.pantry_alternatives?.length || 0) + (state.current.plan.pantry_checks?.length || 0);
   $('shopping-progress').textContent = total ? `${checked} of ${total} items checked · quantities for ${state.current.prefs.servings} ${Number(state.current.prefs.servings) === 1 ? 'person' : 'people'}` : help ? 'Nothing definite to buy—review the pantry notes below.' : 'You already have everything listed for these recipes.';
 }
+const nutritionFields = [['calories', 'Calories'], ['protein', 'Protein'], ['carbs', 'Carbohydrates'], ['fat', 'Fat'], ['fiber', 'Fiber'], ['sodium', 'Sodium']];
+function nutritionValue(item) {
+  if (!item || typeof item.value !== 'number') return 'Unavailable';
+  return `${item.estimated ? '≈' : ''}${item.value}${item.unit || ''}`;
+}
+function renderNutrition(plan, demo) {
+  const stats = $('nutrition-stats'), note = $('nutrition-note'), meals = $('meal-nutrition'), warning = $('nutrition-warning');
+  stats.replaceChildren(); note.replaceChildren(); meals.replaceChildren(); warning.replaceChildren(); warning.classList.add('hidden');
+  const nutrition = plan.nutrition;
+  if (!nutrition || typeof nutrition !== 'object') {
+    for (const [key, name] of [['protein', 'Protein'], ['carbs', 'Carbohydrates'], ['fats', 'Fats']]) {
+      const stat = el('div', undefined, 'stat'); stat.append(el('p', name), el('strong', plan.macros[key]), el('small', demo ? 'Illustrative estimate' : 'Legacy estimate')); stats.append(stat);
+    }
+    note.textContent = demo ? 'Illustrative values only. Create a plan to calculate nutrition from USDA food records.' : 'This saved plan predates verified nutrition calculations. Create a fresh plan for USDA-based values.';
+    return;
+  }
+  for (const [key, name] of nutritionFields) {
+    const stat = el('div', undefined, 'stat'), item = nutrition.daily?.[key];
+    stat.append(el('p', name), el('strong', nutritionValue(item)), el('small', item?.estimated ? 'Estimated' : 'USDA calculation')); stats.append(stat);
+  }
+  if (nutrition.status === 'unavailable') {
+    note.textContent = nutrition.note || 'Verified nutrition is temporarily unavailable. No AI nutrition estimate is shown.';
+  } else {
+    note.append(el('strong', `${nutrition.coverage_percent || 0}% ingredient coverage. `), document.createTextNode('Calculated from '));
+    const source = el('a', nutrition.source || 'USDA FoodData Central'); source.href = nutrition.source_url || 'https://fdc.nal.usda.gov/'; source.target = '_blank'; source.rel = 'noopener';
+    note.append(source, document.createTextNode('. ≈ marks estimated portions or incomplete matches; these are not personal nutrition targets.'));
+  }
+  const mealEntries = Object.entries(nutrition.meals || {});
+  if (mealEntries.length) {
+    meals.append(el('h3', 'Per serving by meal', 'nutrition-heading'));
+    const grid = el('div', undefined, 'meal-nutrition-grid');
+    for (const [meal, data] of mealEntries) {
+      const card = el('div', undefined, 'meal-nutrition-card'); card.append(el('h4', meal));
+      for (const [key, name] of nutritionFields.slice(0, 4)) card.append(el('p', `${name}: ${nutritionValue(data.per_serving?.[key])}`));
+      card.append(el('p', `${data.coverage_percent || 0}% ingredient coverage`)); grid.append(card);
+    }
+    meals.append(grid);
+  }
+  const unmatched = Array.isArray(nutrition.unmatched_ingredients) ? nutrition.unmatched_ingredients : [];
+  if (unmatched.length) {
+    warning.classList.remove('hidden'); warning.append(el('strong', 'Not fully matched—totals are estimates.'));
+    const list = el('ul'); unmatched.forEach(item => list.append(el('li', item))); warning.append(list);
+  }
+}
 function renderPlan() {
   const {plan, prefs, demo} = state.current;
   $('results').classList.remove('hidden'); $('empty-results').classList.add('hidden'); $('welcome-banner').classList.add('hidden');
@@ -252,10 +297,7 @@ function renderPlan() {
     check.onchange = () => { state.current.checked = check.checked ? [...state.current.checked, index] : state.current.checked.filter(x => x !== index); shoppingProgress(); };
     label.append(check, el('span', item)); li.append(label); $('shopping-list').append(li);
   });
-  shoppingProgress(); $('nutrition-stats').replaceChildren();
-  for (const [key, name] of [['protein', 'Protein'], ['carbs', 'Carbohydrates'], ['fats', 'Fats']]) {
-    const stat = el('div', undefined, 'stat'); stat.append(el('p', name), el('strong', plan.macros[key]), el('small', demo ? 'Illustrative estimate' : 'Estimated per person')); $('nutrition-stats').append(stat);
-  }
+  shoppingProgress(); renderNutrition(plan, demo);
   $('analysis').replaceChildren();
   for (const note of Array.isArray(plan.ingredient_analysis) ? plan.ingredient_analysis : []) {
     if (!note || typeof note !== 'object') continue;

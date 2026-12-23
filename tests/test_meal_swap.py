@@ -7,6 +7,17 @@ from unittest.mock import patch
 from api.index import app
 
 
+def nutrition_result():
+    units = {'calories': 'kcal', 'protein': 'g', 'carbs': 'g', 'fat': 'g', 'fiber': 'g', 'sodium': 'mg'}
+    values = {'calories': 1800, 'protein': 58, 'carbs': 195, 'fat': 38, 'fiber': 25, 'sodium': 1400}
+    return {
+        'source': 'USDA FoodData Central', 'source_url': 'https://fdc.nal.usda.gov/',
+        'status': 'estimated', 'coverage_percent': 90,
+        'daily': {key: {'value': value, 'unit': units[key], 'estimated': True} for key, value in values.items()},
+        'meals': {}, 'unmatched_ingredients': [], 'note': 'Estimated portions.',
+    }
+
+
 def preferences():
     return {
         'persona': 'Dormant/Sedentary', 'diet_type': 'Vegan',
@@ -68,14 +79,14 @@ class MealSwapTests(unittest.TestCase):
             'details': 'Use common fruit', 'cuisine': '',
             'preferences': preferences(), 'plan': before,
         }
-        with patch('api.index.client', fake_client):
+        with patch('api.index.client', fake_client), patch('api.index.calculate_nutrition', return_value=nutrition_result()):
             response = app.test_client().post('/api/swap-meal', json=payload)
         self.assertEqual(response.status_code, 200)
         result = response.get_json()
         self.assertEqual(result['recipes'][0]['title'], 'Apple cinnamon oats')
         self.assertEqual(result['recipes'][1], before['recipes'][1])
         self.assertEqual(result['recipes'][2], before['recipes'][2])
-        self.assertEqual(result['macros']['carbs'], '195g')
+        self.assertEqual(result['macros']['carbs'], '≈195g')
         self.assertTrue(any('apple' in item.lower() for item in result['shopping_list']))
 
     def test_invalid_first_replacement_is_regenerated(self):
@@ -87,7 +98,7 @@ class MealSwapTests(unittest.TestCase):
             'meal': 'Breakfast', 'reason': 'Too complicated', 'details': '',
             'cuisine': '', 'preferences': preferences(), 'plan': current_plan(),
         }
-        with patch('api.index.client', fake_client):
+        with patch('api.index.client', fake_client), patch('api.index.calculate_nutrition', return_value=nutrition_result()):
             response = app.test_client().post('/api/swap-meal', json=payload)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(completions.calls), 2)

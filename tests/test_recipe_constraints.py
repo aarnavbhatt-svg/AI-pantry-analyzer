@@ -4,7 +4,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from api.index import PlanValidationError, app, time_minutes, validate_plan
+from api.index import PlanValidationError, app, time_minutes, unavailable_nutrition, validate_plan
 
 
 def preferences(**changes):
@@ -164,7 +164,7 @@ class RegenerationTests(unittest.TestCase):
             'servings': '1', 'ingredients': 'oats, chickpeas, rice',
             'use_first': 'oats', 'excluded_ingredients': '',
         }
-        with patch('api.index.client', fake_client):
+        with patch('api.index.client', fake_client), patch('api.index.calculate_nutrition', return_value=unavailable_nutrition()):
             response = app.test_client().post('/api/pantry', data=form)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(completions.calls), 2)
