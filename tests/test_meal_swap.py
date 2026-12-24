@@ -70,6 +70,22 @@ class FakeCompletions:
 
 
 class MealSwapTests(unittest.TestCase):
+    def test_swap_uses_actual_portions_and_current_servings(self):
+        plan = current_plan()
+        for recipe, ingredient in zip(plan['recipes'], ['100 g oats', '100 g cooked chickpeas', '100 g cooked rice']):
+            recipe['ingredients'] = [ingredient]
+        new = replacement()
+        new['recipe']['ingredients'] = ['50 g rolled oats', '100 g apple']
+        fake = SimpleNamespace(chat=SimpleNamespace(completions=FakeCompletions([new])))
+        payload = {'meal': 'Breakfast', 'reason': 'Too complicated', 'plan': plan,
+                   'preferences': dict(preferences(), servings=2)}
+        with patch('api.index.client', fake):
+            response = app.test_client().post('/api/swap-meal', json=payload)
+        self.assertEqual(response.status_code, 200)
+        nutrition = response.get_json()['nutrition']
+        self.assertEqual(nutrition['meals']['Lunch']['per_serving']['calories']['value'], 82)
+        self.assertEqual(nutrition['daily']['calories']['value'], round((379 / 2 + 52 + 164 + 130) / 2, 1))
+
     def test_only_target_meal_changes_and_totals_refresh(self):
         before = current_plan()
         completions = FakeCompletions([replacement()])

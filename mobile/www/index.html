@@ -225,32 +225,69 @@ function renderNutrition(plan, demo) {
     note.textContent = demo ? 'Illustrative values only. Create a plan to calculate nutrition from USDA food records.' : 'This saved plan predates verified nutrition calculations. Create a fresh plan for USDA-based values.';
     return;
   }
+  const format = item => item?.value == null ? 'Unavailable' : item.partial ? 'Partial estimate' : item.estimated ? 'Estimate' : 'USDA calculation';
   for (const [key, name] of nutritionFields) {
     const stat = el('div', undefined, 'stat'), item = nutrition.daily?.[key];
-    stat.append(el('p', name), el('strong', nutritionValue(item)), el('small', item?.estimated ? 'Estimated' : 'USDA calculation')); stats.append(stat);
+    stat.append(el('p', name), el('strong', nutritionValue(item)), el('small', format(item)));
+    stats.append(stat);
   }
+  const counts = data => Number.isInteger(data.total_count)
+    ? `${data.included_count} of ${data.total_count} ingredients counted (${data.coverage_percent}%)`
+    : `${data.coverage_percent}% ingredient coverage`;
   if (nutrition.status === 'unavailable') {
-    note.textContent = nutrition.note || 'Verified nutrition is temporarily unavailable. No AI nutrition estimate is shown.';
+    note.textContent = nutrition.note || 'Nutrition unavailable.';
   } else {
-    note.append(el('strong', `${nutrition.coverage_percent || 0}% ingredient coverage. `), document.createTextNode('Calculated from '));
-    const source = el('a', nutrition.source || 'USDA FoodData Central'); source.href = nutrition.source_url || 'https://fdc.nal.usda.gov/'; source.target = '_blank'; source.rel = 'noopener';
-    note.append(source, document.createTextNode('. ≈ marks estimated portions or incomplete matches; these are not personal nutrition targets.'));
+    const source = el('a', 'USDA FoodData Central');
+    source.href = 'https://fdc.nal.usda.gov/';
+    source.target = '_blank';
+    source.rel = 'noopener';
+    note.append(el('strong', counts(nutrition) + '. '), 'Source: ', source,
+      '. ≈ marks estimates based on food matches or portion sizes.');
   }
-  const mealEntries = Object.entries(nutrition.meals || {});
-  if (mealEntries.length) {
+  if (nutrition.meals && Object.keys(nutrition.meals).length) {
     meals.append(el('h3', 'Per serving by meal', 'nutrition-heading'));
     const grid = el('div', undefined, 'meal-nutrition-grid');
-    for (const [meal, data] of mealEntries) {
-      const card = el('div', undefined, 'meal-nutrition-card'); card.append(el('h4', meal));
-      for (const [key, name] of nutritionFields.slice(0, 4)) card.append(el('p', `${name}: ${nutritionValue(data.per_serving?.[key])}`));
-      card.append(el('p', `${data.coverage_percent || 0}% ingredient coverage`)); grid.append(card);
+    for (const {meal} of plan.recipes) {
+      const data = nutrition.meals[meal];
+      if (!data) continue;
+      const card = el('div', undefined, 'meal-nutrition-card');
+      card.append(el('h4', meal));
+      for (const [key, name] of nutritionFields) {
+        const item = data.per_serving?.[key];
+        const status = item?.partial && item.value != null ? ' (partial estimate)' : '';
+        card.append(el('p', name + ': ' + nutritionValue(item) + status));
+      }
+      card.append(el('p', counts(data)));
+      grid.append(card);
     }
     meals.append(grid);
   }
-  const unmatched = Array.isArray(nutrition.unmatched_ingredients) ? nutrition.unmatched_ingredients : [];
-  if (unmatched.length) {
-    warning.classList.remove('hidden'); warning.append(el('strong', 'Not fully matched—totals are estimates.'));
-    const list = el('ul'); unmatched.forEach(item => list.append(el('li', item))); warning.append(list);
+  const reasons = {
+    missing_quantity: 'missing or invalid quantity',
+    unknown_measure: 'no reliable weight for this measure',
+    lookup_unavailable: 'USDA lookup unavailable',
+    no_match: 'no reliable food match',
+    missing_nutrients: 'missing nutrient data'
+  };
+  const exclusions = Array.isArray(nutrition.issues) ? nutrition.issues.map(issue => {
+    const why = issue.reasons.map(code => reasons[code]).join(', ');
+    const fields = issue.reasons.includes('missing_nutrients') ? ' (' + issue.missing.join(', ') + ')' : '';
+    return issue.meal + ' · ' + issue.ingredient + ' — ' + why + fields;
+  }) : nutrition.unmatched_ingredients || [];
+  if (exclusions.length) {
+    warning.classList.remove('hidden');
+    warning.append(el('strong', nutrition.status === 'unavailable' ? 'No usable quantities and matches' : 'Partial estimates omit the following items or nutrients'));
+    const list = el('ul');
+    exclusions.forEach(item => list.append(el('li', item)));
+    warning.append(list);
+  }
+  if (Array.isArray(nutrition.sources) && nutrition.sources.length) {
+    const details = el('details', undefined, 'nutrition-note');
+    details.append(el('summary', 'Review USDA matches'));
+    for (const record of nutrition.sources) {
+      details.append(el('p', record.ingredient + ' → ' + record.description + ' (FDC ' + record.fdc_id + ')'));
+    }
+    meals.append(details);
   }
 }
 function renderPlan() {

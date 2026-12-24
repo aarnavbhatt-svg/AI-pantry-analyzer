@@ -1,0 +1,2872 @@
+{
+  "167746": {
+    "description": "Lemons, raw, without peel",
+    "nutrients": {
+      "calories": 29.0,
+      "carbs": 9.32,
+      "fat": 0.3,
+      "fiber": 2.8,
+      "protein": 1.1,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "cup, sections",
+        1.0,
+        212.0
+      ],
+      [
+        "fruit (2-1/8\" dia)",
+        1.0,
+        58.0
+      ],
+      [
+        "fruit (2-3/8\" dia)",
+        1.0,
+        84.0
+      ],
+      [
+        "wedge or slice (1/8 of one 2-1/8\" dia lemon)",
+        1.0,
+        7.0
+      ],
+      [
+        "NLEA serving",
+        1.0,
+        58.0
+      ]
+    ]
+  },
+  "167747": {
+    "description": "Lemon juice, raw",
+    "nutrients": {
+      "calories": 22.0,
+      "carbs": 6.9,
+      "fat": 0.24,
+      "fiber": 0.3,
+      "protein": 0.35,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        244.0
+      ],
+      [
+        "fl oz",
+        1.0,
+        30.5
+      ],
+      [
+        "lemon yields",
+        1.0,
+        48.0
+      ],
+      [
+        "wedge yields",
+        1.0,
+        5.9
+      ]
+    ]
+  },
+  "167762": {
+    "description": "Strawberries, raw",
+    "nutrients": {
+      "calories": 32.0,
+      "carbs": 7.68,
+      "fat": 0.3,
+      "fiber": 2.0,
+      "protein": 0.67,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup, halves",
+        1.0,
+        152.0
+      ],
+      [
+        "cup, pureed",
+        1.0,
+        232.0
+      ],
+      [
+        "cup, sliced",
+        1.0,
+        166.0
+      ],
+      [
+        "cup, whole",
+        1.0,
+        144.0
+      ],
+      [
+        "extra large (1-5/8\" dia)",
+        1.0,
+        27.0
+      ],
+      [
+        "large (1-3/8\" dia)",
+        1.0,
+        18.0
+      ],
+      [
+        "medium (1-1/4\" dia)",
+        1.0,
+        12.0
+      ],
+      [
+        "pint as purchased, yields",
+        1.0,
+        357.0
+      ],
+      [
+        "small (1\" dia)",
+        1.0,
+        7.0
+      ],
+      [
+        "NLEA serving",
+        1.0,
+        147.0
+      ]
+    ]
+  },
+  "168155": {
+    "description": "Limes, raw",
+    "nutrients": {
+      "calories": 30.0,
+      "carbs": 10.54,
+      "fat": 0.2,
+      "fiber": 2.8,
+      "protein": 0.7,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "fruit (2\" dia)",
+        1.0,
+        67.0
+      ],
+      [
+        "NLEA serving",
+        1.0,
+        67.0
+      ]
+    ]
+  },
+  "168156": {
+    "description": "Lime juice, raw",
+    "nutrients": {
+      "calories": 25.0,
+      "carbs": 8.42,
+      "fat": 0.07,
+      "fiber": 0.4,
+      "protein": 0.42,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        242.0
+      ],
+      [
+        "fl oz",
+        1.0,
+        30.8
+      ],
+      [
+        "lime yields",
+        1.0,
+        44.0
+      ]
+    ]
+  },
+  "168409": {
+    "description": "Cucumber, with peel, raw",
+    "nutrients": {
+      "calories": 15.0,
+      "carbs": 3.63,
+      "fat": 0.11,
+      "fiber": 0.5,
+      "protein": 0.65,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "cup slices",
+        0.5,
+        52.0
+      ],
+      [
+        "cucumber (8-1/4\")",
+        1.0,
+        301.0
+      ]
+    ]
+  },
+  "168421": {
+    "description": "Kale, raw",
+    "nutrients": {
+      "calories": 35.0,
+      "carbs": 4.42,
+      "fat": 1.49,
+      "fiber": 4.1,
+      "protein": 2.92,
+      "sodium": 53.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        21.0
+      ]
+    ]
+  },
+  "168462": {
+    "description": "Spinach, raw",
+    "nutrients": {
+      "calories": 23.0,
+      "carbs": 3.63,
+      "fat": 0.39,
+      "fiber": 2.2,
+      "protein": 2.86,
+      "sodium": 79.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        30.0
+      ],
+      [
+        "bunch",
+        1.0,
+        340.0
+      ],
+      [
+        "leaf",
+        1.0,
+        10.0
+      ],
+      [
+        "package (10 oz)",
+        1.0,
+        284.0
+      ]
+    ]
+  },
+  "168482": {
+    "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "calories": 86.0,
+      "carbs": 20.12,
+      "fat": 0.05,
+      "fiber": 3.0,
+      "protein": 1.57,
+      "sodium": 55.0
+    },
+    "portions": [
+      [
+        "cup, cubes",
+        1.0,
+        133.0
+      ],
+      [
+        "sweetpotato, 5\" long",
+        1.0,
+        130.0
+      ]
+    ]
+  },
+  "168874": {
+    "description": "Quinoa, uncooked",
+    "nutrients": {
+      "calories": 368.0,
+      "carbs": 64.16,
+      "fat": 6.07,
+      "fiber": 7.0,
+      "protein": 14.12,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        170.0
+      ]
+    ]
+  },
+  "168877": {
+    "description": "Rice, white, long-grain, regular, raw, enriched",
+    "nutrients": {
+      "calories": 365.0,
+      "carbs": 79.95,
+      "fat": 0.66,
+      "fiber": 1.3,
+      "protein": 7.13,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        185.0
+      ]
+    ]
+  },
+  "168878": {
+    "description": "Rice, white, long-grain, regular, enriched, cooked",
+    "nutrients": {
+      "calories": 130.0,
+      "carbs": 28.17,
+      "fat": 0.28,
+      "fiber": 0.4,
+      "protein": 2.69,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        158.0
+      ]
+    ]
+  },
+  "168894": {
+    "description": "Wheat flour, white, all-purpose, enriched, bleached",
+    "nutrients": {
+      "calories": 364.0,
+      "carbs": 76.31,
+      "fat": 0.98,
+      "fiber": 2.7,
+      "protein": 10.33,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        125.0
+      ]
+    ]
+  },
+  "168917": {
+    "description": "Quinoa, cooked",
+    "nutrients": {
+      "calories": 120.0,
+      "carbs": 21.3,
+      "fat": 1.92,
+      "fiber": 2.8,
+      "protein": 4.4,
+      "sodium": 7.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        185.0
+      ]
+    ]
+  },
+  "169230": {
+    "description": "Garlic, raw",
+    "nutrients": {
+      "calories": 149.0,
+      "carbs": 33.06,
+      "fat": 0.5,
+      "fiber": 2.1,
+      "protein": 6.36,
+      "sodium": 17.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        136.0
+      ],
+      [
+        "tsp",
+        1.0,
+        2.8
+      ],
+      [
+        "clove",
+        1.0,
+        3.0
+      ],
+      [
+        "cloves",
+        3.0,
+        9.0
+      ]
+    ]
+  },
+  "169231": {
+    "description": "Ginger root, raw",
+    "nutrients": {
+      "calories": 80.0,
+      "carbs": 17.77,
+      "fat": 0.75,
+      "fiber": 2.0,
+      "protein": 1.82,
+      "sodium": 13.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        2.0
+      ],
+      [
+        "cup slices (1\" dia)",
+        0.25,
+        24.0
+      ],
+      [
+        "slices (1\" dia)",
+        5.0,
+        11.0
+      ]
+    ]
+  },
+  "169247": {
+    "description": "Lettuce, cos or romaine, raw",
+    "nutrients": {
+      "calories": 17.0,
+      "carbs": 3.29,
+      "fat": 0.3,
+      "fiber": 2.1,
+      "protein": 1.23,
+      "sodium": 8.0
+    },
+    "portions": [
+      [
+        "cup shredded",
+        1.0,
+        47.0
+      ],
+      [
+        "leaf inner",
+        1.0,
+        6.0
+      ],
+      [
+        "leaf outer",
+        1.0,
+        28.0
+      ],
+      [
+        "head",
+        1.0,
+        626.0
+      ],
+      [
+        "NLEA serving",
+        1.0,
+        85.0
+      ]
+    ]
+  },
+  "169251": {
+    "description": "Mushrooms, white, raw",
+    "nutrients": {
+      "calories": 22.0,
+      "carbs": 3.26,
+      "fat": 0.34,
+      "fiber": 1.0,
+      "protein": 3.09,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "cup, pieces or slices",
+        1.0,
+        70.0
+      ],
+      [
+        "cup, whole",
+        1.0,
+        96.0
+      ],
+      [
+        "large",
+        1.0,
+        23.0
+      ],
+      [
+        "medium",
+        1.0,
+        18.0
+      ],
+      [
+        "slice",
+        1.0,
+        6.0
+      ],
+      [
+        "small",
+        1.0,
+        10.0
+      ],
+      [
+        "cup pieces",
+        0.5,
+        35.0
+      ]
+    ]
+  },
+  "169291": {
+    "description": "Squash, summer, zucchini, includes skin, raw",
+    "nutrients": {
+      "calories": 17.0,
+      "carbs": 3.11,
+      "fat": 0.32,
+      "fiber": 1.0,
+      "protein": 1.21,
+      "sodium": 8.0
+    },
+    "portions": [
+      [
+        "cup, chopped",
+        1.0,
+        124.0
+      ],
+      [
+        "cup, sliced",
+        1.0,
+        113.0
+      ],
+      [
+        "large",
+        1.0,
+        323.0
+      ],
+      [
+        "medium",
+        1.0,
+        196.0
+      ],
+      [
+        "slice",
+        1.0,
+        9.9
+      ],
+      [
+        "small",
+        1.0,
+        118.0
+      ]
+    ]
+  },
+  "169640": {
+    "description": "Honey",
+    "nutrients": {
+      "calories": 304.0,
+      "carbs": 82.4,
+      "fat": 0.0,
+      "fiber": 0.2,
+      "protein": 0.3,
+      "sodium": 4.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        339.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        21.0
+      ],
+      [
+        "packet (0.5 oz)",
+        1.0,
+        14.0
+      ]
+    ]
+  },
+  "169655": {
+    "description": "Sugars, granulated",
+    "nutrients": {
+      "calories": 387.0,
+      "carbs": 99.98,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "serving packet",
+        1.0,
+        2.8
+      ],
+      [
+        "tsp",
+        1.0,
+        4.2
+      ],
+      [
+        "cup",
+        1.0,
+        200.0
+      ],
+      [
+        "serving 1 cube",
+        1.0,
+        2.3
+      ]
+    ]
+  },
+  "169703": {
+    "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "calories": 367.0,
+      "carbs": 76.25,
+      "fat": 3.2,
+      "fiber": 3.6,
+      "protein": 7.54,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        185.0
+      ]
+    ]
+  },
+  "169704": {
+    "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "calories": 123.0,
+      "carbs": 25.58,
+      "fat": 0.97,
+      "fiber": 1.6,
+      "protein": 2.74,
+      "sodium": 4.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        202.0
+      ]
+    ]
+  },
+  "169736": {
+    "description": "Pasta, dry, enriched",
+    "nutrients": {
+      "calories": 371.0,
+      "carbs": 74.67,
+      "fat": 1.51,
+      "fiber": 3.2,
+      "protein": 13.04,
+      "sodium": 6.0
+    },
+    "portions": [
+      [
+        "cup spaghetti",
+        1.0,
+        91.0
+      ],
+      [
+        "oz",
+        2.0,
+        57.0
+      ],
+      [
+        "cup elbows",
+        1.0,
+        122.0
+      ],
+      [
+        "cup penne",
+        1.0,
+        95.0
+      ],
+      [
+        "cup farfalle",
+        1.0,
+        81.0
+      ],
+      [
+        "cup rotini",
+        1.0,
+        96.0
+      ],
+      [
+        "cup shells",
+        1.0,
+        64.0
+      ],
+      [
+        "cup lasagna",
+        1.0,
+        90.0
+      ]
+    ]
+  },
+  "169737": {
+    "description": "Pasta, cooked, enriched, without added salt",
+    "nutrients": {
+      "calories": 158.0,
+      "carbs": 30.86,
+      "fat": 0.93,
+      "fiber": 1.8,
+      "protein": 5.8,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup spaghetti not packed",
+        1.0,
+        124.0
+      ],
+      [
+        "cup spaghetti packed",
+        1.0,
+        151.0
+      ],
+      [
+        "cup elbows not packed",
+        1.0,
+        120.0
+      ],
+      [
+        "cup elbows packed",
+        1.0,
+        132.0
+      ],
+      [
+        "cup penne",
+        1.0,
+        107.0
+      ],
+      [
+        "cup farfalle",
+        1.0,
+        107.0
+      ],
+      [
+        "cup rotini",
+        1.0,
+        107.0
+      ],
+      [
+        "cup shells",
+        1.0,
+        105.0
+      ],
+      [
+        "cup lasagne",
+        1.0,
+        116.0
+      ]
+    ]
+  },
+  "169997": {
+    "description": "Coriander (cilantro) leaves, raw",
+    "nutrients": {
+      "calories": 23.0,
+      "carbs": 3.67,
+      "fat": 0.52,
+      "fiber": 2.8,
+      "protein": 2.13,
+      "sodium": 46.0
+    },
+    "portions": [
+      [
+        "cup",
+        0.25,
+        4.0
+      ],
+      [
+        "sprigs",
+        9.0,
+        20.0
+      ]
+    ]
+  },
+  "169998": {
+    "description": "Corn, sweet, yellow, raw",
+    "nutrients": {
+      "calories": 86.0,
+      "carbs": 18.7,
+      "fat": 1.35,
+      "fiber": 2.0,
+      "protein": 3.27,
+      "sodium": 15.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        145.0
+      ],
+      [
+        "ear, large (7-3/4\" to 9\" long) yields",
+        1.0,
+        143.0
+      ],
+      [
+        "ear, medium (6-3/4\" to 7-1/2\" long) yields",
+        1.0,
+        102.0
+      ],
+      [
+        "ear, small (5-1/2\" to 6-1/2\" long)",
+        1.0,
+        73.0
+      ]
+    ]
+  },
+  "170000": {
+    "description": "Onions, raw",
+    "nutrients": {
+      "calories": 40.0,
+      "carbs": 9.34,
+      "fat": 0.1,
+      "fiber": 1.7,
+      "protein": 1.1,
+      "sodium": 4.0
+    },
+    "portions": [
+      [
+        "cup, chopped",
+        1.0,
+        160.0
+      ],
+      [
+        "cup, sliced",
+        1.0,
+        115.0
+      ],
+      [
+        "tbsp chopped",
+        1.0,
+        10.0
+      ],
+      [
+        "large",
+        1.0,
+        150.0
+      ],
+      [
+        "slice, large (1/4\" thick)",
+        1.0,
+        38.0
+      ],
+      [
+        "medium (2-1/2\" dia)",
+        1.0,
+        110.0
+      ],
+      [
+        "slice, medium (1/8\" thick)",
+        1.0,
+        14.0
+      ],
+      [
+        "small",
+        1.0,
+        70.0
+      ],
+      [
+        "slice, thin",
+        1.0,
+        9.0
+      ],
+      [
+        "rings",
+        10.0,
+        60.0
+      ]
+    ]
+  },
+  "170005": {
+    "description": "Onions, spring or scallions (includes tops and bulb), raw",
+    "nutrients": {
+      "calories": 32.0,
+      "carbs": 7.34,
+      "fat": 0.19,
+      "fiber": 2.6,
+      "protein": 1.83,
+      "sodium": 16.0
+    },
+    "portions": [
+      [
+        "cup, chopped",
+        1.0,
+        100.0
+      ],
+      [
+        "tbsp chopped",
+        1.0,
+        6.0
+      ],
+      [
+        "large",
+        1.0,
+        25.0
+      ],
+      [
+        "medium (4-1/8\" long)",
+        1.0,
+        15.0
+      ],
+      [
+        "small (3\" long)",
+        1.0,
+        5.0
+      ]
+    ]
+  },
+  "170026": {
+    "description": "Potatoes, flesh and skin, raw",
+    "nutrients": {
+      "calories": 77.0,
+      "carbs": 17.49,
+      "fat": 0.09,
+      "fiber": 2.1,
+      "protein": 2.05,
+      "sodium": 6.0
+    },
+    "portions": [
+      [
+        "cup, diced",
+        0.5,
+        75.0
+      ],
+      [
+        "Potato large (3\" to 4-1/4\" dia)",
+        1.0,
+        369.0
+      ],
+      [
+        "Potato medium (2-1/4\" to 3-1/4\" dia)",
+        1.0,
+        213.0
+      ],
+      [
+        "Potato small (1-3/4\" to 2-1/2\" dia)",
+        1.0,
+        170.0
+      ]
+    ]
+  },
+  "170051": {
+    "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+    "nutrients": {
+      "calories": 16.0,
+      "carbs": 3.47,
+      "fat": 0.25,
+      "fiber": 1.9,
+      "protein": 0.79,
+      "sodium": 115.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        240.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        15.0
+      ],
+      [
+        "can",
+        1.0,
+        190.0
+      ],
+      [
+        "large",
+        1.0,
+        164.0
+      ],
+      [
+        "medium",
+        1.0,
+        111.0
+      ],
+      [
+        "small",
+        1.0,
+        82.0
+      ]
+    ]
+  },
+  "170108": {
+    "description": "Peppers, sweet, red, raw",
+    "nutrients": {
+      "calories": 26.0,
+      "carbs": 6.03,
+      "fat": 0.3,
+      "fiber": 2.1,
+      "protein": 0.99,
+      "sodium": 4.0
+    },
+    "portions": [
+      [
+        "cup, chopped",
+        1.0,
+        149.0
+      ],
+      [
+        "cup, sliced",
+        1.0,
+        92.0
+      ],
+      [
+        "tablespoon",
+        1.0,
+        9.3
+      ],
+      [
+        "large (2-1/4 per pound, approx 3-3/4\" long, 3\" dia.)",
+        1.0,
+        164.0
+      ],
+      [
+        "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        1.0,
+        119.0
+      ],
+      [
+        "small",
+        1.0,
+        74.0
+      ],
+      [
+        "ring (3\" dia., 1/4\" thick)",
+        1.0,
+        10.0
+      ]
+    ]
+  },
+  "170187": {
+    "description": "Nuts, walnuts, english",
+    "nutrients": {
+      "calories": 654.0,
+      "carbs": 13.71,
+      "fat": 65.21,
+      "fiber": 6.7,
+      "protein": 15.23,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "cup, chopped",
+        1.0,
+        117.0
+      ],
+      [
+        "cup, ground",
+        1.0,
+        80.0
+      ],
+      [
+        "cup, in shell, edible yield (7 nuts)",
+        1.0,
+        28.0
+      ],
+      [
+        "cup shelled (50 halves)",
+        1.0,
+        100.0
+      ],
+      [
+        "cup pieces or chips",
+        1.0,
+        120.0
+      ],
+      [
+        "oz (14 halves)",
+        1.0,
+        28.35
+      ]
+    ]
+  },
+  "170379": {
+    "description": "Broccoli, raw",
+    "nutrients": {
+      "calories": 34.0,
+      "carbs": 6.64,
+      "fat": 0.37,
+      "fiber": 2.6,
+      "protein": 2.82,
+      "sodium": 33.0
+    },
+    "portions": [
+      [
+        "cup chopped",
+        1.0,
+        91.0
+      ],
+      [
+        "bunch",
+        1.0,
+        608.0
+      ],
+      [
+        "spear (about 5\" long)",
+        1.0,
+        31.0
+      ],
+      [
+        "stalk",
+        1.0,
+        151.0
+      ],
+      [
+        "cup, chopped or diced",
+        0.5,
+        44.0
+      ],
+      [
+        "NLEA serving",
+        1.0,
+        148.0
+      ]
+    ]
+  },
+  "170393": {
+    "description": "Carrots, raw",
+    "nutrients": {
+      "calories": 41.0,
+      "carbs": 9.58,
+      "fat": 0.24,
+      "fiber": 2.8,
+      "protein": 0.93,
+      "sodium": 69.0
+    },
+    "portions": [
+      [
+        "cup chopped",
+        1.0,
+        128.0
+      ],
+      [
+        "cup grated",
+        1.0,
+        110.0
+      ],
+      [
+        "cup strips or slices",
+        1.0,
+        122.0
+      ],
+      [
+        "large (7-1/4\" to 8-/1/2\" long)",
+        1.0,
+        72.0
+      ],
+      [
+        "medium",
+        1.0,
+        61.0
+      ],
+      [
+        "small (5-1/2\" long)",
+        1.0,
+        50.0
+      ],
+      [
+        "slice",
+        1.0,
+        3.0
+      ],
+      [
+        "strip large (3\" long)",
+        1.0,
+        7.0
+      ],
+      [
+        "strip medium",
+        1.0,
+        4.0
+      ]
+    ]
+  },
+  "170416": {
+    "description": "Parsley, fresh",
+    "nutrients": {
+      "calories": 36.0,
+      "carbs": 6.33,
+      "fat": 0.79,
+      "fiber": 3.3,
+      "protein": 2.97,
+      "sodium": 56.0
+    },
+    "portions": [
+      [
+        "cup chopped",
+        1.0,
+        60.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        3.8
+      ],
+      [
+        "sprigs",
+        10.0,
+        10.0
+      ]
+    ]
+  },
+  "170427": {
+    "description": "Peppers, sweet, green, raw",
+    "nutrients": {
+      "calories": 20.0,
+      "carbs": 4.64,
+      "fat": 0.17,
+      "fiber": 1.7,
+      "protein": 0.86,
+      "sodium": 3.0
+    },
+    "portions": [
+      [
+        "cup, chopped",
+        1.0,
+        149.0
+      ],
+      [
+        "cup, sliced",
+        1.0,
+        92.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        9.3
+      ],
+      [
+        "large (2-1/4 per lb, approx 3-3/4\" long, 3\" dia)",
+        1.0,
+        164.0
+      ],
+      [
+        "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+        1.0,
+        119.0
+      ],
+      [
+        "ring (3\" dia, 1/4\" thick)",
+        1.0,
+        10.0
+      ],
+      [
+        "small",
+        1.0,
+        74.0
+      ],
+      [
+        "strips",
+        10.0,
+        27.0
+      ]
+    ]
+  },
+  "170457": {
+    "description": "Tomatoes, red, ripe, raw, year round average",
+    "nutrients": {
+      "calories": 18.0,
+      "carbs": 3.89,
+      "fat": 0.2,
+      "fiber": 1.2,
+      "protein": 0.88,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "cup cherry tomatoes",
+        1.0,
+        149.0
+      ],
+      [
+        "cup, chopped or sliced",
+        1.0,
+        180.0
+      ],
+      [
+        "Italian tomato",
+        1.0,
+        62.0
+      ],
+      [
+        "cherry",
+        1.0,
+        17.0
+      ],
+      [
+        "large whole (3\" dia)",
+        1.0,
+        182.0
+      ],
+      [
+        "medium whole (2-3/5\" dia)",
+        1.0,
+        123.0
+      ],
+      [
+        "slice, medium (1/4\" thick)",
+        1.0,
+        20.0
+      ],
+      [
+        "plum tomato",
+        1.0,
+        62.0
+      ],
+      [
+        "small whole (2-2/5\" dia)",
+        1.0,
+        91.0
+      ],
+      [
+        "slice, thick/large (1/2\" thick)",
+        1.0,
+        27.0
+      ],
+      [
+        "wedge (1/4 of medium tomato)",
+        1.0,
+        31.0
+      ],
+      [
+        "slice, thin/small",
+        1.0,
+        15.0
+      ],
+      [
+        "NLEA serving",
+        1.0,
+        148.0
+      ]
+    ]
+  },
+  "170554": {
+    "description": "Seeds, chia seeds, dried",
+    "nutrients": {
+      "calories": 486.0,
+      "carbs": 42.12,
+      "fat": 30.74,
+      "fiber": 34.4,
+      "protein": 16.54,
+      "sodium": 16.0
+    },
+    "portions": [
+      [
+        "oz",
+        1.0,
+        28.35
+      ]
+    ]
+  },
+  "170567": {
+    "description": "Nuts, almonds",
+    "nutrients": {
+      "calories": 579.0,
+      "carbs": 21.55,
+      "fat": 49.93,
+      "fiber": 12.5,
+      "protein": 21.15,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup, whole",
+        1.0,
+        143.0
+      ],
+      [
+        "cup, sliced",
+        1.0,
+        92.0
+      ],
+      [
+        "cup, slivered",
+        1.0,
+        108.0
+      ],
+      [
+        "cup, ground",
+        1.0,
+        95.0
+      ],
+      [
+        "oz (23 whole kernels)",
+        1.0,
+        28.35
+      ],
+      [
+        "almond",
+        1.0,
+        1.2
+      ]
+    ]
+  },
+  "170894": {
+    "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "calories": 59.0,
+      "carbs": 3.6,
+      "fat": 0.39,
+      "fiber": 0.0,
+      "protein": 10.19,
+      "sodium": 36.0
+    },
+    "portions": [
+      [
+        "container",
+        1.0,
+        170.0
+      ]
+    ]
+  },
+  "170903": {
+    "description": "Yogurt, Greek, plain, lowfat",
+    "nutrients": {
+      "calories": 73.0,
+      "carbs": 3.94,
+      "fat": 1.92,
+      "fiber": 0.0,
+      "protein": 9.95,
+      "sodium": 34.0
+    },
+    "portions": [
+      [
+        "container (7 oz)",
+        1.0,
+        200.0
+      ]
+    ]
+  },
+  "170923": {
+    "description": "Spices, cumin seed",
+    "nutrients": {
+      "calories": 375.0,
+      "carbs": 44.24,
+      "fat": 22.27,
+      "fiber": 10.5,
+      "protein": 17.81,
+      "sodium": 168.0
+    },
+    "portions": [
+      [
+        "tsp, whole",
+        1.0,
+        2.1
+      ],
+      [
+        "tbsp, whole",
+        1.0,
+        6.0
+      ]
+    ]
+  },
+  "170931": {
+    "description": "Spices, pepper, black",
+    "nutrients": {
+      "calories": 251.0,
+      "carbs": 63.95,
+      "fat": 3.26,
+      "fiber": 25.3,
+      "protein": 10.39,
+      "sodium": 20.0
+    },
+    "portions": [
+      [
+        "tsp, ground",
+        1.0,
+        2.3
+      ],
+      [
+        "tbsp, ground",
+        1.0,
+        6.9
+      ],
+      [
+        "tsp, whole",
+        1.0,
+        2.9
+      ],
+      [
+        "dash",
+        1.0,
+        0.1
+      ]
+    ]
+  },
+  "171016": {
+    "description": "Oil, sesame, salad or cooking",
+    "nutrients": {
+      "calories": 884.0,
+      "carbs": 0.0,
+      "fat": 100.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 0.0
+    },
+    "portions": [
+      [
+        "tablespoon",
+        1.0,
+        13.6
+      ],
+      [
+        "cup",
+        1.0,
+        218.0
+      ],
+      [
+        "tsp",
+        1.0,
+        4.5
+      ]
+    ]
+  },
+  "171077": {
+    "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+    "nutrients": {
+      "calories": 120.0,
+      "carbs": 0.0,
+      "fat": 2.62,
+      "fiber": 0.0,
+      "protein": 22.5,
+      "sodium": 45.0
+    },
+    "portions": [
+      [
+        "oz",
+        4.0,
+        113.0
+      ],
+      [
+        "piece",
+        1.0,
+        272.0
+      ],
+      [
+        "package",
+        1.0,
+        926.0
+      ]
+    ]
+  },
+  "171247": {
+    "description": "Cheese, parmesan, grated",
+    "nutrients": {
+      "calories": 420.0,
+      "carbs": 13.91,
+      "fat": 27.84,
+      "fiber": 0.0,
+      "protein": 28.42,
+      "sodium": 1804.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        100.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        5.0
+      ],
+      [
+        "oz",
+        1.0,
+        28.35
+      ]
+    ]
+  },
+  "171265": {
+    "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "nutrients": {
+      "calories": 61.0,
+      "carbs": 4.8,
+      "fat": 3.25,
+      "fiber": 0.0,
+      "protein": 3.15,
+      "sodium": 43.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        244.0
+      ],
+      [
+        "fl oz",
+        1.0,
+        30.5
+      ],
+      [
+        "tbsp",
+        1.0,
+        15.0
+      ],
+      [
+        "quart",
+        1.0,
+        976.0
+      ]
+    ]
+  },
+  "171269": {
+    "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+    "nutrients": {
+      "calories": 34.0,
+      "carbs": 4.96,
+      "fat": 0.08,
+      "fiber": 0.0,
+      "protein": 3.37,
+      "sodium": 42.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        245.0
+      ],
+      [
+        "fl oz",
+        1.0,
+        30.6
+      ],
+      [
+        "quart",
+        1.0,
+        980.0
+      ]
+    ]
+  },
+  "171284": {
+    "description": "Yogurt, plain, whole milk",
+    "nutrients": {
+      "calories": 61.0,
+      "carbs": 4.66,
+      "fat": 3.25,
+      "fiber": 0.0,
+      "protein": 3.47,
+      "sodium": 46.0
+    },
+    "portions": [
+      [
+        "container (6 oz)",
+        1.0,
+        170.0
+      ],
+      [
+        "container (8 oz)",
+        1.0,
+        227.0
+      ],
+      [
+        "container (4 oz)",
+        0.5,
+        113.0
+      ],
+      [
+        "cup (8 fl oz)",
+        1.0,
+        245.0
+      ]
+    ]
+  },
+  "171287": {
+    "description": "Egg, whole, raw, fresh",
+    "nutrients": {
+      "calories": 143.0,
+      "carbs": 0.72,
+      "fat": 9.51,
+      "fiber": 0.0,
+      "protein": 12.56,
+      "sodium": 142.0
+    },
+    "portions": [
+      [
+        "large",
+        1.0,
+        50.0
+      ],
+      [
+        "extra large",
+        1.0,
+        56.0
+      ],
+      [
+        "jumbo",
+        1.0,
+        63.0
+      ],
+      [
+        "cup (4.86 large eggs)",
+        1.0,
+        243.0
+      ],
+      [
+        "medium",
+        1.0,
+        44.0
+      ],
+      [
+        "small",
+        1.0,
+        38.0
+      ]
+    ]
+  },
+  "171304": {
+    "description": "Yogurt, Greek, plain, whole milk",
+    "nutrients": {
+      "calories": 97.0,
+      "carbs": 3.98,
+      "fat": 5.0,
+      "fiber": 0.0,
+      "protein": 9.0,
+      "sodium": 35.0
+    },
+    "portions": []
+  },
+  "171319": {
+    "description": "Spices, chili powder",
+    "nutrients": {
+      "calories": 282.0,
+      "carbs": 49.7,
+      "fat": 14.28,
+      "fiber": 34.8,
+      "protein": 13.46,
+      "sodium": 2867.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        2.7
+      ],
+      [
+        "tbsp",
+        1.0,
+        8.0
+      ]
+    ]
+  },
+  "171320": {
+    "description": "Spices, cinnamon, ground",
+    "nutrients": {
+      "calories": 247.0,
+      "carbs": 80.59,
+      "fat": 1.24,
+      "fiber": 53.1,
+      "protein": 3.99,
+      "sodium": 10.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        2.6
+      ],
+      [
+        "tbsp",
+        1.0,
+        7.8
+      ]
+    ]
+  },
+  "171325": {
+    "description": "Spices, garlic powder",
+    "nutrients": {
+      "calories": 331.0,
+      "carbs": 72.73,
+      "fat": 0.73,
+      "fiber": 9.0,
+      "protein": 16.55,
+      "sodium": 60.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        3.1
+      ],
+      [
+        "tbsp",
+        1.0,
+        9.7
+      ]
+    ]
+  },
+  "171327": {
+    "description": "Spices, onion powder",
+    "nutrients": {
+      "calories": 341.0,
+      "carbs": 79.12,
+      "fat": 1.04,
+      "fiber": 15.2,
+      "protein": 10.41,
+      "sodium": 73.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        2.4
+      ],
+      [
+        "tbsp",
+        1.0,
+        6.9
+      ]
+    ]
+  },
+  "171328": {
+    "description": "Spices, oregano, dried",
+    "nutrients": {
+      "calories": 265.0,
+      "carbs": 68.92,
+      "fat": 4.28,
+      "fiber": 42.5,
+      "protein": 9.0,
+      "sodium": 25.0
+    },
+    "portions": [
+      [
+        "tsp, leaves",
+        1.0,
+        1.0
+      ],
+      [
+        "tsp, ground",
+        1.0,
+        1.8
+      ]
+    ]
+  },
+  "171329": {
+    "description": "Spices, paprika",
+    "nutrients": {
+      "calories": 282.0,
+      "carbs": 53.99,
+      "fat": 12.89,
+      "fiber": 34.9,
+      "protein": 14.14,
+      "sodium": 68.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        2.3
+      ],
+      [
+        "tbsp",
+        1.0,
+        6.8
+      ]
+    ]
+  },
+  "171413": {
+    "description": "Oil, olive, salad or cooking",
+    "nutrients": {
+      "calories": 884.0,
+      "carbs": 0.0,
+      "fat": 100.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "tablespoon",
+        1.0,
+        13.5
+      ],
+      [
+        "cup",
+        1.0,
+        216.0
+      ],
+      [
+        "tsp",
+        1.0,
+        4.5
+      ]
+    ]
+  },
+  "171477": {
+    "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+    "nutrients": {
+      "calories": 165.0,
+      "carbs": 0.0,
+      "fat": 3.57,
+      "fiber": 0.0,
+      "protein": 31.02,
+      "sodium": 74.0
+    },
+    "portions": [
+      [
+        "cup, chopped or diced",
+        1.0,
+        140.0
+      ],
+      [
+        "unit (yield from 1 lb ready-to-cook chicken)",
+        1.0,
+        52.0
+      ],
+      [
+        "breast, bone and skin removed",
+        0.5,
+        86.0
+      ]
+    ]
+  },
+  "171688": {
+    "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "calories": 52.0,
+      "carbs": 13.81,
+      "fat": 0.17,
+      "fiber": 2.4,
+      "protein": 0.26,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup, quartered or chopped",
+        1.0,
+        125.0
+      ],
+      [
+        "cup slices",
+        1.0,
+        109.0
+      ],
+      [
+        "large (3-1/4\" dia)",
+        1.0,
+        223.0
+      ],
+      [
+        "medium (3\" dia)",
+        1.0,
+        182.0
+      ],
+      [
+        "small (2-3/4\" dia)",
+        1.0,
+        149.0
+      ],
+      [
+        "extra small (2-1/2\" dia)",
+        1.0,
+        101.0
+      ],
+      [
+        "NLEA serving",
+        1.0,
+        242.0
+      ]
+    ]
+  },
+  "171705": {
+    "description": "Avocados, raw, all commercial varieties",
+    "nutrients": {
+      "calories": 160.0,
+      "carbs": 8.53,
+      "fat": 14.66,
+      "fiber": 6.7,
+      "protein": 2.0,
+      "sodium": 7.0
+    },
+    "portions": [
+      [
+        "cup, cubes",
+        1.0,
+        150.0
+      ],
+      [
+        "cup, pureed",
+        1.0,
+        230.0
+      ],
+      [
+        "cup, sliced",
+        1.0,
+        146.0
+      ],
+      [
+        "avocado, NS as to Florida or California",
+        1.0,
+        201.0
+      ],
+      [
+        "NLEA Serving",
+        1.0,
+        50.0
+      ]
+    ]
+  },
+  "171711": {
+    "description": "Blueberries, raw",
+    "nutrients": {
+      "calories": 57.0,
+      "carbs": 14.49,
+      "fat": 0.33,
+      "fiber": 2.4,
+      "protein": 0.74,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        148.0
+      ],
+      [
+        "berries",
+        50.0,
+        68.0
+      ]
+    ]
+  },
+  "172231": {
+    "description": "Spices, turmeric, ground",
+    "nutrients": {
+      "calories": 312.0,
+      "carbs": 67.14,
+      "fat": 3.25,
+      "fiber": 22.7,
+      "protein": 9.68,
+      "sodium": 27.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        3.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        9.4
+      ]
+    ]
+  },
+  "172232": {
+    "description": "Basil, fresh",
+    "nutrients": {
+      "calories": 23.0,
+      "carbs": 2.65,
+      "fat": 0.64,
+      "fiber": 1.6,
+      "protein": 3.15,
+      "sodium": 4.0
+    },
+    "portions": [
+      [
+        "leaves",
+        5.0,
+        2.5
+      ],
+      [
+        "tbsp, chopped",
+        2.0,
+        5.3
+      ],
+      [
+        "cup leaves, whole",
+        0.25,
+        6.0
+      ]
+    ]
+  },
+  "172336": {
+    "description": "Oil, canola",
+    "nutrients": {
+      "calories": 884.0,
+      "carbs": 0.0,
+      "fat": 100.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 0.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        1.0,
+        14.0
+      ],
+      [
+        "cup",
+        1.0,
+        218.0
+      ],
+      [
+        "tsp",
+        1.0,
+        4.5
+      ]
+    ]
+  },
+  "172370": {
+    "description": "Oil, vegetable, soybean, refined",
+    "nutrients": {
+      "calories": 884.0,
+      "carbs": 0.0,
+      "fat": 100.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 0.0
+    },
+    "portions": [
+      [
+        "tablespoon",
+        1.0,
+        13.6
+      ],
+      [
+        "cup",
+        1.0,
+        218.0
+      ],
+      [
+        "teaspoon",
+        1.0,
+        4.5
+      ]
+    ]
+  },
+  "172420": {
+    "description": "Lentils, raw",
+    "nutrients": {
+      "calories": 352.0,
+      "carbs": 63.35,
+      "fat": 1.06,
+      "fiber": 10.7,
+      "protein": 24.63,
+      "sodium": 6.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        192.0
+      ],
+      [
+        "tablespoon",
+        1.0,
+        12.0
+      ]
+    ]
+  },
+  "172421": {
+    "description": "Lentils, mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "calories": 116.0,
+      "carbs": 20.13,
+      "fat": 0.38,
+      "fiber": 7.9,
+      "protein": 9.02,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        198.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        12.3
+      ]
+    ]
+  },
+  "172475": {
+    "description": "Tofu, raw, firm, prepared with calcium sulfate",
+    "nutrients": {
+      "calories": 144.0,
+      "carbs": 2.78,
+      "fat": 8.72,
+      "fiber": 2.3,
+      "protein": 17.27,
+      "sodium": 14.0
+    },
+    "portions": [
+      [
+        "cup",
+        0.5,
+        126.0
+      ],
+      [
+        "block",
+        0.25,
+        81.0
+      ]
+    ]
+  },
+  "172688": {
+    "description": "Bread, whole-wheat, commercially prepared",
+    "nutrients": {
+      "calories": 252.0,
+      "carbs": 42.71,
+      "fat": 3.5,
+      "fiber": 6.0,
+      "protein": 12.45,
+      "sodium": 455.0
+    },
+    "portions": [
+      [
+        "slice",
+        1.0,
+        32.0
+      ],
+      [
+        "oz",
+        1.0,
+        28.35
+      ]
+    ]
+  },
+  "173410": {
+    "description": "Butter, salted",
+    "nutrients": {
+      "calories": 717.0,
+      "carbs": 0.06,
+      "fat": 81.11,
+      "fiber": 0.0,
+      "protein": 0.85,
+      "sodium": 643.0
+    },
+    "portions": [
+      [
+        "pat (1\" sq, 1/3\" high)",
+        1.0,
+        5.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        14.2
+      ],
+      [
+        "cup",
+        1.0,
+        227.0
+      ],
+      [
+        "stick",
+        1.0,
+        113.0
+      ]
+    ]
+  },
+  "173414": {
+    "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "calories": 403.0,
+      "carbs": 3.37,
+      "fat": 33.31,
+      "fiber": 0.0,
+      "protein": 22.87,
+      "sodium": 653.0
+    },
+    "portions": [
+      [
+        "cup, diced",
+        1.0,
+        132.0
+      ],
+      [
+        "cup, melted",
+        1.0,
+        244.0
+      ],
+      [
+        "cup, shredded",
+        1.0,
+        113.0
+      ],
+      [
+        "oz",
+        1.0,
+        28.35
+      ],
+      [
+        "cubic inch",
+        1.0,
+        17.0
+      ],
+      [
+        "slice (1 oz)",
+        1.0,
+        28.0
+      ]
+    ]
+  },
+  "173420": {
+    "description": "Cheese, feta",
+    "nutrients": {
+      "calories": 265.0,
+      "carbs": 3.88,
+      "fat": 21.49,
+      "fiber": 0.0,
+      "protein": 14.21,
+      "sodium": 1139.0
+    },
+    "portions": [
+      [
+        "cup, crumbled",
+        1.0,
+        150.0
+      ],
+      [
+        "oz",
+        1.0,
+        28.35
+      ],
+      [
+        "cubic inch",
+        1.0,
+        17.0
+      ],
+      [
+        "wedge (1.33 oz)",
+        1.0,
+        38.0
+      ]
+    ]
+  },
+  "173430": {
+    "description": "Butter, without salt",
+    "nutrients": {
+      "calories": 717.0,
+      "carbs": 0.06,
+      "fat": 81.11,
+      "fiber": 0.0,
+      "protein": 0.85,
+      "sodium": 11.0
+    },
+    "portions": [
+      [
+        "pat (1\" sq, 1/3\" high)",
+        1.0,
+        5.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        14.2
+      ],
+      [
+        "cup",
+        1.0,
+        227.0
+      ],
+      [
+        "stick",
+        1.0,
+        113.0
+      ]
+    ]
+  },
+  "173468": {
+    "description": "Salt, table",
+    "nutrients": {
+      "calories": 0.0,
+      "carbs": 0.0,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 38758.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        6.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        18.0
+      ],
+      [
+        "cup",
+        1.0,
+        292.0
+      ],
+      [
+        "dash",
+        1.0,
+        0.4
+      ]
+    ]
+  },
+  "173469": {
+    "description": "Vinegar, cider",
+    "nutrients": {
+      "calories": 21.0,
+      "carbs": 0.93,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        1.0,
+        14.9
+      ],
+      [
+        "cup",
+        1.0,
+        239.0
+      ],
+      [
+        "tsp",
+        1.0,
+        5.0
+      ]
+    ]
+  },
+  "173734": {
+    "description": "Beans, black, mature seeds, raw",
+    "nutrients": {
+      "calories": 341.0,
+      "carbs": 62.36,
+      "fat": 1.42,
+      "fiber": 15.5,
+      "protein": 21.6,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        194.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        12.1
+      ]
+    ]
+  },
+  "173735": {
+    "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "calories": 132.0,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "fiber": 8.7,
+      "protein": 8.86,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        172.0
+      ]
+    ]
+  },
+  "173756": {
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "nutrients": {
+      "calories": 378.0,
+      "carbs": 62.95,
+      "fat": 6.04,
+      "fiber": 12.2,
+      "protein": 20.47,
+      "sodium": 24.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        200.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        12.5
+      ]
+    ]
+  },
+  "173757": {
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "calories": 164.0,
+      "carbs": 27.42,
+      "fat": 2.59,
+      "fiber": 7.6,
+      "protein": 8.86,
+      "sodium": 7.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        164.0
+      ]
+    ]
+  },
+  "173800": {
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+    "nutrients": {
+      "calories": 139.0,
+      "carbs": 22.53,
+      "fat": 2.77,
+      "fiber": 6.4,
+      "protein": 7.05,
+      "sodium": 246.0
+    },
+    "portions": [
+      [
+        "can drained",
+        1.0,
+        253.0
+      ]
+    ]
+  },
+  "173904": {
+    "description": "Cereals, oats, regular and quick, not fortified, dry",
+    "nutrients": {
+      "calories": 379.0,
+      "carbs": 67.7,
+      "fat": 6.52,
+      "fiber": 10.1,
+      "protein": 13.15,
+      "sodium": 6.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        81.0
+      ],
+      [
+        "cup",
+        0.33,
+        27.0
+      ]
+    ]
+  },
+  "173905": {
+    "description": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+    "nutrients": {
+      "calories": 71.0,
+      "carbs": 12.0,
+      "fat": 1.52,
+      "fiber": 1.7,
+      "protein": 2.54,
+      "sodium": 4.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        234.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        14.6
+      ],
+      [
+        "cup",
+        0.75,
+        175.0
+      ]
+    ]
+  },
+  "173944": {
+    "description": "Bananas, raw",
+    "nutrients": {
+      "calories": 89.0,
+      "carbs": 22.84,
+      "fat": 0.33,
+      "fiber": 2.6,
+      "protein": 1.09,
+      "sodium": 1.0
+    },
+    "portions": [
+      [
+        "cup, mashed",
+        1.0,
+        225.0
+      ],
+      [
+        "cup, sliced",
+        1.0,
+        150.0
+      ],
+      [
+        "extra small (less than 6\" long)",
+        1.0,
+        81.0
+      ],
+      [
+        "small (6\" to 6-7/8\" long)",
+        1.0,
+        101.0
+      ],
+      [
+        "medium (7\" to 7-7/8\" long)",
+        1.0,
+        118.0
+      ],
+      [
+        "large (8\" to 8-7/8\" long)",
+        1.0,
+        136.0
+      ],
+      [
+        "extra large (9\" or longer)",
+        1.0,
+        152.0
+      ],
+      [
+        "NLEA serving",
+        1.0,
+        126.0
+      ]
+    ]
+  },
+  "174158": {
+    "description": "Water, bottled, generic",
+    "nutrients": {
+      "calories": 0.0,
+      "carbs": 0.0,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "fl oz",
+        1.0,
+        29.6
+      ],
+      [
+        "cup",
+        1.0,
+        237.0
+      ],
+      [
+        "ml",
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "174277": {
+    "description": "Soy sauce made from soy and wheat (shoyu)",
+    "nutrients": {
+      "calories": 53.0,
+      "carbs": 4.93,
+      "fat": 0.57,
+      "fiber": 0.8,
+      "protein": 8.14,
+      "sodium": 5493.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        1.0,
+        16.0
+      ],
+      [
+        "tsp",
+        1.0,
+        5.3
+      ],
+      [
+        "cup",
+        1.0,
+        255.0
+      ],
+      [
+        "individual packet",
+        1.0,
+        8.9
+      ]
+    ]
+  },
+  "174294": {
+    "description": "Peanut Butter, smooth (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "calories": 588.0,
+      "carbs": 23.98,
+      "fat": 49.54,
+      "fiber": 5.7,
+      "protein": 21.93,
+      "sodium": 476.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        2.0,
+        32.0
+      ],
+      [
+        "cup",
+        1.0,
+        258.0
+      ]
+    ]
+  },
+  "174924": {
+    "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+    "nutrients": {
+      "calories": 266.0,
+      "carbs": 49.42,
+      "fat": 3.33,
+      "fiber": 2.7,
+      "protein": 8.85,
+      "sodium": 490.0
+    },
+    "portions": [
+      [
+        "slice",
+        1.0,
+        29.0
+      ],
+      [
+        "oz",
+        1.0,
+        28.35
+      ],
+      [
+        "cup, crumbs",
+        1.0,
+        45.0
+      ],
+      [
+        "cup, cubes",
+        1.0,
+        35.0
+      ],
+      [
+        "slice, large",
+        1.0,
+        30.0
+      ],
+      [
+        "slice",
+        1.0,
+        25.0
+      ],
+      [
+        "slice crust not eaten",
+        1.0,
+        12.0
+      ],
+      [
+        "slice, thin",
+        1.0,
+        20.0
+      ],
+      [
+        "slice thin, crust not eaten",
+        1.0,
+        9.0
+      ],
+      [
+        "slice, very thin",
+        1.0,
+        15.0
+      ]
+    ]
+  },
+  "175036": {
+    "description": "Tortillas, ready-to-bake or -fry, corn",
+    "nutrients": {
+      "calories": 218.0,
+      "carbs": 44.64,
+      "fat": 2.85,
+      "fiber": 6.3,
+      "protein": 5.7,
+      "sodium": 45.0
+    },
+    "portions": [
+      [
+        "oz",
+        1.0,
+        28.35
+      ],
+      [
+        "enchilada",
+        1.0,
+        19.0
+      ],
+      [
+        "tortilla",
+        1.0,
+        24.0
+      ]
+    ]
+  },
+  "175167": {
+    "description": "Fish, salmon, Atlantic, farmed, raw",
+    "nutrients": {
+      "calories": 208.0,
+      "carbs": 0.0,
+      "fat": 13.42,
+      "fiber": 0.0,
+      "protein": 20.42,
+      "sodium": 59.0
+    },
+    "portions": [
+      [
+        "oz",
+        3.0,
+        85.0
+      ],
+      [
+        "fillet",
+        0.5,
+        198.0
+      ]
+    ]
+  },
+  "175194": {
+    "description": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "calories": 127.0,
+      "carbs": 22.8,
+      "fat": 0.5,
+      "fiber": 7.4,
+      "protein": 8.67,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        177.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        11.0
+      ]
+    ]
+  }
+}
