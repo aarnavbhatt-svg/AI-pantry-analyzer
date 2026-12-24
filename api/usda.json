@@ -417,6 +417,34 @@
       ]
     ]
   },
+  "169214": {
+    "description": "Corn, sweet, yellow, canned, whole kernel, drained solids",
+    "nutrients": {
+      "calories": 67.0,
+      "carbs": 14.34,
+      "fat": 1.22,
+      "fiber": 2.0,
+      "protein": 2.29,
+      "sodium": 205.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        164.0
+      ],
+      [
+        "can (12 oz) yields",
+        1.0,
+        211.0
+      ],
+      [
+        "can (303 x 406)",
+        1.0,
+        298.0
+      ]
+    ]
+  },
   "169230": {
     "description": "Garlic, raw",
     "nutrients": {
@@ -607,6 +635,29 @@
       ]
     ]
   },
+  "169361": {
+    "description": "Corn, sweet, white, canned, whole kernel, drained solids",
+    "nutrients": {
+      "calories": 67.0,
+      "carbs": 14.34,
+      "fat": 1.22,
+      "fiber": 2.0,
+      "protein": 2.29,
+      "sodium": 205.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        164.0
+      ],
+      [
+        "can (303 x 406)",
+        1.0,
+        298.0
+      ]
+    ]
+  },
   "169640": {
     "description": "Honey",
     "nutrients": {
@@ -665,6 +716,52 @@
         "serving 1 cube",
         1.0,
         2.3
+      ]
+    ]
+  },
+  "169699": {
+    "description": "Couscous, dry",
+    "nutrients": {
+      "calories": 376.0,
+      "carbs": 77.43,
+      "fat": 0.64,
+      "fiber": 5.0,
+      "protein": 12.76,
+      "sodium": 10.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        173.0
+      ]
+    ]
+  },
+  "169700": {
+    "description": "Couscous, cooked",
+    "nutrients": {
+      "calories": 112.0,
+      "carbs": 23.22,
+      "fat": 0.16,
+      "fiber": 1.4,
+      "protein": 3.79,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "cup, cooked",
+        1.0,
+        157.0
+      ],
+      [
+        "cup, dry, yields",
+        1.0,
+        528.0
+      ],
+      [
+        "oz, dry, yields",
+        1.0,
+        86.0
       ]
     ]
   },
@@ -2642,6 +2739,82 @@
       ]
     ]
   },
+  "173708": {
+    "description": "Fish, tuna, light, canned in oil, drained solids",
+    "nutrients": {
+      "calories": 198.0,
+      "carbs": 0.0,
+      "fat": 8.21,
+      "fiber": 0.0,
+      "protein": 29.13,
+      "sodium": 416.0
+    },
+    "portions": [
+      [
+        "cup, solid or chunks",
+        1.0,
+        146.0
+      ],
+      [
+        "oz",
+        1.0,
+        28.35
+      ],
+      [
+        "can",
+        1.0,
+        171.0
+      ],
+      [
+        "oz",
+        3.0,
+        85.0
+      ],
+      [
+        "can (12.5 oz), drained",
+        1.0,
+        321.0
+      ]
+    ]
+  },
+  "173709": {
+    "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "calories": 86.0,
+      "carbs": 0.0,
+      "fat": 0.96,
+      "fiber": 0.0,
+      "protein": 19.44,
+      "sodium": 247.0
+    },
+    "portions": [
+      [
+        "oz",
+        1.0,
+        28.35
+      ],
+      [
+        "oz",
+        3.0,
+        85.0
+      ],
+      [
+        "can",
+        1.0,
+        165.0
+      ],
+      [
+        "cup, solid or chunks",
+        1.0,
+        154.0
+      ],
+      [
+        "can (12.5 oz), drained",
+        1.0,
+        315.0
+      ]
+    ]
+  },
   "173734": {
     "description": "Beans, black, mature seeds, raw",
     "nutrients": {
@@ -3102,6 +3275,52 @@
       ]
     ]
   },
+  "175157": {
+    "description": "Fish, tuna, white, canned in oil, drained solids",
+    "nutrients": {
+      "calories": 186.0,
+      "carbs": 0.0,
+      "fat": 8.08,
+      "fiber": 0.0,
+      "protein": 26.53,
+      "sodium": 396.0
+    },
+    "portions": [
+      [
+        "oz",
+        3.0,
+        85.0
+      ],
+      [
+        "can",
+        1.0,
+        178.0
+      ]
+    ]
+  },
+  "175158": {
+    "description": "Fish, tuna, white, canned in water, drained solids",
+    "nutrients": {
+      "calories": 128.0,
+      "carbs": 0.0,
+      "fat": 2.97,
+      "fiber": 0.0,
+      "protein": 23.62,
+      "sodium": 377.0
+    },
+    "portions": [
+      [
+        "oz",
+        3.0,
+        85.0
+      ],
+      [
+        "can",
+        1.0,
+        172.0
+      ]
+    ]
+  },
   "175167": {
     "description": "Fish, salmon, Atlantic, farmed, raw",
     "nutrients": {
@@ -3291,6 +3510,88 @@
         "cup cup rinsed solids",
         1.0,
         158.0
+      ]
+    ]
+  },
+  "2706311": {
+    "description": "Fish, tuna, canned",
+    "nutrients": {
+      "calories": 85.0,
+      "carbs": 0.08,
+      "fat": 0.94,
+      "fiber": 0.0,
+      "protein": 19.0,
+      "sodium": 219.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        135.0
+      ],
+      [
+        "standard can",
+        1.0,
+        115.0
+      ]
+    ]
+  },
+  "2707351": {
+    "description": "Beans, from canned, NS as to type, no added fat",
+    "nutrients": {
+      "calories": 136.0,
+      "carbs": 25.04,
+      "fat": 0.81,
+      "fiber": 8.3,
+      "protein": 7.96,
+      "sodium": 323.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        180.0
+      ]
+    ]
+  },
+  "2709351": {
+    "description": "Vinegar",
+    "nutrients": {
+      "calories": 21.0,
+      "carbs": 0.93,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 5.0
+    },
+    "portions": [
+      [
+        "tablespoon",
+        1.0,
+        15.0
+      ]
+    ]
+  },
+  "2710180": {
+    "description": "Vegetable oil, NFS",
+    "nutrients": {
+      "calories": 900.0,
+      "carbs": 0.0,
+      "fat": 100.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 0.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        224.0
+      ],
+      [
+        "tablespoon",
+        1.0,
+        14.0
       ]
     ]
   }

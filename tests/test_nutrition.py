@@ -18,6 +18,82 @@ def profile(name='Test food'):
 
 
 class NutritionTests(unittest.TestCase):
+    def test_render_tuna_salmon_couscous_day(self):
+        # Original a59e407 response counted 3/7, 4/8 and 0/9.
+        recipes = [
+            dict(meal='Breakfast', ingredients=[
+                '75 g pasta (dry)',
+                '55 g canned tuna, drained',
+                '5 ml oil (vegetable oil)',
+                '3 g garlic, minced',
+                '5 ml soy sauce',
+                'Pinch of pepper',
+                'Pinch of salt']),
+            dict(meal='Lunch', ingredients=[
+                '80 g rice (dry)',
+                '150 ml water',
+                '70 g salmon fillet, cut into bite‑size pieces',
+                '5 ml oil (vegetable oil)',
+                '5 ml soy sauce',
+                '3 g garlic, minced',
+                'Pinch of pepper',
+                'Pinch of salt']),
+            dict(meal='Dinner', ingredients=[
+                '60 g couscous (dry)',
+                '80 ml hot water',
+                '120 g canned mixed beans, drained',
+                '30 g corn kernels, canned, drained',
+                '5 ml oil (vegetable oil)',
+                '5 ml vinegar (white or apple cider)',
+                'Pinch of paprika',
+                'Pinch of pepper',
+                'Pinch of salt']),
+        ]
+        # FNDDS 2707351 includes liquid. Never treat it as drained solids.
+        search_usda.cache_clear()
+        self.addCleanup(search_usda.cache_clear)
+        candidate = dict(fdcId=2707351, description=backend.USDA['2707351']['description'],
+                         dataType='Survey (FNDDS)', foodNutrients=[
+                             dict(nutrientId=1008, unitName='KCAL', value=backend.USDA['2707351']['nutrients']['calories'])])
+        with patch('api.index.usda_request', return_value={'foods': [candidate]}) as request:
+            result = calculate_nutrition(recipes, 1)
+        request.assert_called_once_with('search', query='canned drained mixed bean')
+        self.assertEqual([m['included_count'] for m in result['meals'].values()], [5, 6, 5])
+        self.assertEqual((result['included_count'], result['total_count'], result['coverage_percent']),
+                         (16, 24, 67))
+        self.assertEqual(result['matched_count'], 23)
+        self.assertEqual({k: v['value'] for k, v in result['daily'].items()},
+                         dict(calories=1151.9, protein=49.8, carbs=173.3, fat=26.6, fiber=7.3, sodium=838.0))
+        self.assertTrue(all(v['partial'] for v in result['daily'].values()))
+        for issue in result['issues']:
+            expected = 'missing_quantity' if issue['ingredient'].startswith('Pinch') else 'no_match'
+            self.assertEqual(issue['reasons'], [expected])
+
+    def test_usda_food_identity_and_portions(self):
+        score = backend.usda_match_score
+        self.assertGreater(score('vegetable oil', 'Vegetable oil, NFS'), 0)
+        self.assertGreater(score('canned tuna', 'Fish, tuna, canned'), 0)
+        self.assertGreater(score('dry couscous', 'Couscous, dry'), score('dry couscous', 'Couscous, cooked'))
+        for name, desc in [('canned tuna', 'Fish, tuna, light, canned in oil, drained solids'),
+                           ('salmon', 'Vegetarian fillets'), ('salmon', 'Fish, salmon, smoked'),
+                           ('vegetable oil', 'Vegetable oil, palm kernel'),
+                           ('canned drained corn', 'Corn, canned, creamed')]:
+            self.assertEqual(score(name, desc), 0)
+        for line, fdc in [('60 g couscous (dry)', 169699), ('60 g cooked couscous', 169700),
+                          ('55 g canned tuna in oil, drained', 173708), ('55 g canned tuna, drained', 2706311),
+                          ('70 g salmon fillet, cut into bite-size pieces', 175167),
+                          ('30 g corn kernels, canned, drained', 169214), ('5 ml oil (vegetable oil)', 2710180)]:
+            self.assertEqual(backend.FOODS[parse_ingredient(line, nutrition=True)['name']], fdc)
+        self.assertEqual(ingredient_grams(parse_ingredient('80 ml hot water', nutrition=True))[0], 80)
+        self.assertEqual(ingredient_grams(parse_ingredient('1 tbsp vegetable oil', nutrition=True))[0], 14)
+        backend.usda_portions.cache_clear()
+        self.addCleanup(backend.usda_portions.cache_clear)
+        with patch('api.index.usda_request', return_value={'foodPortions': [
+                dict(portionDescription='1 tablespoon', gramWeight=14, modifier='21000'),
+                dict(portionDescription='Quantity not specified', gramWeight=14)]}):
+            self.assertEqual(backend.usda_portions(2710180), [('tablespoon', 1, 14)])
+
+
     def test_weight_is_exact_and_volume_is_estimated(self):
         self.assertEqual(ingredient_grams(parse_ingredient('100 g oats')), (100, False))
         grams, estimated = ingredient_grams(parse_ingredient('1 cup spinach'))

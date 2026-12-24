@@ -1,7 +1,19 @@
-"""Explicit food identities for the USDA SR Legacy April 2018 extract.
+"""Explicit food identities for the USDA SR Legacy 2018 and FNDDS October 2024 extracts.
 Keys are normalized recipe terms. Generic choices are disclosed as estimates.
 """
+SURVEY_FOODS = {
+    'vegetable oil': 2710180, 'canned tuna': 2706311, 'vinegar': 2709351,
+    'canned mixed bean': 2707351, 'canned bean': 2707351,
+}
+
 FOODS = {
+    **SURVEY_FOODS,
+    'dry couscous': 169699, 'cooked couscous': 169700,
+    'canned drained corn': 169214, 'canned drained yellow corn': 169214,
+    'canned drained white corn': 169361,
+    'canned tuna in water': 173709, 'canned tuna in oil': 173708,
+    'canned light tuna in water': 173709, 'canned light tuna in oil': 173708,
+    'canned white tuna in water': 175158, 'canned white tuna in oil': 175157,
     'spinach': 168462, 'kale': 168421, 'romaine lettuce': 169247,
     'tomato': 170457, 'canned tomato': 170051, 'onion': 170000,
     'green onion': 170005, 'garlic': 169230, 'ginger': 169231,
