@@ -1,4 +1,6 @@
 import unittest
+import httpx
+from api import index as backend
 from unittest.mock import patch
 
 from api.index import calculate_nutrition, ingredient_grams, parse_ingredient, search_usda
@@ -82,6 +84,83 @@ class NutritionTests(unittest.TestCase):
             self.assertEqual(summary['fat']['value'], 0)
         self.assertTrue(result['partial'])
 
+    def test_reference_day(self):
+        recipes = [{'meal': 'Breakfast', 'ingredients': ['2 eggs', '1 cup spinach', '1 tsp avocado oil', '1 clove of garlic', '1 tsp taco seasoning']},
+           {'meal': 'Lunch', 'ingredients': ['1 cup cooked rice', '1 can kidney beans, drained', '6 green olives', '1 tbsp red wine vinegar', '1 tbsp olive oil, divided']},
+           {'meal': 'Dinner', 'ingredients': ['100 g chicken breast', '1 cup canned black beans', '2 tbsp sliced black olives', '1 tbsp balsamic vinegar', '2 garlic cloves, minced', 'seasoning to taste']}]
+        with patch('api.index.httpx.post') as post:
+            result = calculate_nutrition(recipes, 2)
+            single = calculate_nutrition(recipes, 1)
+        post.assert_not_called()
+        self.assertEqual([s['fdc_id'] for s in result['sources']],
+                         [171287, 168462, 173573, 169230, 172243, 168878, 174285, 169096,
+                          172240, 171413, 171077, 175188, 169094, 172241, 169230])
+        self.assertEqual((result['included_count'], result['total_count'], result['coverage_percent']),
+                         (15, 16, 94))
+        # SR Legacy food_nutrient.csv, amounts scaled by portion grams and divided by two.
+        self.assertEqual({k: v['value'] for k, v in result['daily'].items()},
+                         dict(calories=632.6, protein=38.5, carbs=76.1, fat=19.3, fiber=16.9, sodium=1167.9))
+        self.assertTrue(all(v['partial'] for v in result['daily'].values()))
+        self.assertEqual(result['issues'][0]['missing'], ['fiber'])
+        self.assertEqual(result['issues'][1]['reasons'], ['missing_quantity', 'no_match'])
+        for key, field in result['daily'].items():
+            self.assertAlmostEqual(single['daily'][key]['value'], 2 * field['value'], delta=.16)
+            self.assertAlmostEqual(sum(m['per_serving'][key]['value'] for m in result['meals'].values()),
+                                   field['value'], delta=.2)
+
+    def test_quantity_and_can_state(self):
+        for line, grams in [('2 large garlic cloves', 6), ('1 can kidney beans, drained', 266),
+                            ('1 cup canned garbanzo beans, drained and rinsed', 152),
+                            ('1 (15 oz) can pinto beans', 425.2425),
+                            ('1 (15 oz) can pinto beans, drained', None)]:
+            self.assertEqual(ingredient_grams(parse_ingredient(line, nutrition=True))[0], grams)
+        result = calculate_nutrition([dict(meal='Dinner', ingredients=[
+            '1/0 tsp salt', '-1 tbsp olive oil', '0 g spinach', 'garlic', '1 tbsp oil'])], 1)
+        self.assertEqual([i['reasons'] for i in result['issues']],
+                         [['invalid_quantity']] * 3 + [['missing_quantity'], ['no_match']])
+        self.assertIsNone(result['daily']['calories']['value'])
+
+    @patch.dict('os.environ', USDA_API_KEY=' sentinel ')
+    def test_provider_errors_and_safe_logs(self):
+        search_usda.cache_clear()
+        req = httpx.Request('POST', 'https://example.org')
+        with patch('api.index.httpx.post') as post, self.assertLogs(backend.app.logger, 'INFO') as logs:
+            for response, reason in [(httpx.ReadTimeout('sentinel'), 'timeout'),
+                                     (httpx.Response(429, request=req), 'rate_limit'),
+                                     (httpx.Response(403, request=req), 'key_rejected'),
+                                     (httpx.Response(200, json={'foods': []}, request=req), 'no_match')]:
+                post.side_effect = [response]
+                result = calculate_nutrition([dict(meal='Lunch', ingredients=['1 cup pear'])], 1)
+                self.assertEqual(result['issues'][0]['reasons'], [reason])
+                self.assertEqual(post.call_args.kwargs['headers']['X-Api-Key'], 'sentinel')
+                self.assertNotIn('params', post.call_args.kwargs)
+        self.assertNotIn('sentinel', str(logs.output))
+        self.assertIn('status=429', str(logs.output))
+        search_usda.cache_clear()
+        with patch.dict('os.environ', USDA_API_KEY='DEMO_KEY'), patch('api.index.httpx.post') as post:
+            self.assertEqual(backend.lookup_usda_food('pear')['error'], 'key_missing')
+            post.assert_not_called()
+
+    @patch.dict('os.environ', USDA_API_KEY='test')
+    def test_remote_portions_and_detail_timeout(self):
+        backend.usda_portions.cache_clear()
+        self.addCleanup(backend.usda_portions.cache_clear)
+        req = httpx.Request('GET', 'https://example.org')
+        data = dict(fdcId=169230, foodPortions=[
+            dict(amount=1, gramWeight=3, modifier='clove', measureUnit={'name': 'undetermined'})])
+        recipes = [dict(meal='Dinner', ingredients=['2 cloves garlic', '100 g garlic'])]
+        with patch.dict(backend.FOODS, clear=True), patch('api.index.search_usda', return_value={
+                **backend.USDA['169230'], 'fdc_id': 169230, 'portions': []}) as search, patch('api.index.httpx.get') as get:
+            search.return_value.pop('portions')
+            get.side_effect = [httpx.ReadTimeout('timeout'), httpx.Response(200, json=data, request=req)]
+            result = calculate_nutrition(recipes, 1)
+            self.assertEqual(result['included_count'], 1)
+            self.assertEqual(result['issues'][0]['reasons'], ['timeout'])
+            result = calculate_nutrition(recipes, 1)
+            self.assertEqual(result['included_count'], 2)
+            self.assertEqual(result['daily']['calories']['value'], round(149 * 1.06, 1))
+
+    @patch.dict('os.environ', USDA_API_KEY='test')
     def test_search_skips_misleading_first_hit_and_wrong_unit(self):
         search_usda.cache_clear()
         self.addCleanup(search_usda.cache_clear)
@@ -89,6 +168,7 @@ class NutritionTests(unittest.TestCase):
                 'foodNutrients': [{'nutrientId': 1008, 'unitName': 'KJ', 'value': 999},
                                   {'nutrientId': 1003, 'unitName': 'G', 'value': 1}]}
         with patch('api.index.httpx.post') as post:
+            post.return_value.status_code = 200
             post.return_value.json.return_value = {'foods': [food, dict(food, fdcId=2, description='Pears, raw')]}
             self.assertEqual(search_usda('pear')['fdc_id'], 2)
             self.assertEqual(search_usda('pear')['nutrients'], {'protein': 1})

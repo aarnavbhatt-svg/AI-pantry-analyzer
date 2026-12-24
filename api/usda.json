@@ -371,6 +371,52 @@
       ]
     ]
   },
+  "169094": {
+    "description": "Olives, ripe, canned (small-extra large)",
+    "nutrients": {
+      "calories": 116.0,
+      "carbs": 6.04,
+      "fat": 10.9,
+      "fiber": 1.6,
+      "protein": 0.84,
+      "sodium": 735.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        1.0,
+        8.4
+      ],
+      [
+        "large",
+        1.0,
+        4.4
+      ],
+      [
+        "small",
+        1.0,
+        3.2
+      ]
+    ]
+  },
+  "169096": {
+    "description": "Olives, pickled, canned or bottled, green",
+    "nutrients": {
+      "calories": 145.0,
+      "carbs": 3.84,
+      "fat": 15.32,
+      "fiber": 3.3,
+      "protein": 1.03,
+      "sodium": 1556.0
+    },
+    "portions": [
+      [
+        "olive",
+        1.0,
+        2.7
+      ]
+    ]
+  },
   "169230": {
     "description": "Garlic, raw",
     "nutrients": {
@@ -1877,6 +1923,29 @@
       ]
     ]
   },
+  "171331": {
+    "description": "Spices, poultry seasoning",
+    "nutrients": {
+      "calories": 307.0,
+      "carbs": 65.59,
+      "fat": 7.53,
+      "fiber": 11.3,
+      "protein": 9.59,
+      "sodium": 27.0
+    },
+    "portions": [
+      [
+        "tsp",
+        1.0,
+        1.5
+      ],
+      [
+        "tbsp",
+        1.0,
+        4.4
+      ]
+    ]
+  },
   "171413": {
     "description": "Oil, olive, salad or cooking",
     "nutrients": {
@@ -2090,6 +2159,107 @@
         "cup leaves, whole",
         0.25,
         6.0
+      ]
+    ]
+  },
+  "172237": {
+    "description": "Vinegar, distilled",
+    "nutrients": {
+      "calories": 18.0,
+      "carbs": 0.04,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 2.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        1.0,
+        14.9
+      ],
+      [
+        "cup",
+        1.0,
+        238.0
+      ],
+      [
+        "tsp",
+        1.0,
+        5.0
+      ]
+    ]
+  },
+  "172240": {
+    "description": "Vinegar, red wine",
+    "nutrients": {
+      "calories": 19.0,
+      "carbs": 0.27,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "protein": 0.04,
+      "sodium": 8.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        1.0,
+        14.9
+      ],
+      [
+        "cup",
+        1.0,
+        239.0
+      ],
+      [
+        "tsp",
+        1.0,
+        5.0
+      ]
+    ]
+  },
+  "172241": {
+    "description": "Vinegar, balsamic",
+    "nutrients": {
+      "calories": 88.0,
+      "carbs": 17.03,
+      "fat": 0.0,
+      "protein": 0.49,
+      "sodium": 23.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        1.0,
+        16.0
+      ],
+      [
+        "cup",
+        1.0,
+        255.0
+      ],
+      [
+        "tsp",
+        1.0,
+        5.3
+      ]
+    ]
+  },
+  "172243": {
+    "description": "Seasoning mix, dry, taco, original",
+    "nutrients": {
+      "calories": 322.0,
+      "carbs": 58.0,
+      "fat": 0.0,
+      "fiber": 13.3,
+      "protein": 4.5,
+      "sodium": 7203.0
+    },
+    "portions": [
+      [
+        "tsp",
+        2.0,
+        5.7
       ]
     ]
   },
@@ -2444,6 +2614,34 @@
       ]
     ]
   },
+  "173573": {
+    "description": "Oil, avocado",
+    "nutrients": {
+      "calories": 884.0,
+      "carbs": 0.0,
+      "fat": 100.0,
+      "fiber": 0.0,
+      "protein": 0.0,
+      "sodium": 0.0
+    },
+    "portions": [
+      [
+        "tbsp",
+        1.0,
+        14.0
+      ],
+      [
+        "cup",
+        1.0,
+        218.0
+      ],
+      [
+        "tsp",
+        1.0,
+        4.5
+      ]
+    ]
+  },
   "173734": {
     "description": "Beans, black, mature seeds, raw",
     "nutrients": {
@@ -2526,6 +2724,28 @@
       ]
     ]
   },
+  "173797": {
+    "description": "Beans, pinto, mature seeds, canned, drained solids, rinsed in tap water",
+    "nutrients": {
+      "calories": 117.0,
+      "carbs": 20.77,
+      "fat": 0.97,
+      "protein": 7.04,
+      "sodium": 212.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        169.0
+      ],
+      [
+        "can",
+        1.0,
+        258.0
+      ]
+    ]
+  },
   "173800": {
     "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
     "nutrients": {
@@ -2541,6 +2761,29 @@
         "can drained",
         1.0,
         253.0
+      ]
+    ]
+  },
+  "173801": {
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water",
+    "nutrients": {
+      "calories": 138.0,
+      "carbs": 22.87,
+      "fat": 2.47,
+      "fiber": 6.3,
+      "protein": 7.04,
+      "sodium": 212.0
+    },
+    "portions": [
+      [
+        "can drained, rinsed",
+        1.0,
+        254.0
+      ],
+      [
+        "cup drained, rinsed",
+        1.0,
+        152.0
       ]
     ]
   },
@@ -2709,6 +2952,42 @@
       ]
     ]
   },
+  "174285": {
+    "description": "Beans, kidney, red, mature seeds, canned, drained solids",
+    "nutrients": {
+      "calories": 124.0,
+      "carbs": 21.49,
+      "fat": 1.05,
+      "fiber": 5.5,
+      "protein": 7.98,
+      "sodium": 231.0
+    },
+    "portions": [
+      [
+        "can drained solids",
+        1.0,
+        266.0
+      ]
+    ]
+  },
+  "174286": {
+    "description": "Beans, pinto, canned, drained solids",
+    "nutrients": {
+      "calories": 114.0,
+      "carbs": 20.22,
+      "fat": 0.9,
+      "fiber": 5.5,
+      "protein": 6.99,
+      "sodium": 239.0
+    },
+    "portions": [
+      [
+        "can drained solids",
+        1.0,
+        277.0
+      ]
+    ]
+  },
   "174294": {
     "description": "Peanut Butter, smooth (Includes foods for USDA's Food Distribution Program)",
     "nutrients": {
@@ -2846,6 +3125,24 @@
       ]
     ]
   },
+  "175188": {
+    "description": "Beans, black turtle, mature seeds, canned",
+    "nutrients": {
+      "calories": 91.0,
+      "carbs": 16.55,
+      "fat": 0.29,
+      "fiber": 6.9,
+      "protein": 6.03,
+      "sodium": 384.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        240.0
+      ]
+    ]
+  },
   "175194": {
     "description": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
     "nutrients": {
@@ -2866,6 +3163,134 @@
         "tbsp",
         1.0,
         11.0
+      ]
+    ]
+  },
+  "175195": {
+    "description": "Beans, kidney, red, mature seeds, canned, solids and liquids",
+    "nutrients": {
+      "calories": 81.0,
+      "carbs": 14.83,
+      "fat": 0.36,
+      "fiber": 4.3,
+      "protein": 5.22,
+      "sodium": 256.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        256.0
+      ],
+      [
+        "tbsp",
+        1.0,
+        16.0
+      ],
+      [
+        "can",
+        1.0,
+        436.0
+      ]
+    ]
+  },
+  "175201": {
+    "description": "Beans, pinto, mature seeds, canned, solids and liquids",
+    "nutrients": {
+      "calories": 82.0,
+      "carbs": 15.18,
+      "fat": 0.56,
+      "fiber": 4.6,
+      "protein": 4.6,
+      "sodium": 268.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        240.0
+      ],
+      [
+        "can",
+        1.0,
+        442.0
+      ]
+    ]
+  },
+  "175204": {
+    "description": "Beans, white, mature seeds, canned",
+    "nutrients": {
+      "calories": 114.0,
+      "carbs": 21.2,
+      "fat": 0.29,
+      "fiber": 4.8,
+      "protein": 7.26,
+      "sodium": 340.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        262.0
+      ]
+    ]
+  },
+  "175206": {
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, solids and liquids",
+    "nutrients": {
+      "calories": 88.0,
+      "carbs": 13.49,
+      "fat": 1.95,
+      "fiber": 4.4,
+      "protein": 4.92,
+      "sodium": 278.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        240.0
+      ],
+      [
+        "can (total can contents)",
+        1.0,
+        448.0
+      ]
+    ]
+  },
+  "175238": {
+    "description": "Beans, black, mature seeds, canned, low sodium",
+    "nutrients": {
+      "calories": 91.0,
+      "carbs": 16.55,
+      "fat": 0.29,
+      "fiber": 6.9,
+      "protein": 6.03,
+      "sodium": 138.0
+    },
+    "portions": [
+      [
+        "cup",
+        1.0,
+        240.0
+      ]
+    ]
+  },
+  "175243": {
+    "description": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+    "nutrients": {
+      "calories": 121.0,
+      "carbs": 20.8,
+      "fat": 0.93,
+      "fiber": 6.0,
+      "protein": 8.12,
+      "sodium": 208.0
+    },
+    "portions": [
+      [
+        "cup cup rinsed solids",
+        1.0,
+        158.0
       ]
     ]
   }

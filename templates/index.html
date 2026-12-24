@@ -279,7 +279,12 @@ function renderNutrition(plan, demo) {
     meals.append(grid);
   }
   const reasons = {
-    missing_quantity: 'missing or invalid quantity',
+    missing_quantity: 'missing quantity',
+    invalid_quantity: 'invalid quantity',
+    timeout: 'USDA request timed out',
+    rate_limit: 'USDA rate limit reached',
+    key_missing: 'USDA online lookup not configured',
+    key_rejected: 'USDA access denied',
     unknown_measure: 'no reliable weight for this measure',
     lookup_unavailable: 'USDA lookup unavailable',
     no_match: 'no reliable food match',
