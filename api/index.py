@@ -68,6 +68,12 @@ SPECIALTY_EQUIPMENT = (
     r'\bpressure cook(?:er|ing)?\b', r'\bslow cook(?:er|ing)?\b',
     r'\bsous[ -]vide\b', r'\brice cooker\b',
 )
+EQUIPMENT_METHODS = {
+    'Full kitchen': 'Use basic utensils, stovetop, oven or microwave. Mash with a fork or whisk by hand.',
+    'Stovetop only': 'Use pots or pans on the stovetop or assemble cold. No oven, baking, roasting, broiling, microwave, grill or toaster.',
+    'Microwave only': 'Use a microwave-safe bowl and short microwave intervals or assemble cold. No oven, stove, skillet, frying, sautéing, boiling, simmering, baking, roasting, broiling or grilling.',
+    'No-cook': 'Use only ready-to-eat ingredients. Slice, mash, stir and assemble cold. No heating, steaming or toasting. Set cook_time to 0 min.',
+}
 EQUIPMENT_FORBIDDEN = {
     'Full kitchen': SPECIALTY_EQUIPMENT,
     'Stovetop only': SPECIALTY_EQUIPMENT + (
@@ -1111,7 +1117,8 @@ def validate_plan(data, prefs, include_nutrition=False):
         if any(re.search(pattern, step_text, re.I) for pattern in EQUIPMENT_FORBIDDEN[prefs['equipment']]):
             constraint_errors.append(PlanValidationError(
                 'equipment_restriction', path + '.steps',
-                f'Rewrite the recipe so it can be completed using only the selected setup: {prefs["equipment"]}. Do not assume specialty appliances.',
+                f'Rewrite the steps for {prefs["equipment"]}. {EQUIPMENT_METHODS[prefs["equipment"]]} '
+                'Avoid specialty appliances and omit unavailable alternatives.',
                 [recipe['meal']],
             ))
         prep = time_minutes(recipe['prep_time'], path + '.prep_time')
@@ -1222,7 +1229,8 @@ Personalize the cuisine, techniques, complexity and nutrition emphasis to the re
 Review recent_meals and never repeat or lightly rename the same basic dish. Rotate primary ingredients, textures and preparation methods when the pantry permits.
 The hard_requirements object is mandatory. Every recipe must independently pass its diet, equipment and combined prep-plus-cook time rules.
 When a typed pantry is supplied, every recipe must use at least one compatible pantry ingredient. Use every use_first item at least once.
-Never assume specialty appliances such as a blender, food processor, air fryer, pressure cooker or slow cooker.
+Choose dishes that fit hard_requirements.equipment_methods from the start. Check every step, including garnishes. Omit unavailable methods even as optional suggestions or warnings.
+Use hand tools only for mixing and chopping. Never blend, puree or pulse. No blenders, processors, electric mixers, air fryers, pressure cookers, slow cookers, rice cookers or sous vide.
 List each recipe ingredient with a numeric quantity and unit whenever possible. The server calculates the shopping list; do not create one.
 Budget-friendly means common economical ingredients and ingredient reuse, not fabricated prices or savings.
 Vegan excludes meat, seafood, eggs, dairy and honey. Vegetarian excludes meat, seafood and meat stocks.
@@ -1247,6 +1255,7 @@ def planner_request(prefs):
     payload['hard_requirements'] = {
         'maximum_total_minutes_per_recipe': EFFORT_LIMITS[prefs['effort']],
         'allowed_equipment': prefs['equipment'],
+        'equipment_methods': EQUIPMENT_METHODS[prefs['equipment']],
         'specialty_appliances_allowed': [],
         'diet': prefs['diet_type'],
         'excluded_ingredients': prefs['excluded_ingredients'],
@@ -1349,6 +1358,20 @@ def too_large(_error):
     return jsonify(error='The upload is too large. Use one pantry photo smaller than 3 MB.'), 413
 
 
+def provider_rate_limit(error):
+    app.logger.warning('Meal generation rate limited by provider (HTTP 429).')
+    response = getattr(error, 'response', None)
+    delay = getattr(response, 'headers', {}).get('retry-after', '')
+    if not re.fullmatch(r'[0-9]{1,9}', delay) or int(delay) == 0:
+        delay = '60'
+    seconds = int(delay)
+    unit = 'second' if seconds == 1 else 'seconds'
+    return jsonify(
+        error=f'Meal generation is temporarily rate limited. Please try again in {seconds} {unit}.',
+        code='provider_rate_limited',
+    ), 429, {'Retry-After': str(seconds)}
+
+
 @app.errorhandler(429)
 def rate_limited(_error):
     return jsonify(error='Too many meal-plan requests from this connection. Please wait and try again.'), 429
@@ -1421,6 +1444,8 @@ def unified_diet_planner():
             detail = body.get('error', body) if isinstance(body, dict) else {}
             code = detail.get('code') if isinstance(detail, dict) else None
             status = getattr(error, 'status_code', None)
+            if status == 429:
+                return provider_rate_limit(error)
             if status in {403, 404}:
                 # Model identifiers are configuration, not user content. Do not log
                 # provider response bodies, API keys, or base64 image data.
@@ -1546,6 +1571,8 @@ def swap_meal():
             return jsonify(error='The meal-planning SDK needs updating.', code='sdk_configuration'), 503
         except APIError as error:
             status = getattr(error, 'status_code', None)
+            if status == 429:
+                return provider_rate_limit(error)
             if status in {403, 404}:
                 return jsonify(error='The configured meal model is unavailable.', code='text_model_unavailable'), 503
             body = getattr(error, 'body', None)

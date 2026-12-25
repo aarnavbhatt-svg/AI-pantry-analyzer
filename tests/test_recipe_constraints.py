@@ -4,6 +4,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import httpx
+from groq import RateLimitError
+
 from api.index import PlanValidationError, app, recent_meals, time_minutes, unavailable_nutrition, validate_plan
 
 
@@ -160,7 +163,10 @@ class FakeCompletions:
 
     def create(self, **kwargs):
         self.calls.append(copy.deepcopy(kwargs))
-        content = json.dumps(next(self.plans))
+        plan = next(self.plans)
+        if isinstance(plan, Exception):
+            raise plan
+        content = json.dumps(plan)
         choice = SimpleNamespace(
             finish_reason='stop',
             message=SimpleNamespace(content=content),
@@ -169,6 +175,48 @@ class FakeCompletions:
 
 
 class RegenerationTests(unittest.TestCase):
+    def post_plan(self, equipment, results):
+        completions = FakeCompletions(results)
+        form = preferences(equipment=equipment, ingredients='oats, chickpeas, rice',
+                           use_first='oats', excluded_ingredients='')
+        with patch('api.index.client') as client:
+            client.chat.completions = completions
+            response = app.test_client().post('/api/pantry', data=form)
+        return response, completions.calls
+
+    def test_first_request_guides_each_setup_and_stops_on_429(self):
+        for setup, method in [('Full kitchen', 'fork'), ('Microwave only', 'microwave-safe'),
+                              ('Stovetop only', 'pots'), ('No-cook', 'ready-to-eat')]:
+            with self.subTest(setup=setup):
+                error = RateLimitError('private provider detail', response=httpx.Response(
+                    429, request=httpx.Request('POST', 'https://example.test')), body=None)
+                response, calls = self.post_plan(setup, [error])
+                self.assertEqual(response.status_code, 429)
+                self.assertEqual(response.headers['Retry-After'], '60')
+                self.assertEqual(len(calls), 1)
+                messages = calls[0]['messages']
+                self.assertIn('Never blend', messages[0]['content'])
+                rules = json.loads(messages[1]['content'])['hard_requirements']
+                self.assertEqual(rules['allowed_equipment'], setup)
+                self.assertIn(method, rules['equipment_methods'])
+
+    def test_dinner_equipment_repair_stops_on_provider_limit(self):
+        rejected = valid_plan()
+        rejected['recipes'][2]['steps'] = ['Bake the rice in the oven.']
+        error = RateLimitError('private provider detail', response=httpx.Response(
+            429, request=httpx.Request('POST', 'https://example.test'),
+            headers={'Retry-After': '37'}), body={'error': {'code': 'json_validate_failed'}})
+        response, calls = self.post_plan('Stovetop only', [rejected, error])
+        self.assertEqual(len(calls), 2)
+        repair = calls[1]['messages'][-1]['content']
+        self.assertIn('Dinner', repair)
+        self.assertIn('Stovetop only', repair)
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.headers['Retry-After'], '37')
+        self.assertEqual(response.json['code'], 'provider_rate_limited')
+        self.assertIn('try again in 37 seconds', response.json['error'])
+        self.assertNotIn('private provider detail', response.json['error'])
+
     def test_endpoint_regenerates_only_failed_meal(self):
         rejected = valid_plan()
         rejected['recipes'][0]['ingredients'].append('1 cup cow milk')

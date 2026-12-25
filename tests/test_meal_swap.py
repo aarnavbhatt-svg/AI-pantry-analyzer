@@ -4,6 +4,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import httpx
+from groq import RateLimitError
+
 from api.index import app
 
 
@@ -70,6 +73,18 @@ class FakeCompletions:
 
 
 class MealSwapTests(unittest.TestCase):
+    def test_swap_stops_on_provider_rate_limit(self):
+        payload = {'meal': 'Breakfast', 'reason': 'Too complicated',
+                   'plan': current_plan(), 'preferences': preferences()}
+        with patch('api.index.client') as client:
+            create = client.chat.completions.create
+            create.side_effect = RateLimitError('limited', response=httpx.Response(
+                429, request=httpx.Request('POST', 'https://example.test')), body=None)
+            response = app.test_client().post('/api/swap-meal', json=payload)
+        create.assert_called_once()
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.json['code'], 'provider_rate_limited')
+
     def test_swap_uses_actual_portions_and_current_servings(self):
         plan = current_plan()
         for recipe, ingredient in zip(plan['recipes'], ['100 g oats', '100 g cooked chickpeas', '100 g cooked rice']):
