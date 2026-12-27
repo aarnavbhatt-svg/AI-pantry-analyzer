@@ -9,6 +9,10 @@ const apiBase = 'https://ai-pantry-analyzer.onrender.com';
 await mkdir(outputDirectory, {recursive: true});
 
 let html = await readFile(path.join(repositoryRoot, 'templates', 'index.html'), 'utf8');
+const kitchenAssets = ['kitchen.css', 'kitchen.js', 'alpaka.png'];
+for (const file of kitchenAssets) {
+  html = html.replaceAll('/static/' + file, './' + file);
+}
 html = html
   .replace(/<link rel="icon"[^>]*>/, '')
   .replace(/<link rel="manifest"[^>]*>/, '')
@@ -46,6 +50,8 @@ if (!html.includes(`${apiBase}/api/pantry`)) {
 }
 
 await Promise.all([
+  ...kitchenAssets.map(async file => writeFile(path.join(outputDirectory, file),
+    await readFile(path.join(repositoryRoot, 'api', 'static', file)))),
   writeFile(path.join(outputDirectory, 'index.html'), html),
   readFile(path.join(repositoryRoot, 'api', 'static', 'auth.js'))
     .then(contents => writeFile(path.join(outputDirectory, 'auth.js'), contents)),

@@ -12,7 +12,7 @@
     status: $('account-status'), close: $('auth-close'), form: $('auth-form'),
     google: $('auth-google'), message: $('auth-message'), submit: $('auth-submit'),
     email: $('auth-email'), password: $('auth-password'), username: $('auth-username'),
-    usernameField: $('auth-username-field'), forgot: $('auth-forgot'), tabs: [...document.querySelectorAll('[data-auth-mode]')],
+    usernameField: $('auth-username-field'), forgot: $('auth-forgot'), modeLinks: [...document.querySelectorAll('[data-auth-mode]')],
     formView: $('auth-form-view'), importView: $('auth-import-view'), importText: $('auth-import-text'),
     importPlans: $('auth-import-plans'), skipImport: $('auth-skip-import'), resetView: $('auth-reset-view'),
     resetPassword: $('auth-new-password'), resetSubmit: $('auth-reset-submit'), accountView: $('auth-account-view'),
@@ -27,11 +27,13 @@
     ui.message.textContent = text || '';
     ui.message.classList.toggle('hidden', !text);
     ui.message.classList.toggle('error', Boolean(error));
+    if (text && ui.dialog.open) ui.message.scrollIntoView({block:'nearest'});
   }
 
   function setBusy(next) {
     busy = next;
-    for (const control of [ui.submit, ui.google, ui.resetSubmit, ui.deleteStart, ui.deleteConfirmButton, ui.deleteCancel]) if (control) control.disabled = next;
+    ui.form.setAttribute('aria-busy', String(next));
+    for (const control of [ui.submit, ui.google, ui.forgot, ...ui.modeLinks, ui.resetSubmit, ui.deleteStart, ui.deleteConfirmButton, ui.deleteCancel]) if (control) control.disabled = next;
   }
 
   function setMode(next) {
@@ -39,16 +41,20 @@
     setMessage('');
     ui.usernameField.classList.toggle('hidden', next !== 'signup');
     ui.forgot.classList.toggle('hidden', next !== 'signin');
+    if (!client) setMessage('Sign-in is unavailable here. You can still continue as a guest.', true);
     ui.password.autocomplete = next === 'signup' ? 'new-password' : 'current-password';
     ui.submit.textContent = next === 'signup' ? 'Create my account' : 'Sign in';
-    ui.tabs.forEach(tab => {
-      const selected = tab.dataset.authMode === next;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-    });
+    $('auth-heading').textContent = next === 'signup' ? 'Create account' : 'Sign in';
+    ui.username.disabled = next !== 'signup';
+    ui.username.required = next === 'signup';
+    ui.modeLinks.forEach(link => link.parentElement.hidden = link.dataset.authMode === next);
+    ui.password.type = 'password';
+    $('reveal').textContent = 'Show';
+    ui.dialog.scrollTop = 0;
   }
 
   function showForm() {
+    ui.dialog.setAttribute('aria-labelledby', 'auth-heading');
     ui.formView.classList.remove('hidden');
     ui.importView.classList.add('hidden');
     ui.resetView.classList.add('hidden');
@@ -56,10 +62,12 @@
   }
 
   function showAccount() {
+    ui.dialog.setAttribute('aria-labelledby', 'auth-title');
     ui.formView.classList.add('hidden');
     ui.importView.classList.add('hidden');
     ui.resetView.classList.add('hidden');
     ui.accountView.classList.remove('hidden');
+    ui.dialog.scrollTop = 0;
     ui.accountIdentity.textContent = profile?.username ? `@${profile.username} · ${session.user.email || 'Signed in'}` : session.user.email || 'Signed in';
     ui.deleteStart.classList.remove('hidden');
     ui.deleteConfirm.classList.add('hidden');
@@ -76,9 +84,9 @@
     }
     showForm();
     setMode(nextMode);
-    if (!configured) setMessage('Account sign-in is ready in the code but still needs the Supabase environment variables on Render.', true);
+
     ui.dialog.showModal();
-    setTimeout(() => (nextMode === 'signup' ? ui.username : ui.email).focus(), 0);
+    $('auth-heading').focus({preventScroll: true});
   }
 
   function closeDialog(force = false) {
@@ -105,6 +113,9 @@
   }
 
   function updateAccountUI() {
+    window.dispatchEvent(new CustomEvent('alpaka-account', {
+      detail: {signedIn: Boolean(session?.user), username: session?.user && profile?.username}
+    }));
     if (!session?.user) {
       profile = null;
       ui.status.textContent = 'No account needed';
@@ -146,6 +157,7 @@
     const promptKey = `nutricraft.import-prompt.${session.user.id}`;
     if (sessionStorage.getItem(promptKey)) return;
     sessionStorage.setItem(promptKey, 'shown');
+    ui.dialog.setAttribute('aria-labelledby', 'auth-title');
     ui.formView.classList.add('hidden');
     ui.resetView.classList.add('hidden');
     ui.accountView.classList.add('hidden');
@@ -194,10 +206,14 @@
   };
 
   ui.button.addEventListener('click', () => openDialog('signin'));
-  ui.close.addEventListener('click', closeDialog);
+  ui.close.addEventListener('click', () => closeDialog());
   ui.dialog.addEventListener('click', event => { if (event.target === ui.dialog) closeDialog(); });
   ui.dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-  ui.tabs.forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.authMode)));
+  ui.modeLinks.forEach(link => link.addEventListener('click', () => {
+    if (busy) return;
+    setMode(link.dataset.authMode);
+    $('auth-heading').focus({preventScroll: true});
+  }));
 
   ui.form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -322,7 +338,8 @@
 
   async function initialize() {
     if (!configured || !window.supabase?.createClient) {
-      ui.button.title = 'Add SUPABASE_URL and SUPABASE_ANON_KEY on Render to enable accounts.';
+      ui.google.hidden = ui.submit.disabled = ui.forgot.hidden = true;
+      document.querySelector('.auth-divider').hidden = true;
       return;
     }
     client = window.supabase.createClient(config.url, config.key, {
@@ -334,6 +351,7 @@
       setTimeout(async () => {
         if (event === 'PASSWORD_RECOVERY') {
           session = nextSession;
+          ui.dialog.setAttribute('aria-labelledby', 'auth-title');
           ui.formView.classList.add('hidden'); ui.importView.classList.add('hidden'); ui.accountView.classList.add('hidden'); ui.resetView.classList.remove('hidden');
           if (!ui.dialog.open) ui.dialog.showModal();
           ui.resetPassword.focus();

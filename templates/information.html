@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#d3e2c7">
+  <title>{{ page_title }} · Alpaka</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/kitchen.css">
+  <link rel="stylesheet" href="/static/information.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<filter id="logo-cutout" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 10 0 0 0"/>
+</filter>
+<path id="contour" d="M-245 8C-205-136-92-207 14-168S214-172 230-52 122 60 85 144-103 192-138 125-271 109-245 8Z"/>
+<g id="ridges">
+  <use href="#contour"/><use href="#contour" transform="scale(.90)"/>
+  <use href="#contour" transform="scale(.8)"/><use href="#contour" transform="scale(.7)"/>
+  <use href="#contour" transform="scale(.6)"/><use href="#contour" transform="scale(.5)"/>
+  <use href="#contour" transform="scale(.4)"/><use href="#contour" transform="scale(.3)"/>
+</g>
+  </defs></svg>
+  <header class="info-banner">
+  <div class="landscape">
+    <svg class="terrain" aria-hidden="true" viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">
+      <use href="#ridges" transform="translate(42 0) rotate(-38) scale(1.16)"/>
+      <use href="#ridges" transform="translate(427 324) rotate(135) scale(1.18)"/>
+      <use href="#ridges" transform="translate(-94 417) rotate(72) scale(.95)"/>
+      <use href="#ridges" transform="translate(429 -85) rotate(68) scale(.8)"/>
+    </svg>
+    <svg class="wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 22C180-49 211 135 400 68V100H0Z"/></svg>
+  </div>
+    <a class="brand" href="/" aria-label="Alpaka home"><img src="/static/alpaka.png" alt="">Alpaka</a>
+  </header>
+  <main class="info-page" id="content">
+    <a class="guide-back" href="/">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+      Back to Alpaka
+    </a>
+    <article>
+      <h1>{{ heading }}</h1>
+      {% block introduction %}{% endblock %}
+      {% block sections %}{% endblock %}
+    </article>
+    <footer class="footer">
+      <nav class="footer-links" aria-label="Alpaka information">
+        {% for path, label in [('/privacy', 'Privacy'), ('/terms', 'Terms'), ('/support', 'Support')] %}
+        <a href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <a href="#content">Back to top ↑</a>
+    </footer>
+  </main>
+  <script>
+    const contents = document.querySelector('.contents');
+    if (contents && matchMedia('(min-width:761px)').matches) contents.open = true;
+  </script>
+</body>
+</html>
