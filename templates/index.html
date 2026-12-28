@@ -60,7 +60,7 @@
     <h1>Welcome to Alpaka</h1>
     <p>Turn what’s in your kitchen into a day of meals built around your tastes.</p>
     <button class="button primary" id="begin">Get started <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#arrow"/></svg></button>
-    <div class="row"><button id="guest">Continue as guest</button><button id="return-profile" hidden>Back to profile</button><button id="signin">Sign in</button></div>
+    <div class="row"><button id="guest"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#book"/></svg>Explore demo as guest</button><button id="return-profile" hidden>Back to profile</button><button id="signin">Sign in</button></div>
   </div>
 </section>
 <section id="setup" hidden aria-labelledby="question">
@@ -90,9 +90,9 @@
 
   <div class="field">
     <label for="ingredient-input">What’s in your kitchen?</label>
-    <div class="inline-input"><input class="input" id="ingredient-input" maxlength="2500" placeholder="2 eggs, spinach, rice…" autocomplete="off" aria-describedby="ingredient-hint"><button class="button" type="button" id="add-ingredient" aria-label="Add ingredients">+</button></div>
+    <div class="inline-input"><input class="input" id="ingredient-input" maxlength="2500" placeholder="Add ingredients…" autocomplete="off" aria-describedby="ingredient-hint"><button class="button" type="button" id="add-ingredient" aria-label="Add ingredients">+</button></div>
     <p class="hint" id="ingredient-hint">Separate items with commas. Add quantities for a more precise shopping list.</p>
-    <div class="suggestions" aria-label="Add a common ingredient"><button type="button" data-ingredient="Rice">+ Rice</button><button type="button" data-ingredient="Eggs">+ Eggs</button><button type="button" data-ingredient="Spinach">+ Spinach</button><button type="button" data-ingredient="Chickpeas">+ Chickpeas</button></div>
+    <div class="suggestions" aria-label="Add a common ingredient"></div>
   </div>
   <div class="stock">
     <strong id="pantry-summary" aria-live="polite"></strong>
@@ -127,7 +127,7 @@
   </div>
 </div>
 <section id="results" class="hidden" aria-labelledby="results-heading"><div class="results-header"><div><h2 id="results-heading" tabindex="-1">Your meals</h2><p id="plan-context"></p></div><div class="result-action-area"><div class="actions result-actions"><button class="button" type="button" id="save-plan">Save plan</button><button class="button" type="button" id="print-plan">Print</button><button class="button quiet" type="button" id="edit-plan">Edit preferences</button></div><p class="save-note hidden" id="save-note">Create your own plan to save it to this device.</p></div></div>
-<div id="demo-label" class="demo-label hidden">Example for one · Create your own plan to use your preferences, save or swap meals. <button type="button" id="restore-plan" hidden>Back to your plan</button></div>
+<div id="demo-label" class="demo-label hidden">Illustrative demo · This sample menu is for one person and doesn’t use your preferences. <button type="button" id="restore-plan" hidden>Back to your plan</button></div>
 <div class="tabs" role="tablist" aria-label="Plan details"><button type="button" id="tab-meals" role="tab" aria-selected="true" aria-controls="panel-meals" data-tab="meals">Recipes</button><button type="button" id="tab-shopping" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-shopping" data-tab="shopping">Shopping list <span id="grocery-count"></span></button><button type="button" id="tab-nutrition" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-nutrition" data-tab="nutrition">Nutrition</button></div>
 <div id="panel-meals" class="panel" role="tabpanel" aria-labelledby="tab-meals"><div id="meal-grid" class="meal-grid"></div><div id="recipes" class="recipes"></div></div>
 <div id="panel-shopping" class="panel hidden" role="tabpanel" aria-labelledby="tab-shopping">
@@ -262,13 +262,17 @@
   <div id="auth-form-view">
     <h2 id="auth-heading" tabindex="-1">Sign in</h2>
     <div class="auth-message hidden" id="auth-message" role="status" aria-live="polite"></div>
-    <form id="auth-form"><div class="auth-field hidden" id="auth-username-field"><label for="auth-username">Username</label><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21a8 8 0 0116 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><input id="auth-username" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="kitchen_friend"></div><div class="auth-field"><label for="auth-email">Email</label><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg><input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="auth-field"><label for="auth-password">Password</label><div class="password"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" id="reveal">Show</button></div></div>
+    <form id="auth-form"><div class="auth-field hidden" id="auth-username-field"><label for="auth-username">Username</label><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21a8 8 0 0116 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><input id="auth-username" name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" aria-describedby="username-help username-error" placeholder="kitchen_friend">
+      <small id="username-help">3–24 letters, numbers or underscores.</small>
+      <small id="username-error" role="alert"></small>
+    </div><div class="auth-field"><label for="auth-email">Email</label><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg><input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="auth-field"><label for="auth-password">Password</label><div class="password"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" id="reveal">Show</button></div></div>
     <button class="auth-secondary" id="auth-forgot" type="button">Forgot your password?</button>
     <button class="auth-submit" id="auth-submit" type="submit">Sign in</button></form>
     <div class="auth-divider">or</div>
     <button class="auth-google" id="auth-google" type="button">Continue with Google</button>
     <p class="mode-link">New to Alpaka? <button type="button" data-auth-mode="signup">Create account</button></p>
     <p class="mode-link" hidden>Already have an account? <button type="button" data-auth-mode="signin">Sign in</button></p>
+    <button type="button" id="auth-guest">Continue as guest</button>
     <p class="auth-legal">By continuing, you agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Policy</a>.</p>
   </div>
 <div class="auth-import hidden" id="auth-import-view"><span class="eyebrow">One quick choice</span><h3>Bring your plans with you?</h3><p id="auth-import-text"></p><div class="auth-import-actions"><button class="button primary" id="auth-import-plans" type="button">Move plans to my account</button><button class="button" id="auth-skip-import" type="button">Keep them on this device</button></div></div><div class="hidden" id="auth-reset-view"><div class="auth-message" id="auth-reset-message">Choose a new password with at least 8 characters.</div><div class="auth-field"><label for="auth-new-password">New password</label><input id="auth-new-password" type="password" autocomplete="new-password" minlength="8"></div><button class="auth-submit" id="auth-reset-submit" type="button">Update password</button></div><div class="auth-account hidden" id="auth-account-view"><span class="eyebrow">Signed in</span><p class="auth-account-identity" id="auth-account-identity"></p><div class="auth-danger-zone"><h4>Delete account</h4><p>This permanently deletes your account and every meal plan saved to it.</p><button class="auth-delete-start" id="auth-delete-start" type="button">Delete my account</button><div class="auth-delete-confirm hidden" id="auth-delete-confirm"><p><strong>Are you sure?</strong> This cannot be undone.</p><div class="auth-delete-actions"><button id="auth-delete-confirm-button" type="button">Permanently delete</button><button class="button" id="auth-delete-cancel" type="button">Cancel</button></div></div><div class="auth-message hidden" id="auth-delete-message" role="status" aria-live="polite"></div></div></div></div></div></dialog>
@@ -358,6 +362,32 @@ function getPrefs() {
   prefs.diet_type = document.querySelector('[name="diet_type"]:checked').value;
   return {...prefs, ingredients: [...state.ingredients], excluded_ingredients: [...state.avoid], use_first: [...state.priority]};
 }
+// Present compatible examples without modifying the user's actual pantry.
+function updateSuggestions(prefs) {
+  const singular = word => word === 'potatoes' ? 'potato' : word.replace(/s$/, '');
+  const excluded = new Set(prefs.excluded_ingredients.flatMap(line =>
+    (line.toLowerCase().match(/[a-z]+/g) || []).map(singular)));
+  const choices = ['Rice', 'Eggs', 'Spinach', 'Chickpeas', 'Lentils', 'Carrots', 'Oats', 'Potatoes']
+    .filter(name => !(prefs.diet_type === 'Vegan' && name === 'Eggs'))
+    .filter(name => !excluded.has(singular(name.toLowerCase()))).slice(0, 4);
+  const root = document.querySelector('.suggestions');
+  if (root.dataset.items !== choices.join(',')) {
+    root.dataset.items = choices.join(',');
+    root.replaceChildren(...choices.map(name => {
+      const button = el('button', '+ ' + name);
+      button.type = 'button';
+      button.dataset.ingredient = name;
+      button.onclick = () => commitIngredients('ingredients', name);
+      return button;
+    }));
+    root.hidden = !choices.length;
+    $('ingredient-input').placeholder = choices.length
+      ? 'Try ' + choices.slice(0, 3).join(', ').toLowerCase() + '…' : 'Add ingredients…';
+  }
+  for (const button of root.children) {
+    button.disabled = prefs.ingredients.some(item => item.toLowerCase() === button.dataset.ingredient.toLowerCase());
+  }
+}
 function updateSummary() {
   const p = getPrefs();
   const diet = p.diet_type === 'Meat Eater' ? 'All foods' : p.diet_type;
@@ -365,7 +395,7 @@ function updateSummary() {
   const count = state.ingredients.length, first = state.priority.length;
   $('pantry-summary').textContent = count ? `${count} pantry ${count === 1 ? 'ingredient' : 'ingredients'}${first ? ` · ${first} to use first` : ''}` : '';
   $('health-note').classList.toggle('hidden', p.persona !== 'Type 2 Diabetes Control');
-  document.querySelectorAll('[data-ingredient]').forEach(button => { button.disabled = state.ingredients.some(item => item.toLowerCase() === button.dataset.ingredient.toLowerCase()); });
+  updateSuggestions(p);
 }
 function renderIngredients() {
   for (const key of ['ingredients', 'avoid']) {
@@ -400,7 +430,6 @@ for (const [key, inputId, buttonId] of [['ingredients', 'ingredient-input', 'add
   $(buttonId).onclick = () => { commitIngredients(key); $(inputId).focus(); };
   $(inputId).addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); commitIngredients(key); } });
 }
-document.querySelectorAll('[data-ingredient]').forEach(button => button.onclick = () => commitIngredients('ingredients', button.dataset.ingredient));
 $('planner-form').addEventListener('change', updateSummary);
 function clearPhoto() {
   $('pantry_image').value = ''; if (state.photoURL) URL.revokeObjectURL(state.photoURL); state.photoURL = null;
@@ -472,16 +501,16 @@ function renderNutrition(plan, demo) {
   stats.replaceChildren(); note.replaceChildren(); meals.replaceChildren(); warning.replaceChildren(); warning.classList.add('hidden');
   const nutrition = plan.nutrition;
   note.classList.remove('incomplete');
-  if (!nutrition || typeof nutrition !== 'object') {
+  if (demo || !nutrition || typeof nutrition !== 'object') {
     for (const [key, name] of [['protein', 'Protein'], ['carbs', 'Carbohydrates'], ['fats', 'Fats']]) {
       const stat = el('div', undefined, 'stat'); stat.append(el('p', name), el('strong', plan.macros[key]), el('small', demo ? 'Illustrative estimate' : 'Legacy estimate')); stats.append(stat);
     }
-    note.textContent = demo ? 'Illustrative values only. Create a plan to calculate nutrition from USDA food records.' : 'This saved plan predates verified nutrition calculations. Create a fresh plan for USDA-based values.';
+    note.textContent = demo ? 'Illustrative values only. These figures aren’t calculated from USDA records.' : 'This saved plan predates verified nutrition calculations. Create a fresh plan for USDA-based values.';
     return;
   }
   const partial = nutrition.status === 'partial' || (nutrition.coverage_percent != null && nutrition.coverage_percent < 100) || Object.values(nutrition.daily || {}).some(item => item?.partial);
   note.classList.toggle('incomplete', partial || nutrition.status === 'unavailable');
-  const format = item => item?.value == null ? '' : item.partial ? 'Partial estimate' : item.estimated ? 'Estimate' : 'USDA calculation';
+  const format = item => item?.value == null ? '' : partial ? 'Partial estimate' : item.estimated ? 'Estimate' : 'USDA calculation';
   for (const [key, name] of nutritionFields) {
     const stat = el('div', undefined, 'stat'), item = nutrition.daily?.[key];
     stat.append(el('p', name), el('strong', nutritionValue(item), item?.value == null ? 'missing' : ''));
@@ -574,6 +603,8 @@ function renderPlan() {
   $('save-plan').disabled = Boolean(demo);
   $('save-plan').title = 'Save this plan and your shopping checkmarks.';
   $('save-plan').hidden = Boolean(demo);
+  $('edit-plan').textContent = demo ? 'Personalize a plan' : 'Edit preferences';
+  document.querySelector('.result-note').hidden = Boolean(demo);
 
   const checked = plan.validation && plan.validation.status === 'requirements_checked' ? ' · Requirements checked' : '';
   const variety = plan.validation?.recent_meals_avoided ? ` · Rotated from ${plan.validation.recent_meals_avoided} recent meals` : '';
@@ -686,6 +717,19 @@ function renderPlan() {
   activateTab('meals');
   navigate('meals');
 }
+async function readMealResponse(response, fallback) {
+  const data = await response.json().catch(() => null);
+  if (response.status === 429) {
+    const delay = response.headers.get('Retry-After');
+    const wait = delay && /^[1-9]\d*$/.test(delay) ? 'in ' + delay + (delay === '1' ? ' second' : ' seconds') : 'in a moment';
+    const guidance = typeof data?.error === 'string' && /try again|retry|please wait/i.test(data.error)
+      ? data.error : 'Too many requests. Please try again ' + wait + '.';
+    throw new Error(guidance);
+  }
+  if (!data) throw new Error('The service returned an unreadable response. Please try again.');
+  if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : fallback);
+  return data;
+}
 function openMealSwap(meal) {
   if (state.busy || !state.current || state.current.demo) return;
   const recipe = state.current.plan.recipes.find(item => item.meal === meal);
@@ -722,8 +766,7 @@ $('swap-form').addEventListener('submit', async event => {
       meal, reason: $('swap-reason').value, cuisine: $('swap-cuisine').value, details: $('swap-details').value,
       preferences: state.current.prefs, plan: state.current.plan, meal_history: state.history
     })});
-    let data; try { data = await response.json(); } catch { throw new Error('The service returned an unreadable response.'); }
-    if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Unable to swap this meal.');
+    const data = await readMealResponse(response, 'Unable to swap this meal.');
     if (!validPlan(data)) throw new Error('The replacement was incomplete. Please try again.');
     state.current.plan = data; state.current.checked = []; state.current.created = new Date().toISOString(); rememberPlan(data);
     state.busy = false; $('swap-dialog').close(); state.swapMeal = null; renderPlan(); focusResults(); notify(`${meal} swapped. Shopping and nutrition totals updated.`);
@@ -766,8 +809,7 @@ $('planner-form').addEventListener('submit', async event => {
   ];
   try {
     const response = await fetch('/api/pantry', {method: 'POST', body: form, signal: controller.signal});
-    let data; try { data = await response.json(); } catch { throw new Error('The service returned an unreadable response. Please try again.'); }
-    if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'The service is unavailable. Please try again.');
+    const data = await readMealResponse(response, 'The service is unavailable. Please try again.');
     if (!validPlan(data)) throw new Error('The plan was incomplete. Please try again.');
     state.previous = null; $('show-example').textContent = 'See an example';
     state.current = {id: newId(), created: new Date().toISOString(), plan: data, prefs, checked: [], demo: false}; rememberPlan(data);

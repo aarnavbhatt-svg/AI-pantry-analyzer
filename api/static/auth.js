@@ -38,6 +38,9 @@
 
   function setMode(next) {
     mode = next;
+    ui.form.hidden = false;
+    document.querySelector('.auth-divider').hidden = ui.google.hidden;
+    showUsernameError('');
     setMessage('');
     ui.usernameField.classList.toggle('hidden', next !== 'signup');
     ui.forgot.classList.toggle('hidden', next !== 'signin');
@@ -97,10 +100,40 @@
     return /^[A-Za-z0-9_]{3,24}$/.test(value);
   }
 
+  function showUsernameError(message) {
+    $('username-error').textContent = message;
+    ui.username.setAttribute('aria-invalid', String(Boolean(message)));
+  }
+
+  function validateUsername() {
+    const value = ui.username.value;
+    showUsernameError(usernameValid(value) ? '' : !value ? 'Enter a username.' :
+      /[^A-Za-z0-9_]/.test(value) ? 'Use only A–Z, a–z, 0–9 or underscores.' :
+      'Choose a username between 3 and 24 characters.');
+  }
+
+  ui.username.addEventListener('invalid', event => {
+    event.preventDefault();
+    validateUsername();
+    ui.username.focus();
+  });
+  ui.username.addEventListener('blur', () => {
+    if (ui.username.value && !usernameValid(ui.username.value)) validateUsername();
+  });
+  ui.username.addEventListener('input', () => {
+    if ($('username-error').textContent) validateUsername();
+  });
+
+  function showSignupOptions() {
+    ui.form.hidden = true;
+    document.querySelector('.auth-divider').hidden = true;
+    setMessage('If a confirmation email arrives, follow its link to verify your address. If you already have an account, use your original sign-in method.');
+  }
+
   function errorText(error) {
     const message = error?.message || 'Something went wrong. Please try again.';
     if (/invalid login credentials/i.test(message)) return 'The email or password is incorrect.';
-    if (/user already registered/i.test(message)) return 'An account already exists for this email.';
+    if (error?.status === 429) return 'Too many requests. Please wait a few minutes before trying again.';
     if (/password/i.test(message) && /characters/i.test(message)) return 'Use a password with at least 8 characters.';
     return message;
   }
@@ -217,7 +250,7 @@
 
   ui.form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!configured || busy) return;
+    if (!client || busy) return;
     const email = ui.email.value.trim(), password = ui.password.value;
     if (!email || password.length < 8) {
       setMessage('Enter a valid email and a password with at least 8 characters.', true);
@@ -226,17 +259,19 @@
     setBusy(true); setMessage('');
     try {
       if (mode === 'signup') {
-        const username = ui.username.value.trim();
-        if (!usernameValid(username)) throw new Error('Username must be 3–24 characters using letters, numbers, or underscores.');
+        const username = ui.username.value;
+        if (!usernameValid(username)) { validateUsername(); ui.username.focus(); return; }
         const {data: available, error: availabilityError} = await client.rpc('is_username_available', {candidate: username});
         if (availabilityError) throw availabilityError;
-        if (!available) throw new Error('That username is already taken.');
-        const {data, error} = await client.auth.signUp({email, password, options: {data: {username}}});
-        if (error) throw error;
-        if (!data.session) {
-          setMessage('Check your email to confirm your account, then return here to sign in.');
+        if (!available) {
+          showUsernameError('That username is taken. Please choose another.');
+          ui.username.focus();
           return;
         }
+        const {data, error} = await client.auth.signUp({email, password, options: {data: {username}}});
+        if (error?.code === 'user_already_exists' || /user already registered/i.test(error?.message || '')) return showSignupOptions();
+        if (error) throw error;
+        if (!data.session) return showSignupOptions();
         closeDialog(true);
       } else {
         const {error} = await client.auth.signInWithPassword({email, password});
@@ -250,21 +285,28 @@
     }
   });
 
+  $('auth-guest').onclick = () => {
+    if (busy) return;
+    closeDialog();
+    if (document.body.dataset.mode === 'welcome') $('guest').click();
+    else navigate('planner');
+  };
+
   ui.google.addEventListener('click', async () => {
-    if (!configured || busy) return;
+    if (!client || busy) return;
     setBusy(true); setMessage('');
     const {error} = await client.auth.signInWithOAuth({provider: 'google', options: {redirectTo: `${location.origin}/`}});
     if (error) { setMessage(errorText(error), true); setBusy(false); }
   });
 
   ui.forgot.addEventListener('click', async () => {
-    if (!configured || busy) return;
+    if (!client || busy) return;
     const email = ui.email.value.trim();
     if (!email) { setMessage('Enter your email address first.', true); ui.email.focus(); return; }
     setBusy(true);
     const {error} = await client.auth.resetPasswordForEmail(email, {redirectTo: `${location.origin}/?reset=1`});
     setBusy(false);
-    setMessage(error ? errorText(error) : 'Password-reset instructions are on the way. Check your email.', Boolean(error));
+    setMessage(error ? errorText(error) : 'If you receive a password reset email, follow its instructions.', Boolean(error));
   });
 
   ui.resetSubmit.addEventListener('click', async () => {

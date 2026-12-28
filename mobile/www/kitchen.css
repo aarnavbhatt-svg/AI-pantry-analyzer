@@ -612,3 +612,12 @@ body:has(#swap-dialog[open]){overflow:hidden}
   #swap-close{top:10px}
   .main,.info-page,.nav,#setup,.swap-content,#auth-form-view,.pitch{padding-inline:max(22px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-right))}
 }
+
+/* Portfolio entry and account guidance */
+.pitch #guest{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--sage);border-radius:12px}
+#guest svg{width:18px;height:18px}
+#auth-form #auth-username-field svg{top:37px;bottom:auto}
+#username-help,#username-error:not(:empty){display:block;margin-top:5px;font-size:13px}
+#username-error{color:var(--orange);font-weight:600}
+#auth-form #auth-username[aria-invalid=true]{border-color:var(--orange)}
+#auth-guest{display:block;margin:0 auto;text-decoration:underline;text-underline-offset:3px}

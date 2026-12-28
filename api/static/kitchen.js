@@ -145,7 +145,15 @@ function enterApp(view = 'planner') {
 $('begin').onclick = () => startSetup('welcome');
 $('change').onclick = () => startSetup('planner');
 $('profile-edit').onclick = () => startSetup('profile');
-$('guest').onclick = () => startSetup('welcome');
+$('guest').onclick = () => {
+  if (state.current?.demo) {
+    activateTab('meals');
+    enterApp('meals');
+  } else {
+    enterApp();
+    $('show-example').click();
+  }
+};
 $('return-profile').onclick = () => enterApp('profile');
 $('revisit').onclick = () => {
   $('guest').hidden = true;

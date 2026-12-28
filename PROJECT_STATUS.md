@@ -4,6 +4,12 @@
 
 **Release goal** — Validate the web planner on [Render](https://ai-pantry-analyzer.onrender.com/) before preparing an iOS TestFlight build.
 
+## Portfolio demo polish (pending deployment)
+
+- Added inline username checks, neutral signup guidance and direct guest access to an illustrative plan. Pantry suggestions follow diet and exclusions. Rate limits show retry guidance and incomplete nutrition totals carry partial labels. Updated the tracked mobile web bundle with v1 pantry storage. Unfinished v2 edits remain separate.
+- JavaScript syntax and diff checks passed. Mock Chrome walkthrough at 390 and 1280 px covered signup, sign-in controls, demo, recipe details, onboarding, vegan exclusions, plan and swap 429s, and partial nutrition.
+- After approval, verify on Render with a fresh signup and confirmation link if delivered, an existing Google account and OAuth return, and one live meal plan. Custom SMTP is still pending. No Supabase settings changed.
+
 ## Architecture and key files
 
 - **Web** — `templates/index.html` contains the planner, pantry inputs, preferences, recipe history, shopping list, meal swaps and nutrition display.
