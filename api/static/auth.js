@@ -378,8 +378,23 @@
     else window.NutriCraft?.notify('Signed out. Guest plans on this device are still available.');
   });
 
+  // Supabase must consume an OAuth/recovery callback before its credentials
+  // are removed. Scrub only auth-token fragments, not ordinary page anchors.
+  function clearAuthCallbackFragment() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    if (!['access_token', 'refresh_token', 'provider_token', 'provider_refresh_token'].some(key => params.has(key))) return;
+    const cleanUrl = location.pathname + location.search;
+    try {
+      history.replaceState(history.state, '', cleanUrl);
+    } catch {
+      // Same-origin replacement also clears the current history entry.
+      location.replace(cleanUrl);
+    }
+  }
+
   async function initialize() {
     if (!configured || !window.supabase?.createClient) {
+      clearAuthCallbackFragment();
       ui.google.hidden = ui.submit.disabled = ui.forgot.hidden = true;
       document.querySelector('.auth-divider').hidden = true;
       return;
@@ -387,8 +402,15 @@
     client = window.supabase.createClient(config.url, config.key, {
       auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}
     });
-    const {data} = await client.auth.getSession();
-    await finishSession(data.session);
+    let initialSession;
+    try {
+      const {data, error} = await client.auth.getSession();
+      if (error) throw new Error('Unable to initialize account session.');
+      initialSession = data?.session ?? null;
+    } finally {
+      clearAuthCallbackFragment();
+    }
+    await finishSession(initialSession);
     client.auth.onAuthStateChange((event, nextSession) => {
       setTimeout(async () => {
         if (event === 'PASSWORD_RECOVERY') {
@@ -405,7 +427,8 @@
   }
 
   initialize().catch(error => {
-    console.warn('Account initialization failed:', error.message);
+    clearAuthCallbackFragment();
+    console.warn('Account initialization failed. Please sign in again.');
     ui.button.title = 'Account sign-in is temporarily unavailable.';
   });
 })();
